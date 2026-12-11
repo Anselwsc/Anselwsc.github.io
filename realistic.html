@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>写实角色 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  .step { padding-top: 56px; padding-bottom: 56px; scroll-margin-top: 110px; }
+  @media (min-width: 640px) { .step { padding-top: 76px; padding-bottom: 76px; } }
+  @media (min-width: 1024px) { .step { scroll-margin-top: 84px; } }
+  .step + .step { border-top: 1px solid rgba(255,255,255,.05); }
+  .step-inner { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .step-inner { padding-left: 32px; padding-right: 32px; } }
+  .step-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .step-num { flex: none; font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
+  .step-title { font-size: 22px; line-height: 1.4; font-weight: 500; color: #fff; letter-spacing: .01em; }
+  @media (min-width: 640px) { .step-title { font-size: 26px; } }
+  .step-phase { margin-left: auto; font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.24); }
+  .step-grid { margin-top: 24px; display: grid; gap: 24px; }
+  .step-media { max-width: none; margin: 0; }
+  .step-media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: #1b1d1e; }
+  .step-copy { margin-top: 0; }
+  .step-copy.prose-c > p:first-child { margin-top: 0; }
+
+  .deep { margin-top: 24px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(255,255,255,.015); }
+  .deep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 12px; color: rgba(255,255,255,.6); transition: color .15s; }
+  .deep summary::-webkit-details-marker { display: none; }
+  .deep summary::before { content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C08A5E; font-size: 13px; }
+  .deep[open] summary::before { content: "−"; }
+  .deep summary:hover { color: #fff; }
+  .deep-body { padding: 2px 14px 16px; }
+  .deep-body p { margin-top: 10px; font-size: 13.5px; line-height: 1.95; color: rgba(255,255,255,.52); }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#skin" class="hover:text-white transition-colors">皮肤</a>
+      <a href="#btdf" class="hover:text-white transition-colors">透射</a>
+      <a href="#specular" class="hover:text-white transition-colors">高光</a>
+      <a href="#beard" class="hover:text-white transition-colors">胡子</a>
+      <a href="#eye" class="hover:text-white transition-colors">眼睛</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#skin" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">皮肤</a>
+    <a href="#btdf" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">透射</a>
+    <a href="#specular" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">高光</a>
+    <a href="#beard" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">胡子</a>
+    <a href="#eye" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">眼睛</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <img class="absolute inset-0 w-full h-full object-cover opacity-80"
+       src="assets/realistic/hero.jpg" alt="写实角色的面部与胡子" width="1920" height="1080">
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/60 to-black/20"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.9) 0%, rgba(11,15,13,.55) 32%, rgba(11,15,13,0) 62%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 写实角色</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">写实角色</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Realistic Character · Unity 6.6 · URP · 自研 Shader</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        皮肤走预积分 SSS 和 BTDF 透射，面部高光是双 Lobe GGX；胡子用沿发丝方向的各向异性高光；眼球单独一个 shader，做虹膜缩放、视差和 GGX 高光。同一套棚拍灯光下和 NPR 角色对照。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">1920×1080 · 2× SSAA</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#skin" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从皮肤开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 效果展示 -->
+<section id="loop" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">写实角色</h2>
+    <div class="prose-c">
+      <p>角色在棚里拍：柔光板打底，主光、补光、轮廓光各一盏。皮肤、胡子、眼睛各一套 shader，下面按部件拆。</p>
+    </div>
+    <figure class="shot mt-8">
+      <img src="assets/realistic/face-loop.gif" alt="绕头部的小幅环绕" width="640" height="360" loading="eager">
+      <figcaption>绕头部的小幅环绕，3.2 秒；眼球高光、胡子高光和皮肤明暗跟着视角变</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 01 皮肤 -->
+<section id="skin" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">皮肤：预积分 SSS</h2>
+    <div class="prose-c">
+      <p>漫反射不直接算 NdotL，而是用一张预积分 LUT：横轴是半兰伯特，纵轴是曲率加厚度映射出来的数值。三通道各用一条模糊程度不同的法线采样，红通道最散。</p>
+      <p>材质里除了 albedo 和主法线，还接了细节法线、bent normal、曲率图、厚度图和 AO。曲率来自一张灰度图，厚度直接取角色 AO 贴图的一条通道；耳廓、鼻翼这些薄的地方，查到的 LUT 值最高。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Face.shader</span><span>三通道查表</span></div>
+<pre>half rawThickness = SAMPLE_TEXTURE2D(_ThicknessTex, sampler_ThicknessTex, i.uv).r;
+half rawCurvature = SAMPLE_TEXTURE2D(_CurveMap, sampler_CurveMap, i.uv).r;
+
+half3 rN = lerp(N, N_low, tuneNormalBlur.x);
+half3 gN = lerp(N, N_low, tuneNormalBlur.y);
+half3 bN = lerp(N, N_low, tuneNormalBlur.z);
+half3 NdotL3 = half3(dot(rN, L), dot(gN, L), dot(bN, L));
+half3 halfLam3 = NdotL3 * 0.5 + 0.5;
+
+half lutV = (curvature + thickness) * sssStrength;
+sss.r = SAMPLE_TEXTURE2D(sssTex, sampler_sssTex, float2(halfLam3.r, lutV)).r;
+<span class="c">// g / b 通道用同一张 LUT，换各自的半兰伯特</span></pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/skin-base.jpg" alt="只显示基础贴图" width="1000" height="563">
+      <img src="assets/realistic/skin-sss.jpg" alt="叠加 SSS 与光照" class="top" width="1000" height="563">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="基础贴图与 SSS 脸的对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>基础贴图 · 不计光照</span><span>SSS + 光照</span>
+    </div>
+
+    <div class="prose-c">
+      <p>同一机位、同一张脸：左边只把反照率贴图铺上去，右边叠了预积分 SSS、BTDF 和双 Lobe 高光。贴图上一条条的明暗交界到了 SSS 之后被揉开，耳廓和鼻翼先透出暖红，皮肤才有软下去的质感。</p>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/sss-off.jpg" alt="SSS 关闭" width="1000" height="563">
+      <img src="assets/realistic/sss-on.jpg" alt="SSS 开启" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="SSS 开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>SSS 关 · 同机位</span><span>SSS 开（示意强度，放大以便观察）</span>
+    </div>
+
+    <div class="prose-c">
+      <p>左右只改 SSS 一项：左边强度为 0，右边把强度放大到能看清的程度。耳朵、鼻翼和脸颊先变暖，明暗交界往红色偏；正式渲染用的是更低的生产值。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/realistic/sss.jpg" alt="SSS 层单独输出" width="1000" height="563" loading="lazy">
+      <figcaption>SSS 层单独输出：红通道散得最开，耳朵和鼻翼先亮</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>曲率大的地方（耳朵、鼻翼）查表值更高，阴影边缘偏红；三条模糊法线让三个通道的明暗交界错开，脸不会只有一条硬边。最后整张脸再乘一次 AO。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 透射 -->
+<section id="btdf" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">透射：BTDF</h2>
+    <div class="prose-c">
+      <p>背光穿过薄的地方：光线方向沿法线偏移后取反，和视线做点积再取幂；厚度从贴图映射，薄的地方透得多。结果叠在漫反射上，主光和附加光各跑一遍。</p>
+      <p>厚度图复用了角色的 AO 通道，耳廓、鼻翼和脖子边缘接近 0；正面光下这一项很弱，只有侧逆光才读得出来。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Face.shader</span><span>BTDF</span></div>
+<pre>half3 vLTLight = L + N * _FLTDistortion;
+half fLTDot = pow(saturate(dot(V, -vLTLight)), _iLTpower) * _fLScale;
+
+half btdfThickness = lerp(_BTDFThicknessMin, _BTDFThicknessMax, rawThickness);
+half3 btdf = (fLTDot + sssDiffuse * 0.5) * btdfThickness;
+finalColor.rgb += albedo.rgb * lightColor.rgb * btdf;</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/btdf-off.jpg" alt="关闭 BTDF" width="1000" height="563">
+      <img src="assets/realistic/btdf-on.jpg" alt="开启 BTDF" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="BTDF 开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>BTDF 关 · 同机位</span><span>BTDF 开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>看耳朵边缘和颈侧：薄的地方先亮，厚的地方几乎不动。关掉这一项，那块皮肤就回到普通漫反射，侧逆光下像蒙了一层灰。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 高光 -->
+<section id="specular" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">面部高光：双 Lobe GGX</h2>
+    <div class="prose-c">
+      <p>高光分两层：主法线和细节法线各算一条 GGX，粗糙度分开，最后按一个混合系数相加。主叶宽、细节叶窄，鼻梁和颧骨上会叠出两层不同宽度的亮斑。</p>
+      <p>两条高光的粗糙度分别来自 Lobe A / Lobe B，混合系数控制谁占主导。视线和光线先转到切线空间，再和法线算半程向量；细节法线只在这里用，漫反射仍然走主法线。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Face.shader</span><span>双 Lobe 高光</span></div>
+<pre>half4 GGXMainSpecular = CalculateGGXSpecular(i, mainTexNormal, _LodeA, i.tangentLightDir);
+half4 GGXDetailSpecular = CalculateGGXSpecular(i, detailTexNormal, _LodeB, i.tangentLightDir);
+
+finalColor += GGXMainSpecular * _MixValue * lightingData.lightColor;
+finalColor += GGXDetailSpecular * (1 - _MixValue) * lightingData.lightColor;
+
+<span class="c">// D 项：alpha 是粗糙度，NoH 是法线与半程向量的点积</span>
+half denominator = (NoH * NoH) * (alpha2 - 1) + 1;
+half D = alpha2 / (3.1415926 * denominator * denominator);
+
+<span class="c">// G 项与固定 Fresnel，最后合成这一叶</span>
+half G_L = NoL + sqrt((NoL - NoL * alpha) * NoL + alpha);
+half G_V = NoV + sqrt((NoV - NoV * alpha) * NoV + alpha);
+half F = fresnelReflectance(H, i.tangentViewDir, 0.028);
+half3 specularColor = D * G_L * G_V * NoL * F;</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/spec-off.jpg" alt="关闭双 Lobe 高光" width="1000" height="563">
+      <img src="assets/realistic/spec-on.jpg" alt="开启双 Lobe 高光" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="面部高光开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>双 Lobe 高光关 · 同机位</span><span>双 Lobe 高光开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>关掉两叶高光，鼻梁和颧骨只剩漫反射；打开后主光叶给出宽亮斑，细节叶在皮肤起伏上补一层窄高光。细节法线只在高光里用，不参与漫反射；皮肤表面细小的起伏只影响高光形状，不会把阴影打碎。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 胡子：发片与裁剪 -->
+<section id="beard" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">胡子：发片与 Alpha 裁剪</h2>
+    <div class="prose-c">
+      <p>胡子和髭须是两个独立网格，表面由一片片带发丝贴图的发片叠出来，没有实体体积。发片沿下颌和脸颊的生长方向排列，UV 的 y 轴从发根指向发梢。发片之间的空隙靠反照率贴图的 alpha 裁掉；材质走 AlphaTest 队列、写深度，阴影 Pass 用同一张 alpha 再裁一次，投影的边缘才和看到的发丝一致。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Hair_Marschner_M.shader</span><span>前向与阴影共用 alpha 裁剪</span></div>
+<pre>half4 baseMap = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
+half4 albedo = baseMap * _BaseColor;
+clip(albedo.a - _Cutoff);
+
+<span class="c">// ShadowCaster Pass</span>
+half alpha = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a;
+clip(alpha - _Cutoff);
+return 0;</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/beard-cards.jpg" alt="发片全显，未裁 alpha" width="1000" height="563">
+      <img src="assets/realistic/beard.jpg" alt="按 alpha 裁剪并计算光照" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="发片裁剪前后对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>发片全显 · 未裁 Alpha</span><span>裁剪 + 完整光照</span>
+    </div>
+
+    <div class="prose-c">
+      <p>不裁 alpha 时，一排排方形发片直接露出来；裁掉以后只剩丝和空隙。阴影也按同一张 alpha 裁，贴墙时不会投出一整块板。形状有了，接下来才轮到颜色和高光。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 胡子：光照 -->
+<section id="beard-light" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">胡子：漫反射与两叶高光</h2>
+    <div class="prose-c">
+      <p>裁出形状后，颜色由四张图决定：反照率、法线、各向异性偏移，以及反照率自带的 alpha。漫反射用 1−|N·L| 的 wrap，背光面不会一下黑掉；发根按 uv.y 压暗，让发片有前后层次。</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-3">
+      <figure class="shot m-0">
+        <img src="assets/realistic/beard-maps/albedo.jpg" alt="胡子反照率贴图" width="560" height="560">
+        <figcaption>反照率</figcaption>
+      </figure>
+      <figure class="shot m-0">
+        <img src="assets/realistic/beard-maps/alpha.jpg" alt="胡子 alpha 裁剪图" width="560" height="560">
+        <figcaption>Alpha 遮罩</figcaption>
+      </figure>
+      <figure class="shot m-0">
+        <img src="assets/realistic/beard-maps/normal.jpg" alt="胡子法线贴图" width="560" height="560">
+        <figcaption>法线</figcaption>
+      </figure>
+      <figure class="shot m-0">
+        <img src="assets/realistic/beard-maps/aniso.jpg" alt="胡子各向异性偏移贴图" width="560" height="560">
+        <figcaption>各向异性偏移</figcaption>
+      </figure>
+    </div>
+
+    <div class="code mt-8">
+      <div class="code-head"><span>Hair_Marschner_M.shader</span><span>发根、wrap 与切线偏移</span></div>
+<pre>half rootFade = saturate(i.uv.y * 3.0);
+albedo.rgb *= lerp(1.0 - _RootDarkness, 1.0, rootFade);
+
+half diffuse = saturate((1.0 - abs(NdotL) + _DiffuseWrap) / (1.0 + _DiffuseWrap));
+
+half shiftTex = SAMPLE_TEXTURE2D(_AnisotropyMap, sampler_AnisotropyMap, i.uv).r - 0.5;
+half finalShiftR = _ShiftR + shiftTex * _Anisotropy;
+half finalShiftTRT = _ShiftTRT + shiftTex * _Anisotropy;</pre>
+    </div>
+
+    <div class="code mt-4">
+      <div class="code-head"><span>Hair_Marschner_M.shader</span><span>两叶各向异性高光</span></div>
+<pre>half3 T_R = ShiftTangent(T, N, finalShiftR);
+half3 T_TRT = ShiftTangent(T, N, finalShiftTRT);
+
+half specR = AnisotropicSpecular(T_R, H, _SpecularRGloss);
+half specTRT = AnisotropicSpecular(T_TRT, H, _SpecularTRTGloss);
+
+<span class="c">// 各向异性项：sin(T,H) 决定宽度，沿切线拉成一条光</span>
+half TdotH = dot(T, H);
+half sinTH = sqrt(saturate(1.0 - TdotH * TdotH));
+half dirAtten = smoothstep(-1.0, 0.0, TdotH);
+return dirAtten * pow(max(sinTH, 0.0), gloss);</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/beard-spec-off.jpg" alt="关闭两叶高光" width="1000" height="563">
+      <img src="assets/realistic/beard.jpg" alt="开启两叶高光" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="胡子高光开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>R / TRT 高光关 · 同机位</span><span>R / TRT 高光开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>关掉两叶高光，胡子只剩漫反射的暗块；打开后亮线沿着发丝走，镜头绕动时会顺着切线滑动。R 偏白、锐，TRT 偏暖、宽，两叶叠起来才有毛发那种两层反光；偏移量再乘以各向异性图，不同发片的高光位置会略微错开。</p>
+    </div>
+
+    <div class="code mt-4">
+      <div class="code-head"><span>Hair_Marschner_M.shader</span><span>背面加法边缘光（Cull Front）</span></div>
+<pre>half rim = pow(1.0 - saturate(abs(NdotV)), _BackRimPower);
+half3 backGlow = rim * _BackColor.rgb * _BackRimStrength * mainLight.color;
+backGlow += rim * SampleSH(N) * _BackColor.rgb * _BackRimStrength * 0.5;
+return half4(backGlow, alpha);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>背面这个 Pass 只做加法，负责胡子外轮廓的一圈亮光，和前面两叶高光分开。主光和附加光都会跑一遍漫反射与高光；最后吃到阴影衰减，发片之间才有遮挡出来的暗缝。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 眼睛 -->
+<section id="eye" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">06</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">眼球：缩放与视差</h2>
+    <div class="prose-c">
+      <p>虹膜和巩膜共用一张 UV。贴图有四张：巩膜、虹膜灰度、虹膜遮罩、高度图，另有一张虹膜法线。先用高度图按切线空间视线偏移 UV（视差），再把 UV 围绕中心缩放来改虹膜大小；高光用 GGX 的 D 项，直接光按虹膜遮罩分配，间接光按巩膜 / 虹膜各自的比例叠加。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Eye_Zhihu.shader</span><span>视差、虹膜缩放与高光</span></div>
+<pre>half height = SAMPLE_TEXTURE2D(_HeightMap, sampler_HeightMap, parallaxUV).r;
+float2 offset = V_TS.xy * (height / max(V_TS.z, 0.01)) * _ParallaxStrength;
+parallaxUV -= offset;
+
+parallaxUV = (parallaxUV - 0.5) * _IrisScale + 0.5;
+half irisGray = SAMPLE_TEXTURE2D(_Iris, sampler_Iris, parallaxUV).r;
+half irisMask = SAMPLE_TEXTURE2D(_IrisMask, sampler_IrisMask, parallaxUV).r;
+half3 baseCol = lerp(scleraMap.rgb, irisGray * _IrisColor.rgb, irisMask);
+
+<span class="c">// 直接光镜面：GGX 的 D 项，再乘 NdotL 和光照衰减</span>
+half D_GGX = D_Function(d.NdotH, roughness);
+D_GGX *= linearstep(0.2, 1.0, D_GGX);
+half3 directSpec = (D_GGX / 4.0) * d.NdotL * light.distanceAttenuation * light.shadowAttenuation * light.color;
+
+<span class="c">// 间接光按遮罩分给虹膜和巩膜</span>
+indirSpecCol = indirSpecCol * irisMask * _IrisIndirSpec
+             + indirSpecCol * (1.0 - irisMask) * _ScleraIndirSpec;</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/realistic/eye-scale-normal.jpg" alt="虹膜 UV 缩放 1.0" width="1000" height="563">
+      <img src="assets/realistic/eye-scale-big.jpg" alt="虹膜 UV 缩放 0.7" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="虹膜大小对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>虹膜 UV 1.0 · 同机位</span><span>虹膜 UV 0.7（放大）</span>
+    </div>
+
+    <div class="prose-c">
+      <p>视差让虹膜跟着视角在角膜后面移动，缩放只改 UV 中心，不用重画贴图；高光按虹膜遮罩分配到虹膜和巩膜上，眼球才有玻璃感。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>昼夜系统 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#sky" class="hover:text-white transition-colors">天空</a>
+      <a href="#cloud" class="hover:text-white transition-colors">云</a>
+      <a href="#timeline" class="hover:text-white transition-colors">时间轴</a>
+      <a href="#light" class="hover:text-white transition-colors">主光</a>
+      <a href="#gate" class="hover:text-white transition-colors">衔接</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#sky" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">天空</a>
+    <a href="#cloud" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">云</a>
+    <a href="#timeline" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">时间轴</a>
+    <a href="#light" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">主光</a>
+    <a href="#gate" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">衔接</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <video class="absolute inset-0 w-full h-full object-cover opacity-75"
+         src="assets/daynight/daynight-loop.mp4"
+         poster="assets/daynight/hero-card.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/65 to-black/25"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.55) 30%, rgba(11,15,13,0) 58%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 昼夜系统</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">昼夜系统</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Day &amp; Night · Unity 6.6 · URP · Timeline</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        World_B 的天空是手写 skybox 加两层纸片云，颜色和云的走向挂在一条几秒钟的 Timeline 上；日月方向由另外的无限片段推着走。一盏主光白天跟太阳、夜里跟月亮，颜色随高度从橙回到常色。从 A 切进来时，天空从日出那一帧开始播。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">1280×720 · 10s</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图</p>
+      <a href="#sky" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从天空开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 效果展示 -->
+<section id="loop" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一天</h2>
+    <div class="prose-c">
+      <p>一段加速后的一整天。天空用四色渐变、太阳光晕和月亮贴图搭起来，两层云各挂一个 pivot；日月的旋转写在 Timeline 上，光的方向和颜色由一盏 Directional Light 跟着算。下面按天空、云、时间轴、主光、转场衔接拆。</p>
+    </div>
+    <figure class="shot mt-8">
+      <img src="assets/daynight/daynight.gif" alt="World_B 一整天的循环，光和影子在动" width="480" height="270" loading="eager">
+      <figcaption>日出、正午、夜里、黄昏依次扫过，光色和影子跟着变</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 01 天空 -->
+<section id="sky" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">天空</h2>
+    <div class="prose-c">
+      <p>天空底色由四个颜色插值：高空和地平线各一组，每组再分近太阳和远太阳。垂直方向用一张 irradiance 查找表控制过渡。太阳圆盘叠了三层不同 power 的晕，月亮用本地空间 UV 采样一张贴图，星星靠噪声和点阵图。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>sky.shader</span><span>四色渐变与太阳圆盘</span></div>
+<pre>float3 _upPartColor = lerp(_upPartSkyColor, _upPartSunColor, _VDotSunDampingA_pow3);
+float3 _downPartColor = lerp(_downPartSkyColor, _downPartSunColor, _VDotSunDampingA_pow3);
+float3 _mainColor = lerp(_upPartColor, _downPartColor, _irradianceMapR);
+
+float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1, 0.01))),
+                       float3(1, 0.16, 0.03)) * _sun_color_intensity * _sun_color;</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>近太阳的染色只在地平线附近明显；太阳高挂时整圈地平线都会亮，这一层是天空看起来有方向感的主要来源。圆盘的三层 power 分别拉出芯、外晕和散射，镜头对着太阳时不会只剩一个硬点。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/daynight/noon.jpg" alt="World_B 正午的天空和草地" width="1600" height="900" loading="lazy">
+      <figcaption>正午的天空：上层偏蓝，地平线一带发白，太阳在画面外</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 云 -->
+<section id="cloud" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">云</h2>
+    <div class="prose-c">
+      <p>两层纸片云各自挂在一个 pivot 上，Timeline 只给 Y 轴旋转，云的翻转和受光交给材质。DirectionToSkybox 每帧把太阳和月亮的方向写进天空和两层云，云面朝太阳的那一侧才会亮起来。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>DirectionToSkybox.cs</span><span>日月方向写入云材质</span></div>
+<pre>Vector3 sunDirection = -sun.transform.forward.normalized;
+targetMaterial.SetVector(sunDirectionPropertyName, sunDirection);
+targetMaterialCloudTA.SetVector(sunDirectionPropertyName, sunDirection);
+targetMaterialCloudTB.SetVector(sunDirectionPropertyName, sunDirection);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>云的 Transform 曲线如果同时带了 X/Z，会把 pivot 的其它旋转锁死，云转起来像绕着世界原点甩。把这两条曲线删掉之后只剩 Y 轴，云才会在原地慢慢转。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/daynight/dusk.jpg" alt="傍晚的云和草地" width="1600" height="900" loading="lazy">
+      <figcaption>傍晚的云：朝太阳的一侧泛粉，背光面压成灰白</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 时间轴 -->
+<section id="timeline" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一条几秒钟的时间轴</h2>
+    <div class="prose-c">
+      <p>天空颜色和日月方向是两条独立的轨道。颜色轨用曲线在一条几秒钟的片段里采样，片段的时长就是一天；日月方向由两条 infinite 片段驱动 SunDir 和 MoonDir 的旋转，接缝正好在日出。时间轴跑得慢，一天在游戏里是六十多秒。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>MySkyboxBehaviour.cs</span><span>按归一化时间采样曲线</span></div>
+<pre>float t = (float)(playable.GetTime() / playable.GetDuration());
+foreach (var property in properties) {
+    if (property.type == MaterialProperty.PropertyType.Color)
+        material.SetColor(property.propertyName, property.gradient.Evaluate(t));
+    else
+        material.SetFloat(property.propertyName, property.curve.Evaluate(t));
+}</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>颜色和方向分开之后，改一天的节奏只要改片段的时长和 speed；想单独换某个时刻的调子，就去动那条颜色曲线，不用碰光的逻辑。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/daynight/sunrise.jpg" alt="日出时的天空和草地" width="1600" height="900" loading="lazy">
+      <figcaption>日出：长影铺在地上，云的受光面镀成暖黄</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 主光 -->
+<section id="light" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一盏灯，白天跟太阳，夜里跟月亮</h2>
+    <div class="prose-c">
+      <p>场景里只有一盏 Directional Light。它每帧比较太阳和月亮的高度得分，谁高跟谁；强度取两者较大的那个，颜色按太阳高度在日出橙和常色之间插值。换向的那一下方向会翻 180°，所以方向单独做了指数平滑，影子扫过去而不是一帧翻面。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>CelestialLighting.cs</span><span>得分、颜色与换向平滑</span></div>
+<pre>float sunScore = sunIntensity * Fade(sunAlt, sunFadeStart, sunFadeEnd);
+float moonScore = moonIntensity * Fade(moonAlt, moonFadeStart, moonFadeEnd);
+bool useMoon = moonScore &gt; sunScore;
+float targetIntensity = Mathf.Max(sunScore, moonScore);
+Color targetColor = useMoon ? moonColor : SunColorAt(sunAlt);
+
+float rotT = 1f - Mathf.Exp(-rotationSmooth * Time.deltaTime);
+_smoothedLightRot = Quaternion.Slerp(_smoothedLightRot, targetRot, rotT);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>主光的最低高度角抬起来，避免太阳贴地时实时阴影在掠射角下抖；强度不归零，保证它一直是 URP 的太阳，换向时不会重建阴影资源。天空颜色不跟这盏灯走，这是刻意保留的：让光照同时驱动整张天空，换向那几帧会闪，后来把两边解耦，夜里的地面变暗，天空还是它自己的循环。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/daynight/night.jpg" alt="夜里的草地和树影" width="1600" height="900" loading="lazy">
+      <figcaption>夜里主光换成月光，草地和树影变冷；天空仍走自己的时间轴</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 05 衔接 -->
+<section id="gate" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">和转场衔接</h2>
+    <div class="prose-c">
+      <p>双世界叠加时，World_B 的天空不跟着主场景一起跑。WorldBSkyGate 在 World_A 已加载的情况下把天空时间冻结在 0，真正切到 B 的那一帧从 0 开始播；单独打开 World_B 时完全不干预。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldBSkyGate.cs</span><span>切到 B 的那一帧开门</span></div>
+<pre>if (!IsDualWorld()) return;
+if (WorldEffectGate.IsInWorldB) {
+    if (!startedForVisit) PlayFromStart();
+    return;
+}
+if (!pausedByGate || director.state == PlayState.Playing) PauseAtStart();</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>判断统一走 WorldEffectGate，转场控制器和能量球都不需要各自处理天空。每次进 B 都从第 0 帧重新开始，所以切换落地看到的第一个画面总是日出。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/transition/landing.jpg" alt="能量球转场落地后的 World_B" width="1280" height="720" loading="lazy">
+      <figcaption>能量球转场落地后的 B：天空从日出那一帧开始，和时间轴上的第一天对上</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

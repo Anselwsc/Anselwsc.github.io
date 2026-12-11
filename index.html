@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unity 技术美术作品集 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Noto Sans SC'", "'PingFang SC'", "'HarmonyOS Sans SC'", "'Microsoft YaHei'", "system-ui", "sans-serif"],
+          },
+          colors: { ink: "#0b0f0d", paper: "#f4f1ea", accent: "#C08A5E" },
+        },
+      },
+    };
+  }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+
+<style>
+  html, body { font-family: 'Noto Sans SC', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, sans-serif; background: #000; }
+  body { margin: 0; }
+  html { scroll-behavior: smooth; }
+
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* 场景自动轮播的进度 */
+  @keyframes sceneProgress { from { width: 0 } to { width: 100% } }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(22px) scale(.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(18px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+  .fade-1000 { transition: opacity 1000ms ease-in-out; }
+  .hero-ease { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- 效果卡片 ---------- */
+  .work-card .card-media {
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 600ms ease;
+    will-change: transform;
+  }
+  .work-card:hover .card-media,
+  .work-card:focus-visible .card-media { transform: scale(1.05); filter: saturate(1.08) brightness(1.06); }
+  .work-card .card-video { opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+  .work-card:hover .card-video,
+  .work-card:focus-visible .card-video { opacity: 1; }
+  @media (hover: none) { .work-card .card-video { display: none; } }
+
+  .work-card .spot {
+    opacity: 0;
+    transition: opacity 400ms ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255,255,255,0.14), rgba(255,255,255,0.04) 45%, transparent 70%);
+  }
+  .work-card:hover .spot,
+  .work-card:focus-visible .spot { opacity: 1; }
+
+  .work-card .view-pill {
+    position: absolute;
+    left: var(--mx, 50%);
+    top: var(--my, 50%);
+    transform: translate(-50%, -50%) scale(.6);
+    opacity: 0;
+    transition: opacity 300ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 10;
+  }
+  @media (hover: hover) {
+    .work-card:hover .view-pill { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  .work-card .card-title { transition: color 300ms ease; }
+  .work-card:hover .card-title { color: #fff; }
+
+  .work-card .card-index { transition: color 300ms ease; }
+  .work-card:hover .card-index { color: #C08A5E; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .work-card .card-media, .work-card .spot, .work-card .view-pill { transition: none; }
+    .scene-fill { display: none; }
+    [style*="animation"] { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const icon = (paths) => (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    {paths}
+  </svg>
+);
+
+const MenuIcon = icon(<><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" /></>);
+const XIcon = icon(<><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>);
+const ArrowLeft = icon(<><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>);
+const ArrowRight = icon(<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>);
+
+/* 首页展示视频：先用占位素材，录好自己的画面后替换 src */
+const VIDEOS = [
+  { src: "assets/video/hero-01.mp4", label: "蘑菇谷" },
+  { src: "assets/video/hero-02.mp4", label: "水晶坑" },
+  { src: "assets/video/hero-03.mp4", label: "雾廊" },
+  { src: "assets/video/hero-04.mp4", label: "洞厅" },
+];
+
+/* 每段场景停留时长，与进度条动画共用 */
+const SCENE_MS = 10000;
+
+const NAV_LINKS = [
+  { label: "前期准备", href: "#prep" },
+  { label: "效果展示", href: "#effects" },
+  { label: "性能优化", href: "#perf" },
+];
+
+const COPY = {
+  badge: "角色渲染 · 实时特效 · 场景性能优化",
+  headline: "Unity 技术美术作品集",
+  author: "黎安节",
+  sub: "围绕 Unity URP，展示角色材质、场景实时效果与性能优化的设计和实现。",
+};
+
+const TONES = {
+  a: "linear-gradient(135deg,#22322b 0%,#0e1512 55%,#0a0e0c 100%)",
+  b: "linear-gradient(135deg,#33271d 0%,#16100c 55%,#0c0908 100%)",
+  c: "linear-gradient(135deg,#20283a 0%,#0e1219 55%,#0a0d12 100%)",
+  d: "linear-gradient(135deg,#31202a 0%,#150e13 55%,#0d090c 100%)",
+};
+
+/* 02 效果展示：wide 的卡片通栏，位置要保证两列不被拆出空洞 */
+const EFFECTS = [
+  { id: 1, index: "01", title: "NPR 角色", en: "NPR Character", tone: "a", wide: true,
+    href: "npr.html?v=179", image: "assets/npr/npr-card-hd.jpg",
+    video: "assets/npr/npr-card-loop.mp4",
+    desc: "完整角色与五组贴图：眼睛的视差和 GGX 高光、皮肤的二分/边缘光/SSS、面部 SDF，以及头发和布料/皮革的 PBR 材质。案例按效果拆，不按制作步骤排。",
+    tags: ["卡通渲染", "SDF", "皮肤", "PBR"] },
+  { id: 2, index: "02", title: "写实角色", en: "Realistic Character", tone: "c",
+    href: "realistic.html?v=1", image: "assets/realistic/hero-card.jpg",
+    desc: "预积分 SSS 做皮肤，BTDF 补耳鼻透射，双 Lobe GGX 做面部高光；胡子用沿发丝方向的各向异性高光，眼球单独一个 shader，做虹膜缩放、视差和 GGX 高光。和 NPR 角色共用一套棚拍灯光。",
+    tags: ["次表面散射", "眼球", "写实"] },
+  { id: 3, index: "03", title: "水", en: "Water", tone: "d",
+    href: "water.html?v=1", image: "assets/water/water-card-hd.jpg",
+    video: "assets/water/water-loop.mp4",
+    desc: "一个 Pass 手算的水面：屏幕空间折射、深度色带、水下焦散、深度差泡沫，高光和立方体反射收尾。和主世界用的是同一套材质参数。",
+    tags: ["折射", "焦散", "泡沫"] },
+  { id: 4, index: "04", title: "裂缝", en: "Crack", tone: "b", wide: true,
+    href: "crack.html?v=1", image: "assets/crack/hero-card.jpg",
+    desc: "贴地的裂口网格，无光照着色器按高度做遮罩、正弦呼吸；第二个 Pass 把顶点压平只写深度，裂口在任何角度看都是平的。",
+    tags: ["自发光", "深度 Pass"] },
+  { id: 5, index: "05", title: "水晶", en: "Crystal", tone: "b",
+    href: "crystal.html?v=1", image: "assets/crystal/hero-card.jpg",
+    desc: "透光水晶：自发光给体色，背光穿过晶体，Blinn-Phong 高光提亮棱面。阴影投不投单独定，透明队列里自己补一层介质雾。",
+    tags: ["透光", "高光", "自发光"] },
+  { id: 6, index: "06", title: "能量切换", en: "Energy Shield", tone: "a",
+    href: "transition.html?v=1", image: "assets/transition/hero-card.jpg",
+    video: "assets/transition/transition-loop.mp4",
+    desc: "两只相机同时渲染 A 和 B，后处理按场景深度和一颗球的位置决定每个像素显示谁。球从角色脚下长出来，扫过的地面换成 B，球面上再叠噪声能量带和边界接触光。",
+    tags: ["双世界", "后处理", "扫描"] },
+  { id: 7, index: "07", title: "昼夜系统", en: "Day & Night", tone: "c",
+    href: "daynight.html?v=1", image: "assets/daynight/card-dusk.jpg",
+    video: "assets/daynight/daynight-loop.mp4",
+    desc: "手写 skybox 加两层纸片云挂在 Timeline 上，日月方向由无限片段推着走；一盏主光白天跟太阳、夜里跟月亮，颜色随高度从橙回到常色。云层走独立 pivot，不然会被天空的 Transform 曲线锁住。",
+    tags: ["动态天空", "Timeline", "单灯"] },
+  { id: 8, index: "08", title: "GPU 草", en: "GPU Grass", tone: "d",
+    href: "grass.html?v=1", image: "assets/grass/hero-card.jpg",
+    desc: "50 米草地切成 5×5 的 tile，compute 按地形遮罩生成叶片，Voronoi 拉出草簇，视锥/距离剔除加三级 LOD，风和角色推挤都在 GPU 上算。World_B 的草地整块是草层，接 CameraB 和玩家脚边的 GrassCollider。",
+    tags: ["Compute", "LOD", "推挤"] },
+  { id: 9, index: "09", title: "体积雾", en: "Volumetric Fog", tone: "b", wide: true,
+    href: "fog.html?v=1", image: "assets/fog/hero-card.jpg",
+    desc: "World_A 的四层分区雾：远雾墙和贴地薄雾走闭式，体积步进采样主光阴影和局部灯，3D 噪声雾团加体积，最后 1/3 分辨率按深度重建。",
+    tags: ["体积渲染", "Godlight"] },
+];
+
+/* 03 性能优化：数据来自 Demo/Portfolio/Optimization/02_作品集_两个方案记录.md */
+const PERF_KPIS = [
+  { value: "83 → 14", unit: "页", label: "光照贴图页数" },
+  { value: "−83%", unit: "", label: "光照显存 1.33GB → 224MB" },
+  { value: "407 → 565", unit: "个", label: "静态遮挡体" },
+  { value: "5.9", unit: "MB", label: "遮挡数据" },
+];
+
+const LIGHTMAP_ROWS = [
+  { k: "页数", before: "83", after: "14", unit: "页" },
+  { k: "颜色图 BC6H", before: "332", after: "56", unit: "MB" },
+  { k: "方向图 BC7", before: "332", after: "56", unit: "MB" },
+  { k: "Shadowmask", before: "664", after: "112", unit: "MB" },
+  { k: "显存合计", before: "1.33 GB", after: "224 MB", unit: "", accent: true },
+  { k: "lightmap 文件", before: "1.2 GB", after: "312 MB", unit: "", accent: true },
+];
+
+const OCCLUSION_ROWS = [
+  { k: "Occluder", v: "407 → 565" },
+  { k: "Occludee", v: "565" },
+  { k: "遮挡数据", v: "5.9 MB" },
+  { k: "Smallest Occluder", v: "3" },
+  { k: "Smallest Hole", v: "0.3" },
+  { k: "Backface Threshold", v: "100" },
+];
+
+const OCCLUSION_DELTA = [
+  { k: "帧率", v: "56.1 → 76.4 FPS" },
+  { k: "Global Frametime", v: "17.8 → 13.1 ms" },
+  { k: "Draw Calls", v: "1,456 → 613" },
+  { k: "Set Pass Calls", v: "247 → 154" },
+  { k: "Triangles", v: "35.6M → 25.8M" },
+  { k: "Vertices", v: "25.3M → 17.8M" },
+];
+
+const LIGHTMAP_DELTA = [
+  { k: "Texture Memory（Statistics）", v: "1,981.1 → 509.1 MB" },
+  { k: "Total Allocated（Statistics）", v: "22,074.5 → 19,910.6 MB" },
+  { k: "Total Used（Profiler）", v: "21.27 → 19.58 GB" },
+  { k: "Texture（Profiler）", v: "4.30 → 1.42 GB" },
+  { k: "GC Used", v: "112.0 → 82.6 MB" },
+  { k: "帧率", v: "77.4 → 76.2 FPS" },
+  { k: "Draw Calls", v: "613 → 586" },
+  { k: "Set Pass Calls", v: "150 → 150" },
+];
+
+function EffectCard({ item, onOpen }) {
+  const ref = useRef(null);
+  const videoRef = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+  const playPreview = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  };
+  const stopPreview = () => {
+    const v = videoRef.current;
+    if (v) v.pause();
+  };
+  const Tag = item.href ? "a" : "button";
+  const linkProps = item.href ? { href: item.href } : { type: "button", onClick: (e) => onOpen(item, e.currentTarget) };
+
+  return (
+    <Tag
+      ref={ref}
+      {...linkProps}
+      onMouseMove={onMove}
+      onMouseEnter={playPreview}
+      onMouseLeave={stopPreview}
+      onFocus={playPreview}
+      onBlur={stopPreview}
+      aria-label={item.href ? `打开案例：${item.title}` : `查看 ${item.title}`}
+      className="work-card group block w-full text-left focus:outline-none"
+    >
+      <div className={"relative rounded-xl overflow-hidden bg-[#0d1210] " + (item.aspect || (item.wide ? "aspect-[16/10] md:aspect-[21/9]" : "aspect-[16/10]"))}>
+        {item.image ? (
+          <img src={item.image} alt="" loading="lazy"
+               className="card-media absolute inset-0 w-full h-full object-cover" />
+        ) : (
+          <div className="card-media absolute inset-0" style={{ background: TONES[item.tone] }} />
+        )}
+        {item.video && (
+          <video ref={videoRef} src={item.video} poster={item.image} muted loop playsInline preload="metadata"
+                 aria-hidden="true"
+                 className="card-video card-media absolute inset-0 w-full h-full object-cover" />
+        )}
+        <div className="absolute inset-0 opacity-[0.06]"
+             style={{ backgroundImage: "repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 100px)" }} />
+        <div className="spot absolute inset-0" />
+        <div className="card-index absolute top-4 left-4 text-[11px] tracking-[0.18em] text-white/45 num">
+          {item.index}
+        </div>
+        {!item.image && !item.video && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-[10px] tracking-[0.24em] text-white/25">效果视频待补</span>
+          </div>
+        )}
+        <div className="view-pill rounded-full px-4 py-2 text-[11px] tracking-[0.14em] select-none"
+             style={{ background: "rgba(255,255,255,0.94)", color: "#0b0f0d", boxShadow: "0 8px 24px rgba(0,0,0,0.35)" }}>
+          {item.href ? "案例" : "查看"}
+        </div>
+      </div>
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <h3 className={"card-title font-medium text-white/85 " + (item.wide ? "text-xl sm:text-2xl" : "text-lg sm:text-xl")}>
+          {item.title}
+        </h3>
+        <span className="shrink-0 text-[11px] text-white/30 tracking-wide">{item.en}</span>
+      </div>
+      <p className="mt-1.5 text-xs text-white/40 leading-relaxed">{item.tags.join(" · ")}</p>
+    </Tag>
+  );
+}
+
+function EffectModal({ item, onClose, onPrev, onNext }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, onPrev, onNext]);
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-8"
+         role="dialog" aria-modal="true" aria-label={item.title}>
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-md"
+           style={{ animation: "fadeIn .35s ease both" }} onClick={onClose} />
+
+      <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto no-scrollbar rounded-2xl bg-[#0c110f] border border-white/10 shadow-2xl"
+           style={{ animation: "modalIn .5s cubic-bezier(.16,1,.3,1) both" }}>
+
+        <button type="button" onClick={onClose} aria-label="关闭"
+                className="absolute top-4 right-4 z-10 liquid-glass rounded-full w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 transition-colors duration-300">
+          <XIcon className="w-4 h-4" />
+        </button>
+
+        <div className="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden">
+          <div className="absolute inset-0" style={{ background: TONES[item.tone] }} />
+          <div className="absolute inset-0 opacity-[0.06]"
+               style={{ backgroundImage: "repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 100px)" }} />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-[10px] tracking-[0.24em] text-white/25">效果视频待补</span>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0c110f] to-transparent" />
+        </div>
+
+        <div className="px-6 sm:px-10 pb-8 -mt-6 relative">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-3">
+            <div>
+              <h2 className="text-3xl sm:text-5xl font-medium text-white">{item.title}</h2>
+              <p className="mt-1 text-xs text-white/35 tracking-[0.14em]">{item.en}</p>
+            </div>
+            <span className="text-[11px] tracking-[0.18em] text-white/40 shrink-0 num">
+              {item.index} / {String(EFFECTS.length).padStart(2, "0")}
+            </span>
+          </div>
+
+          <p className="mt-4 max-w-2xl text-sm sm:text-[15px] leading-[1.9] text-white/65">
+            {item.desc}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {item.tags.map((t, i) => (
+              <span key={i} className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-white/55">
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-8 border-t border-white/10 pt-5 text-xs text-white/30">
+            这一项还没写完整拆解。现在先放效果和用到的技术点；着色器、前后对比和性能数字后面补。
+          </p>
+
+          <div className="mt-5 flex items-center justify-between">
+            <button type="button" onClick={onPrev}
+                    className="flex items-center gap-2 text-sm text-white/55 hover:text-white transition-colors duration-300">
+              <ArrowLeft className="w-4 h-4" /> 上一项
+            </button>
+            <button type="button" onClick={onNext}
+                    className="flex items-center gap-2 text-sm text-white/55 hover:text-white transition-colors duration-300">
+              下一项 <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeltaTable({ rows }) {
+  return (
+    <div className="mt-4 border-t border-white/10">
+      {rows.map((r) => (
+        <div key={r.k} className="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/[0.07]">
+          <span className="text-xs text-white/40">{r.k}</span>
+          <span className="text-xs text-white/75 num text-right">{r.v}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PerfShot({ tag, src, alt, note, wide, w = 1800, h = 1018 }) {
+  return (
+    <figure className={wide ? "md:col-span-2" : ""}>
+      <a href={src} target="_blank" rel="noreferrer" className="group block">
+        <img src={src} width={w} height={h} alt={alt} loading="lazy"
+             className="w-full rounded-lg border border-white/10 transition-colors duration-300 group-hover:border-white/25" />
+      </a>
+      <figcaption className="mt-2 flex items-baseline gap-2 text-[10px] text-white/30 leading-[1.7]">
+        <span className="shrink-0 text-white/50">{tag}</span>
+        <span>{note}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function App() {
+  const [activeVideo, setActiveVideo] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openId, setOpenId] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
+  const videoRefs = useRef([]);
+  const cooldown = useRef(null);
+  const lastFocus = useRef(null);
+  const heroRef = useRef(null);
+
+  const switchVideo = useCallback((index) => {
+    if (index === activeVideo || isTransitioning) return;
+    // 切进来的场景从头播，保证每段都完整放完
+    const next = videoRefs.current[index];
+    if (next) { try { next.currentTime = 0; } catch (e) {} }
+    setActiveVideo(index);
+    setIsTransitioning(true);
+    clearTimeout(cooldown.current);
+    cooldown.current = setTimeout(() => setIsTransitioning(false), 1000);
+  }, [activeVideo, isTransitioning]);
+
+  useEffect(() => () => clearTimeout(cooldown.current), []);
+
+  useEffect(() => {
+    const locked = menuOpen || openId !== null;
+    document.body.style.overflow = locked ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen, openId]);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // 首屏是否可见：控制自动轮播与视频播放，滚走后不再空耗
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // 只播当前一段：切走的暂停，切回的从头放；滚出首屏全部暂停
+  useEffect(() => {
+    videoRefs.current.forEach((el, i) => {
+      if (!el) return;
+      if (i === activeVideo && heroVisible) {
+        if (el.ended) el.currentTime = 0;
+        const p = el.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        el.pause();
+      }
+    });
+  }, [activeVideo, heroVisible]);
+
+  // 每段播完自动切下一段，洞厅之后回到蘑菇谷
+  const onSceneEnded = useCallback((i) => {
+    if (i === activeVideo) switchVideo((i + 1) % VIDEOS.length);
+  }, [activeVideo, switchVideo]);
+
+  useEffect(() => {
+    if (openId === null && lastFocus.current) {
+      lastFocus.current.focus({ preventScroll: true });
+      lastFocus.current = null;
+    }
+  }, [openId]);
+
+  const openItem = EFFECTS.find((e) => e.id === openId) || null;
+
+  const step = (dir) => {
+    if (!openItem) return;
+    const i = EFFECTS.findIndex((e) => e.id === openItem.id);
+    setOpenId(EFFECTS[(i + dir + EFFECTS.length) % EFFECTS.length].id);
+  };
+
+  return (
+    <div className="relative bg-black">
+
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 h-24 sm:h-28 z-30 pointer-events-none transition-opacity duration-500 bg-gradient-to-b from-black/75 via-black/35 to-transparent"
+        style={{ opacity: scrolled ? 1 : 0 }}
+      />
+
+      <header className="fixed inset-x-0 top-0 z-[55] px-5 sm:px-8 md:px-12 pt-5 sm:pt-7 flex items-center justify-between pointer-events-none">
+        <a href="#top" className="pointer-events-auto text-white text-lg sm:text-xl font-medium tracking-[0.08em] select-none">
+          黎安节
+        </a>
+
+        <nav className="pointer-events-auto hidden md:flex items-center gap-1 liquid-glass rounded-full pl-2 pr-2 py-2">
+          {NAV_LINKS.map((l) => (
+            <a key={l.label} href={l.href}
+               className="px-4 py-1.5 text-sm text-white/85 hover:text-white transition-colors duration-200">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+          className="pointer-events-auto md:hidden liquid-glass rounded-full w-11 h-11 flex items-center justify-center text-white"
+        >
+          <span className="relative block w-5 h-5">
+            <MenuIcon className="absolute inset-0 w-5 h-5 transition-all duration-300 hero-ease"
+              style={{ transform: menuOpen ? "rotate(90deg) scale(0.75)" : "rotate(0deg) scale(1)", opacity: menuOpen ? 0 : 1 }} />
+            <XIcon className="absolute inset-0 w-5 h-5 transition-all duration-300 hero-ease"
+              style={{ transform: menuOpen ? "rotate(0deg) scale(1)" : "rotate(-90deg) scale(0.75)", opacity: menuOpen ? 1 : 0 }} />
+          </span>
+        </button>
+      </header>
+
+      {/* ---------- Hero ---------- */}
+      <section id="top" ref={heroRef} className="relative w-full overflow-hidden bg-black" style={{ height: "100dvh", minHeight: "100vh" }}>
+
+        <div className="absolute inset-0 z-0">
+          {VIDEOS.map((v, i) => (
+            <video
+              key={v.src}
+              ref={(el) => {
+                videoRefs.current[i] = el;
+                if (el) {
+                  el.muted = true;
+                  el.setAttribute("muted", "");
+                }
+              }}
+              src={v.src}
+              muted playsInline
+              preload={i === activeVideo || i === (activeVideo + 1) % VIDEOS.length ? "auto" : "metadata"}
+              onEnded={() => onSceneEnded(i)}
+              className={"absolute inset-0 w-full h-full object-cover fade-1000 " + (i === activeVideo ? "opacity-100" : "opacity-0")}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/70" />
+          {/* 中部再压一层柔光，保证标题在亮场景上也读得清 */}
+          <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 64% 50% at 50% 46%, rgba(0,0,0,0.32), rgba(0,0,0,0.10) 58%, transparent 80%)" }} />
+        </div>
+
+        <div className="relative z-[2] flex flex-col h-full w-full pt-20 sm:pt-24">
+
+          <main className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 text-center">
+            <div className="flex flex-col items-center w-full" style={{ color: "#ffffff" }}>
+
+              <p className="text-[11px] sm:text-xs tracking-[0.22em] text-white/60">
+                {COPY.badge}
+              </p>
+
+              <h1 className="mt-6 sm:mt-8 text-[30px] leading-[1.3] sm:text-[40px] md:text-5xl lg:text-[62px] font-medium tracking-[0.05em]">
+                {COPY.headline}
+              </h1>
+
+              <p className="mt-5 sm:mt-6 text-sm sm:text-base tracking-[0.2em] text-white/85">
+                {COPY.author}
+              </p>
+
+              <p className="mt-5 sm:mt-6 max-w-xl text-[13px] sm:text-[15px] leading-[1.9] text-white/65">
+                {COPY.sub}
+              </p>
+
+              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center gap-3">
+                <a href="#effects"
+                   className="rounded-full bg-white px-7 py-3 text-sm font-medium text-[#0b1220] transition-colors duration-300 hover:bg-white/90">
+                  查看作品
+                </a>
+                <a href="#perf"
+                   className="rounded-full border border-white/30 px-7 py-3 text-sm text-white/90 transition-colors duration-300 hover:border-white/60 hover:text-white">
+                  性能优化
+                </a>
+              </div>
+
+              <div className="mt-10 sm:mt-12 flex items-center gap-5 sm:gap-8">
+                {VIDEOS.map((v, i) => {
+                  const active = i === activeVideo;
+                  return (
+                    <button
+                      key={v.label}
+                      type="button"
+                      onClick={() => switchVideo(i)}
+                      disabled={isTransitioning && !active}
+                      aria-pressed={active}
+                      className="pt-1 pb-2 text-xs sm:text-sm transition-opacity duration-300 disabled:cursor-default num"
+                      style={{
+                        color: "inherit",
+                        opacity: active ? 1 : 0.5,
+                      }}
+                      onMouseEnter={(e) => { if (!active) e.currentTarget.style.opacity = 0.8; }}
+                      onMouseLeave={(e) => { if (!active) e.currentTarget.style.opacity = 0.5; }}
+                    >
+                      <span className="block">{v.label}</span>
+                      <span aria-hidden="true" className="relative mt-2 block h-[2px] w-full">
+                        <span className="absolute inset-0" style={{ background: "currentColor", opacity: 0.18 }} />
+                        {active && (
+                          <span
+                            key={`${activeVideo}-${heroVisible}`}
+                            className="scene-fill absolute left-0 top-0 h-full"
+                            style={{
+                              background: "#C08A5E",
+                              width: 0,
+                              animation: `sceneProgress ${SCENE_MS}ms linear forwards`,
+                              animationPlayState: heroVisible ? "running" : "paused",
+                            }}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      {/* ---------- 01 前期准备 ---------- */}
+      <section id="prep" className="relative bg-ink text-paper px-5 sm:px-8 md:px-12 py-20 sm:py-28 scroll-mt-0">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-6">
+              <p className="text-[11px] tracking-[0.28em] text-white/35"><span className="text-accent">01</span> / 前期准备</p>
+              <h2 className="mt-4 text-3xl sm:text-5xl font-medium leading-[1.25] text-white tracking-[0.02em]">
+                瓷语行者
+              </h2>
+              <p className="mt-5 max-w-xl text-sm sm:text-[15px] text-white/50 leading-[1.95]">
+                AI 生成概念、三视图和初始网格；拆件、改比例、拓扑、UV、贴图、蒙皮、材质与 Unity 接入由手工完成。
+              </p>
+
+              <ul className="mt-7 flex flex-wrap items-center gap-y-2 text-[11px] tracking-[0.14em] text-white/45">
+                <li>模型整理</li>
+                <li aria-hidden="true" className="mx-3 text-white/20">·</li>
+                <li>骨骼蒙皮</li>
+                <li aria-hidden="true" className="mx-3 text-white/20">·</li>
+                <li>材质与 Unity 接入</li>
+              </ul>
+
+              <a href="prep.html" className="mt-9 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0b1220] transition-colors duration-300 hover:bg-white/90">
+                查看制作过程 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <figure className="lg:col-span-6 justify-self-center lg:justify-self-end">
+              <img src="assets/npr/steps/11.jpg" width="620" height="1440" loading="lazy"
+                   alt="瓷语行者在 Unity URP 中的最终角色"
+                   className="w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[300px] h-auto rounded-lg bg-[#0d1210]" />
+              <figcaption className="mt-3 text-[11px] leading-[1.8] text-white/35">
+                Unity URP 实时渲染
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 02 效果展示 ---------- */}
+      <section id="effects" className="relative bg-[#070a09] text-paper px-5 sm:px-8 md:px-12 py-20 sm:py-28 scroll-mt-0">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] text-white/35"><span className="text-accent">02</span> / 效果展示</p>
+              <h2 className="mt-4 text-3xl sm:text-5xl font-medium leading-[1.25] text-white tracking-[0.02em]">
+                九个实时效果
+              </h2>
+              <p className="mt-4 max-w-xl text-sm text-white/45 leading-[1.9]">
+                九项都在同一个 URP 工程里实时跑。水、裂缝、水晶、体积雾、写实角色已经写成完整拆解，按效果逐项讲方法和关键代码；其余先放效果，后面按同样的方式补。
+              </p>
+            </div>
+            <p className="text-[11px] tracking-[0.2em] text-white/40 shrink-0 num">
+              {String(EFFECTS.length).padStart(2, "0")} 项
+            </p>
+          </div>
+
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 sm:gap-y-14">
+            {EFFECTS.map((item, i) => (
+              <div key={item.id} className={item.wide ? "md:col-span-2" : ""}
+                   style={{ animation: "cardIn .6s cubic-bezier(.16,1,.3,1) both", animationDelay: `${i * 60}ms` }}>
+                <EffectCard item={item} onOpen={(it, el) => { lastFocus.current = el; setOpenId(it.id); }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 03 性能优化 ---------- */}
+      <section id="perf" className="relative bg-ink text-paper px-5 sm:px-8 md:px-12 py-20 sm:py-28 scroll-mt-0">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] text-white/35"><span className="text-accent">03</span> / 性能优化</p>
+              <h2 className="mt-4 text-3xl sm:text-5xl font-medium leading-[1.25] text-white tracking-[0.02em]">
+                World_A 的两项性能优化
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm text-white/45 leading-[1.9]">
+                World_A 是一个 460MB 的风格化洞穴场景，目标是 1920×1080 下画面不降级、帧率稳住。真跑起来之后，先顶不住的是显存和 Draw Call，所以一共做了两项优化：一项把光照贴图的密度按物体大小重新分了一遍，一项把一直没生效的遮挡剔除烘了出来。两项都尽量不动画面，改完的数字记在下面。
+              </p>
+            </div>
+            <p className="text-[11px] tracking-[0.2em] text-white/40 shrink-0 num">共 2 项</p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-lg overflow-hidden">
+            {PERF_KPIS.map((kpi) => (
+              <div key={kpi.label} className="bg-ink px-5 py-6">
+                <p className="text-2xl sm:text-3xl font-medium text-white num">
+                  {kpi.value}<span className="ml-1 text-sm font-normal text-white/40">{kpi.unit}</span>
+                </p>
+                <p className="mt-2 text-[11px] text-white/40 leading-[1.6]">{kpi.label}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 优化一：光照贴图 */}
+          <div className="mt-16 sm:mt-24">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/10 pb-4">
+              <span className="text-[11px] tracking-[0.24em] text-accent num">优化 01</span>
+              <h3 className="text-xl sm:text-2xl font-medium text-white">光照贴图预算</h3>
+              <span className="ml-auto text-[10px] tracking-[0.18em] text-white/25">显存 / 烘焙</span>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-14">
+              <div>
+                <p className="text-[11px] tracking-[0.2em] text-white/35">问题</p>
+                <p className="mt-2 text-sm text-white/50 leading-[1.95]">
+                  这件事的起点是烘焙时撞过一次整机内存耗尽。翻 Baked Lightmaps 才发现，场景里 83 张 2048² 的页只服务 160 个受光物体，而且所有物体的 Scale in Lightmap 都是 1.00，44 米的岩石和 2 米的小道具用同一个密度。颜色图 BC6H 332MB、方向图 BC7 332MB、Shadowmask 664MB，加起来 1.33GB，场景目录里的 lightmap 文件也有 1.2GB。Statistics 里 Texture Memory 当时是 1.98GB。
+                </p>
+
+                <p className="mt-6 text-[11px] tracking-[0.2em] text-white/35">改法</p>
+                <p className="mt-2 text-sm text-white/50 leading-[1.95]">
+                  按物体类型把密度降下来：island 52 个、Rock2 30 个、Rock1 28 个、Rock1(1) 28 个、stone 11 个统一从 1.0 降到 0.5，Cave Wall 11 个降到 0.75。Directional 模式、Shadowmask、25 texels/unit 的分辨率都没动，小于 2 米的 10 株花也留着 Contribute GI，断 GI 会变黑。然后重烘，Progressive CPU 跑了 5–6 分钟，编辑器峰值内存 21GB 左右。
+                </p>
+              </div>
+
+              <div>
+                <div className="flex items-baseline justify-between border-b border-white/10 pb-2">
+                  <span className="text-[11px] tracking-[0.2em] text-white/35">重烘结果</span>
+                  <span className="text-[10px] text-white/25 num">Before → After</span>
+                </div>
+                {LIGHTMAP_ROWS.map((r) => (
+                  <div key={r.k} className="flex items-baseline justify-between py-3 border-b border-white/[0.07]">
+                    <span className={"text-xs " + (r.accent ? "text-white/70" : "text-white/40")}>{r.k}</span>
+                    <span className="text-xs num">
+                      <span className="text-white/25">{r.before}</span>
+                      <span className="mx-2 text-accent/70">→</span>
+                      <span className={r.accent ? "text-accent" : "text-white/75"}>{r.after}</span>
+                      {r.unit && <span className="ml-1 text-white/25">{r.unit}</span>}
+                    </span>
+                  </div>
+                ))}
+                <p className="mt-3 text-[10px] text-white/30 leading-[1.7]">
+                  页数比动手前估的 22–23 页还少，XAtlas Repack 把零碎的 UV 页合并了。
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 flex items-baseline justify-between">
+              <p className="text-[11px] tracking-[0.2em] text-white/35">实测对比</p>
+              <span className="text-[10px] text-white/25">点击图片放大</span>
+            </div>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <PerfShot tag="重烘前" src="assets/perf/lightmap-before.jpg"
+                        alt="重烘前 Statistics：Texture 1,981.1MB，Total 22,074.5MB"
+                        note="Texture 1,981.1MB，Total 22,074.5MB，613 Draw Calls，150 Set Pass。" />
+              <PerfShot tag="重烘后" src="assets/perf/lightmap-after.jpg"
+                        alt="重烘后 Statistics：Texture 509.1MB，Total 19,910.6MB"
+                        note="Texture 509.1MB，Total 19,910.6MB，586 Draw Calls，150 Set Pass。" />
+              <PerfShot wide w={1146} h={253} tag="重烘前" src="assets/perf/memory-before.jpg"
+                        alt="重烘前 Profiler Memory：Total 21.27GB，Texture 4.30GB"
+                        note="Profiler：Total 21.27GB，Texture 4.30GB，Mesh 0.80GB，GC 112.0MB。" />
+              <PerfShot wide w={1422} h={253} tag="重烘后" src="assets/perf/memory-after.jpg"
+                        alt="重烘后 Profiler Memory：Total 19.58GB，Texture 1.42GB"
+                        note="Profiler：Total 19.58GB，Texture 1.42GB，Mesh 0.80GB，GC 82.6MB。" />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-10">
+              <p className="text-[11px] tracking-[0.2em] text-white/35">参数变化</p>
+              <div>
+                <DeltaTable rows={LIGHTMAP_DELTA} />
+                <p className="mt-3 text-[10px] text-white/25 leading-[1.7]">
+                  帧率基本没动（77.4 → 76.2），这项省的是显存和烘焙内存，不是帧率。Mesh 和对象数也基本持平，Material 从 340 变成 356 是两次采样之间的差别，和这项改动无关。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 优化二：遮挡剔除 */}
+          <div className="mt-16 sm:mt-24">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/10 pb-4">
+              <span className="text-[11px] tracking-[0.24em] text-accent num">优化 02</span>
+              <h3 className="text-xl sm:text-2xl font-medium text-white">遮挡剔除</h3>
+              <span className="ml-auto text-[10px] tracking-[0.18em] text-white/25">不可见几何</span>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-14">
+              <div>
+                <p className="text-[11px] tracking-[0.2em] text-white/35">问题</p>
+                <p className="mt-2 text-sm text-white/50 leading-[1.95]">
+                  第二项是遮挡剔除。这项其实标记早就有，只是从来没烘过，等于没开。蘑菇谷这个视角只有 56 FPS，Statistics 里 1,456 个 Draw Call、247 个 Set Pass、35.6M 三角形；洞穴、悬崖和建筑有很多几何在视野外，或者被墙挡得严严实实，却还在提交。查的时候才发现场景里没有 OcclusionCullingData，umbraDataSize 是 0。
+                </p>
+
+                <p className="mt-6 text-[11px] tracking-[0.2em] text-white/35">改法</p>
+                <p className="mt-2 text-sm text-white/50 leading-[1.95]">
+                  把该挡东西的几何补成 occluder：Cave Wall 下的 Cliff 48 个、Rock2 30 个、Hall_CeilingSeal 99 个、House 和桥 3 个，总数到 565 个。水面这种透明物体两个都不勾，勾了容易出问题；小道具只勾 occludee。烘焙参数是 Smallest Occluder 3、Smallest Hole 0.3、Backface 100，相机上打开 useOcclusionCulling，最后生成了 5.9MB 的数据。
+                </p>
+                <p className="mt-4 text-sm text-white/50 leading-[1.95]">
+                  检查的时候用 Visualize 看四个区有没有漏剔和误剔。遮挡剔除本身不改画面，参数配对之后该显示的东西还是在，主要收益在洞穴、隧道和洞厅这种遮挡很重的场景。
+                </p>
+              </div>
+
+              <div>
+                <div className="flex items-baseline justify-between border-b border-white/10 pb-2">
+                  <span className="text-[11px] tracking-[0.2em] text-white/35">标记与烘焙</span>
+                  <span className="text-[10px] text-white/25 num">After</span>
+                </div>
+                {OCCLUSION_ROWS.map((r) => (
+                  <div key={r.k} className="flex items-baseline justify-between py-3 border-b border-white/[0.07]">
+                    <span className="text-xs text-white/40">{r.k}</span>
+                    <span className="text-xs text-white/75 num">{r.v}</span>
+                  </div>
+                ))}
+                <p className="mt-3 text-[10px] text-white/30 leading-[1.7]">
+                  水晶、水、光柱、雾片这类透明物不勾 Occluder；小道具只勾 Occludee。
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 flex items-baseline justify-between">
+              <p className="text-[11px] tracking-[0.2em] text-white/35">实测对比</p>
+              <span className="text-[10px] text-white/25">点击图片放大</span>
+            </div>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <PerfShot tag="剔除前" src="assets/perf/occlusion-before.jpg"
+                        alt="遮挡剔除前 Statistics：56.1 FPS，1,456 Draw Calls"
+                        note="56.1 FPS，17.8ms，1,456 Draw Calls，247 Set Pass，35.6M 三角形。" />
+              <PerfShot tag="剔除后" src="assets/perf/occlusion-after.jpg"
+                        alt="遮挡剔除后 Statistics：76.4 FPS，613 Draw Calls"
+                        note="76.4 FPS，13.1ms，613 Draw Calls，154 Set Pass，25.8M 三角形。" />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-10">
+              <p className="text-[11px] tracking-[0.2em] text-white/35">参数变化</p>
+              <div>
+                <DeltaTable rows={OCCLUSION_DELTA} />
+                <p className="mt-3 text-[10px] text-white/25 leading-[1.7]">
+                  左图 56.1 FPS、1,456 个 Draw Call，右图 76.4 FPS、613 个。两张图的机位不完全一样，这组数字只能看趋势：被完全挡住的几何不再提交之后，Draw Call 和三角形都下来了。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-3 sm:gap-10 border-t border-white/10 pt-8">
+            <p className="text-[11px] tracking-[0.24em] text-white/35">没做的部分</p>
+            <p className="text-xs text-white/40 leading-[1.9]">
+              有几件事没做：Directional 和 Shadowmask 保持原样，没有为了省显存改成 Non-Directional；透明物体没做实例化；Static Shadow Caster 在 URP 里不起作用，也就没在这上面花时间。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 页脚 ---------- */}
+      <footer id="contact" className="bg-ink px-5 sm:px-8 md:px-12 pb-10 scroll-mt-24">
+        <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-4 border-t border-white/5 pt-8">
+          <div>
+            <p className="text-sm font-medium text-white/70">{COPY.author}</p>
+            <p className="mt-1 text-[11px] text-white/40">技术美术 · Unity URP</p>
+          </div>
+          <div className="flex items-center gap-6 text-[11px] text-white/30">
+            <span>邮箱待填</span>
+            <a href="#top" className="hover:text-white/70 transition-colors duration-300">回到顶部 ↑</a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ---------- 移动端菜单 ---------- */}
+      <div className={"fixed inset-0 z-50 md:hidden " + (menuOpen ? "pointer-events-auto" : "pointer-events-none")}
+           aria-hidden={!menuOpen}>
+        <div onClick={() => setMenuOpen(false)}
+             className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 hero-ease"
+             style={{ opacity: menuOpen ? 1 : 0 }} />
+        <div className="relative h-full flex flex-col items-center justify-center px-8">
+          {NAV_LINKS.map((l, i) => (
+            <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)}
+               className="block text-white text-3xl py-3 transition-all duration-500 hero-ease"
+               style={{
+                 opacity: menuOpen ? 1 : 0,
+                 transform: menuOpen ? "translateY(0)" : "translateY(16px)",
+                 transitionDelay: menuOpen ? `${100 + i * 50}ms` : "0ms",
+               }}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {openItem && (
+        <EffectModal item={openItem} onClose={() => setOpenId(null)} onPrev={() => step(-1)} onNext={() => step(1)} />
+      )}
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+
+</body>
+</html>

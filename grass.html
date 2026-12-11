@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPU 草 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  figure.shot { margin: 28px 0 0; }
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#111614; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+  figure.shot.map img { background:#f4f1ea; }
+
+  .figrow { display: grid; gap: 18px; margin-top: 28px; }
+  .figrow figure.shot { margin: 0; }
+  @media (min-width: 768px) {
+    .figrow.two { grid-template-columns: 1fr 1fr; align-items: start; }
+    .figrow.wide-left { grid-template-columns: 1.55fr 1fr; align-items: start; }
+  }
+
+  .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; margin-top:36px; border:1px solid rgba(255,255,255,.08); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.08); }
+  @media (min-width: 768px) { .kpis { grid-template-columns:repeat(4,1fr); } }
+  .kpi { background:#0b0f0d; padding:16px 16px 15px; }
+  .kpi .v { font-size:20px; letter-spacing:.01em; color:#fff; }
+  .kpi .v span { font-size:11px; color:rgba(255,255,255,.4); margin-left:2px; }
+  .kpi .l { margin-top:5px; font-size:10.5px; letter-spacing:.05em; color:rgba(255,255,255,.35); }
+
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:11px; color:rgba(255,255,255,.4); }
+  .legend i { display:inline-block; width:16px; height:2px; margin-right:6px; vertical-align:middle; border-radius:2px; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+  .compare-cap { display:flex; justify-content:space-between; margin-top:10px; font-size:11px; color:rgba(255,255,255,.35); }
+
+  .diagram { margin-top:28px; border:1px solid rgba(255,255,255,.07); border-radius:12px; background:#0d1412; padding:18px 18px 12px; }
+  .diagram svg { display:block; width:100%; height:auto; }
+  .diagram text { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; }
+  .diagram figcaption { margin-top:8px; font-size:11px; line-height:1.8; color:rgba(255,255,255,.35); }
+
+  .chain { margin-top:26px; padding-left:18px; border-left:1px solid rgba(192,138,94,.38); }
+  .chain-step { position:relative; padding-bottom:18px; }
+  .chain-step:last-child { padding-bottom:0; }
+  .chain-step::before { content:""; position:absolute; left:-22px; top:5px; width:7px; height:7px; border-radius:999px; background:#C08A5E; }
+  .chain-step b { display:block; font-size:10px; letter-spacing:.12em; color:rgba(192,138,94,.8); font-weight:400; }
+  .chain-step strong { display:block; margin-top:3px; font-size:13px; font-weight:500; color:rgba(255,255,255,.84); }
+  .chain-step span { display:block; margin-top:3px; font-size:11px; line-height:1.75; color:rgba(255,255,255,.38); }
+
+  .spec { margin-top:24px; border-top:1px solid rgba(255,255,255,.08); }
+  .spec-row { display:grid; grid-template-columns:10rem minmax(0,1fr); gap:16px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.07); font-size:12.5px; line-height:1.8; color:rgba(255,255,255,.54); }
+  .spec-row b { color:rgba(255,255,255,.82); font-weight:500; }
+  .spec-row code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; color:#d8c3a9; }
+  @media (max-width: 639px) { .spec-row { grid-template-columns:1fr; gap:4px; } }
+
+  .note { margin-top:22px; padding:14px 16px; border-left:2px solid rgba(192,138,94,.6); background:rgba(192,138,94,.045); font-size:12px; line-height:1.85; color:rgba(255,255,255,.48); }
+  .note b { color:rgba(255,255,255,.76); font-weight:500; }
+  .source { margin-top:26px; padding-top:16px; border-top:1px solid rgba(255,255,255,.07); font-size:10.5px; line-height:1.9; color:rgba(255,255,255,.3); }
+  .source code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:rgba(255,255,255,.44); }
+
+  .wires { margin-top:22px; border-top:1px solid rgba(255,255,255,.07); }
+  .wire { display:grid; grid-template-columns: 88px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:12.5px; line-height:1.8; }
+  .wire .k { color:rgba(255,255,255,.32); letter-spacing:.06em; }
+  .wire .v { color:rgba(255,255,255,.66); }
+  .wire .v code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11.5px; color:#d8c3a9; }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden xl:flex items-center gap-4 text-[11px] tracking-[0.12em] text-white/40">
+      <a href="#system" class="hover:text-white transition-colors">管线</a>
+      <a href="#gen" class="hover:text-white transition-colors">生成</a>
+      <a href="#tile" class="hover:text-white transition-colors">切分</a>
+      <a href="#clump" class="hover:text-white transition-colors">草簇</a>
+      <a href="#lod" class="hover:text-white transition-colors">LOD</a>
+      <a href="#wind" class="hover:text-white transition-colors">风</a>
+      <a href="#push" class="hover:text-white transition-colors">交互</a>
+      <a href="#look" class="hover:text-white transition-colors">光照</a>
+      <a href="#world" class="hover:text-white transition-colors">接线</a>
+      <a href="#summary" class="hover:text-white transition-colors">总结</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="xl:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#system" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">管线</a>
+    <a href="#gen" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">生成</a>
+    <a href="#tile" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">切分</a>
+    <a href="#clump" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">草簇</a>
+    <a href="#lod" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">LOD</a>
+    <a href="#wind" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">风</a>
+    <a href="#push" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">交互</a>
+    <a href="#look" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">光照</a>
+    <a href="#world" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">接线</a>
+    <a href="#summary" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">总结</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <img class="absolute inset-0 w-full h-full object-cover opacity-85"
+       src="assets/grass/hero.jpg" alt="World_B 的草地和站在草里的角色" width="1920" height="1080">
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/45 to-black/15"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.5) 34%, rgba(11,15,13,0) 64%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / GPU 草</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">GPU 草</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">GPU Grass · Unity 6.6 · URP · Compute Shader</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        World_B 的这片草不是一棵一棵摆进场景的。50 米见方的地形上，CPU 每帧只决定哪几块 tile 要画，然后把参数递给 compute。叶片的位置、朝向、高度、风、被角色压下去的形状，都在 GPU 上算，最后由一次间接绘制交出去。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">GIF 3s 循环 · 静帧 1920×1080 · MSAA 4×</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#gen" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从一片叶子开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 概览 / 管线 -->
+<section id="system" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">先看全貌</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一块 50 米的草地，25 块 tile</h2>
+    <div class="prose-c">
+      <p>World_B 这块草地是单独的地形块，50 米见方。草的生成、切 tile、草簇、剔除、LOD、风、角色推挤，是同一套 <span class="inline-code">GrassSystem</span> 里的几层，拆开看各自只做一件事，合起来才是画面里的这片草。</p>
+      <p>CPU 不生成叶片，也不读回数量。它每帧只做三件事：选 tile、绑地形参数、发 dispatch；叶片由 compute 追加到一个 Append buffer，最后用 GPU 上的计数器做一次间接绘制。</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v num">25 <span>块</span></div><div class="l">10 米 tile，5×5</div></div>
+      <div class="kpi"><div class="v num">128² <span>点/tile</span></div><div class="l">最高一档的生成分辨率</div></div>
+      <div class="kpi"><div class="v num">3 <span>级</span></div><div class="l">LOD，128 / 64 / 32</div></div>
+      <div class="kpi"><div class="v num">1.7 <span>米</span></div><div class="l">角色推草的半径</div></div>
+    </div>
+
+    <div class="chain" aria-label="GPU 草的每帧执行顺序">
+      <div class="chain-step">
+        <b>01 · LateUpdate</b>
+        <strong>g2.LateUpdate()</strong>
+        <span><code>[DefaultExecutionOrder(10000)]</code>；等第三人称相机和 CameraB 同步写完本帧位姿。</span>
+      </div>
+      <div class="chain-step">
+        <b>02 · 选 tile</b>
+        <strong>UpdateGrassTiles()</strong>
+        <span>以相机为中心取 35 米窗口，按地形 5×5 切块；视锥剔除后，超过 25 块时按距离保留最近的。</span>
+      </div>
+      <div class="chain-step">
+        <b>03 · 递参数</b>
+        <strong>UpdateGpuParameters()</strong>
+        <span>清空 Append 计数器；逐块绑定高度图、遮罩通道、LOD 分辨率和间距，然后 <code>Dispatch(0)</code>。</span>
+      </div>
+      <div class="chain-step">
+        <b>04 · GPU 生成</b>
+        <strong>1.compute · Main</strong>
+        <span>每个点过遮罩、距离抽稀、视锥、草簇、风和推挤；活下来的叶片用 <code>AppendStructuredBuffer</code> 追加，记录 19 个 float。</span>
+      </div>
+      <div class="chain-step">
+        <b>05 · 间接绘制</b>
+        <strong>RenderGrass()</strong>
+        <span><code>CopyCount</code> 把 Append 计数写到 <code>argsBuffer</code>；<code>DrawProceduralIndirect</code> 直接按 GPU 数量绘制。</span>
+      </div>
+      <div class="chain-step">
+        <b>06 · 着色</b>
+        <strong>1.shader · vert / frag</strong>
+        <span>顶点按 19 float 记录重建贝塞尔、宽窄、风相位和推挤；片元算 albedo、SH、主光和阴影接收。</span>
+      </div>
+    </div>
+    <p class="text-[10.5px] leading-[1.8] text-white/30 mt-3">按 <code>g2.cs</code> / <code>1.compute</code> / <code>1.shader</code> 的实际调用顺序绘制，不是引擎截图。</p>
+
+    <div class="code">
+      <div class="code-head"><span>g2.cs</span><span>一次间接绘制</span></div>
+<pre>ComputeBuffer.CopyCount(grassBladesBuffer, argsBuffer, sizeof(int));
+Graphics.DrawProceduralIndirect(
+    material, bounds, MeshTopology.Triangles, argsBuffer, 0,
+    null, null,
+    UnityEngine.Rendering.ShadowCastingMode.Off,
+    true, gameObject.layer);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>这里的 <span class="inline-code">CopyCount</span> 只把 GPU 的追加计数写到参数 buffer 的第二个 int，CPU 仍然不知道这一帧有多少片草；真正的实例数由 <span class="inline-code">DrawProceduralIndirect</span> 在 GPU 上读取。所以草的密度可以随视角、距离和 tile 数变化，而 C# 侧不用每帧回读 buffer。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 生成 -->
+<section id="gen" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">从地形上长出来</h2>
+    <div class="prose-c">
+      <p>每个 tile 先 dispatch 一张 128×128 的点阵。每个点先加一点 jitter，再按归一化的 XZ 去采样地形的遮罩：权重低于 0.5 的点直接 return，不生成叶片；活下来的点用高度图取地面高度，再按 hash 生成高度、宽度、倾斜和弯曲。一个点最后变成 19 个 float 的叶片记录。</p>
+      <p>这里用的是 Append 结构的 buffer：GPU 一边算一边往后追加，最后绘制时只读计数器，不需要 CPU 知道这一帧到底有多少片草。绘制是一次 <span class="inline-code">DrawProceduralIndirect</span>，参数都在 GPU 上。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.compute</span><span>遮罩、高度、叶片属性</span></div>
+<pre><span class="c">// 先看遮罩：这一层地形哪里长草</span>
+float2 normalizedPos = (position.xz - _TerrainPosition.xz) / _TerrainSizeXZ;
+if (SampleGrass(normalizedPos) &lt; 0.5) return;
+position.y = _TerrainPosition.y + SampleHeight(normalizedPos);
+
+<span class="c">// 每个点长成什么形状，由 hash 决定</span>
+blade.height = baseHeight + Remap(Rand(id.xxy)) * heightRandom;
+blade.width  = baseWidth  + Remap(Rand(id.yxx)) * widthRandom;
+blade.tilt   = baseTilt   + Remap(Rand(id.xyx * float3(1.12, 3.3, 17.6))) * tiltRandom;
+blade.bend   = baseBend   + Remap(Rand(id.xyy * float3(12.32, 0.23, 3.39))) * bendRandom;</pre>
+    </div>
+
+    <div class="figrow two">
+      <figure class="shot map">
+        <img src="assets/grass/mask-map.png" alt="遮罩贴图：白色长草，黑色空洞" width="512" height="512" loading="lazy">
+        <figcaption>遮罩的 G 通道。正常状态下 World_B 这整块都是草层，这张图是在运行时临时挖了一个洞，用来看边界。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/grass/mask.jpg" alt="遮罩空洞在草地上的效果" width="1800" height="1013" loading="lazy">
+        <figcaption>同一个洞在场景里的样子。中间平的那块是草层下面的地表贴图，不是把草压平，而是这里根本没有生成叶片。</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-c">
+      <p>遮罩是按 0.5 硬切的，所以洞的边缘很干脆。真实项目里如果要软边，得把权重带进生成里做密度过渡，这一版没做——硬边在大部分镜头里够用，近看会露出“一刀切”的边界。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 Tile -->
+<section id="tile" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">把 50 米切成 25 块</h2>
+    <div class="prose-c">
+      <p>草地被切成 5×5 的 tile，每块 10 米。每帧以相机为中心取 35 米窗口，最多保留 25 块；窗口边缘用距离淡出盖住，所以不会看到 tile 突然出现。每块 tile 单独 dispatch 一次 compute，屏幕外的 tile 连算都不算。</p>
+      <p>切 tile 的好处是预算可控：草叶总量跟着可见 tile 的数走，而不是整块地形。代价是 tile 的边界要处理干净，LOD 和淡出都得对齐，不然会看到方块状的疏密。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>g2.cs</span><span>tile 的 LOD 分辨率</span></div>
+<pre>int lodOverride = enableLOD
+    ? ResolveLodLevel(distToCam, TileKey(terrainIndex, tileX, tileZ))
+    : -1;
+
+ComputeLodParams(distToCam, new Vector2(sizeX, sizeZ),
+    out lod, out res, out spacing, out fadeStart, out fadeEnd, lodOverride);
+
+<span class="c">// ComputeLodParams 内部：12m / 20m 两个分界</span>
+float scale = lodResolutionScale[lod];      <span class="c">// 1 / 0.5 / 0.25</span>
+resolution = Mathf.Max(4, Mathf.RoundToInt(tileResolution * scale));</pre>
+    </div>
+
+    <div class="figrow two">
+      <figure class="shot">
+        <img src="assets/grass/tiles-ortho.jpg" alt="俯视的 5×5 tile 网格" width="1800" height="1013" loading="lazy">
+        <figcaption>正俯视的 25 块 tile。每个方块 10 米；从正上方看，扁平的草叶几乎只剩下地表的颜色，所以这张只适合看切分。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/grass/tiles-persp.jpg" alt="斜视角下的 tile 线框，按 LOD 上色" width="1800" height="1013" loading="lazy">
+        <figcaption>从侧面看同一组 tile。线框抬高 2 米，按 LOD 上色：近处绿、次近黄、远处粉。</figcaption>
+      </figure>
+    </div>
+    <div class="legend">
+      <span><i style="background:#1eff6b"></i>L0 · 128²</span>
+      <span><i style="background:#ffd814"></i>L1 · 64²</span>
+      <span><i style="background:#ff268c"></i>L2 · 32²</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 草丛 -->
+<section id="clump" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Voronoi 草簇</h2>
+    <div class="prose-c">
+      <p>如果每片草的方向都完全随机，远看会像一层噪点。草簇解决的是“成丛”的感觉：启动时用一张 Voronoi 贴图生成 100 个 cell，每个 cell 存一个编号；compute 按世界坐标采样这张图，把叶片的根往 cell 中心拉，再让同一个 cell 里的叶片共享一个大致朝向。</p>
+      <p>高度、宽度、倾斜、弯曲这些形状参数在代码里是按 cell 的编号去取 <span class="inline-code">_ClumpParameters</span> 的；World_B 现在只配了一组，所以这一版的叶片形状是全片一致的，真正随 cell 变的是中心位置和共享朝向。多组参数是给不同草型留的接口，这里还没配第二组。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.compute</span><span>把叶片拉向 cell 中心</span></div>
+<pre>float2 clumpUV = position.xz * _ClumpScale;
+float3 clumpData = clumpTex.SampleLevel(samplerclumpTex, clumpUV, 0).xyz;
+float2 clumpCenter = (clumpData.yz + floor(clumpUV)) / _ClumpScale;
+
+position.xz = lerp(position.xz, clumpCenter, bladeParameters.pullToCenter);
+bladeFacing = normalize(lerp(bladeFacing, sharedClumpFacing, bladeParameters.pointInSameDirection));</pre>
+    </div>
+
+    <div class="figrow two">
+      <figure class="shot map">
+        <img src="assets/grass/clump-cells.png" alt="Voronoi cell 分布图" width="512" height="512" loading="lazy">
+        <figcaption>512² 的 Voronoi 图，100 个 cell。深色线是 cell 边界；每个 cell 有自己的中心，同一 cell 内的草共享中心与朝向。颜色只表示 cell 的类型编号（当前 4 种），但 <code>_ClumpParameters</code> 只填了一组，所以四种类型共用同一套形状。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/grass/clump.jpg" alt="草簇在草地上的疏密" width="1800" height="1013" loading="lazy">
+        <figcaption>草簇打开时的地面。近处能看出叶片不是均匀铺开，而是几片挤在一起、中间留一点缝。</figcaption>
+      </figure>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/grass/clump-off.jpg" alt="关闭草簇的草" width="1800" height="1013">
+      <img src="assets/grass/clump-on.jpg" alt="打开草簇的草" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="草簇拉近与朝向的开关对比">
+    </div>
+    <div class="compare-cap"><span>pull = 0，dir = 0 · 同机位</span><span>pull = 0.2，dir = 0.74</span></div>
+
+    <div class="prose-c">
+      <p>这组对比在正面平光下不算明显，因为颜色几乎一样，得看叶片的疏密和朝向：打开后，叶片会顺着 cell 的方向偏，边界附近更稀。侧光或低角度看差别会更大。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 剔除与 LOD -->
+<section id="lod" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">看不见的，和看不清的</h2>
+    <div class="prose-c">
+      <p>剔除分两层。第一层在每个点上：距离远的草不是一刀切掉，而是按 hash 抽稀，越远留下的越少；抽稀从 12 米开始、35 米结束，最远仍保留 35%。视锥剔除则在裁剪空间里判断，屏幕外的点不 append。第二层在 tile 上：近处 128²，12 米外降到 64²，20 米外 32²，换档有 3 米的滞回，避免在边界来回抖。</p>
+      <p>LOD 换档的时候，叶片的淡出参数会跟着 tile 走。顶点着色器按距离把高度和宽度一起缩小，所以密度变化是渐隐的，而不是整块 tile 突然变稀。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.compute / 1.shader</span><span>抽稀、视锥和淡出</span></div>
+<pre><span class="c">// compute：近处全留，远处按 hash 稀释</span>
+uint distanceCull = DistanceCull(position, hash.x);
+uint frustumCull  = FrustumCull(position);
+if (distanceCull == 1 &amp;&amp; frustumCull == 1) { <span class="c">/* append blade */</span> }
+
+<span class="c">// vertex：换档时把叶片缩下去</span>
+fadeOut = 1 - saturate((distToCam - fs) / max(0.01, fe - fs));
+height *= fadeOut;  width *= fadeOut;</pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/grass/far.jpg" alt="从北侧看草地的远近层次" width="1800" height="1013" loading="lazy">
+      <figcaption>从北侧看过去，近处是 L0，远处逐渐降到 L1/L2。这一帧 13 个 tile；候选数随相机位置和 LOD 分布变化。</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>还有一层保险：可见 tile 超过 25 块时，按相机距离排序，只留最近的 25 块。窗口边缘的淡出和这个上限是一起工作的，少了任何一个，远处都会出现突然消失的方块。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 风 -->
+<section id="wind" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">风从一张贴图来</h2>
+    <div class="prose-c">
+      <p>风分两层。大方向是一张噪声贴图在世界 XZ 上滚动，采样到的灰度转成角度，让叶片的朝向整体偏一点；每片叶子自己的弯曲再用顶点着色器里的正弦补。这样近处的草有各自的小摆动，远处的草又跟着同一阵风走。</p>
+      <p>风是每帧重算的，不是烘焙的。Compute 在每个可见 tile 重新采样风贴图，把这一帧的 <span class="inline-code">windForce</span> 和 <span class="inline-code">rotAngle</span> 写进叶片记录；顶点着色器再用 <span class="inline-code">windForce</span> 和 <span class="inline-code">_Time</span> 给贝塞尔控制点加正弦相位，所以同一阵风在不同叶片上不同步。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.compute</span><span>滚动噪声决定风向</span></div>
+<pre>float2 localWindUV = position.xz * _LocalWindScale;
+localWindUV += _Time * float2(1, 0.7) * _LocalWindSpeed;
+
+float localWind = _LocalWindTex.SampleLevel(LinearRepeatSampler, localWindUV, 0).r;
+float localTheta = (localWind * 2 - 1) * 3.14159;
+float2 localWindDir = float2(cos(localTheta), sin(localTheta));
+
+blade.bend += localWind * _LocalWindStrength;</pre>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.shader</span><span>顶点里的时间相位</span></div>
+<pre>float windForce = blade.windForce * fadeOut;
+
+float p2WindEffect = sin((_Time.y + hash * 2 * PI) * _WaveSpeed
+    + 0.66 * 2 * PI * _SinOffsetRange) * windForce;
+p2WindEffect *= 0.66 * _WaveAmplitude;
+
+float p3WindEffect = sin((_Time.y + hash * 2 * PI) * _WaveSpeed
+    + 1.0 * 2 * PI * _SinOffsetRange) * windForce
+    + _PushTipForward * (1 - bend);
+p3WindEffect *= _WaveAmplitude;
+
+p2 += bezCtrlOffsetDir * p2WindEffect;
+p3 += bezCtrlOffsetDir * p3WindEffect;</pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/grass/wind.gif" alt="草在风里摆动的循环" width="640" height="360" loading="lazy">
+      <figcaption>3 秒循环，同一个机位。近处的叶片各自摆，远处的整片一起偏；低角度下能看清叶尖的方向变化。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 06 交互 -->
+<section id="push" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">06</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">角色把草压下去</h2>
+    <div class="prose-c">
+      <p>角色脚边挂了两个东西：一个 1.7 米半径的 <span class="inline-code">GrassCollider01</span>，和一个负责把位置报给草系统的 <span class="inline-code">GetPlayerPos01</span>。每个可见 tile 的 compute 都会遍历这些碰撞体，算出叶片到角色的距离，在半径内把叶尖往外推，推力的形状是 <span class="inline-code">smoothstep</span> 的平方，越靠边越弱。</p>
+      <p>双世界转场里有个细节：纯显示的镜像角色会被关掉 CharacterController。这种副本不该再推一次草，所以 <span class="inline-code">GetPlayerPos01</span> 会跳过 CC 关闭的对象，避免同一只脚推两遍。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.compute</span><span>半径内的推挤</span></div>
+<pre>float2 diff = blade.position.xz - player.xz;
+float dist = length(diff);
+if (dist &lt; player.w) {
+    float t = dist / player.w;
+    float strength = smoothstep(1.0, 0.0, t);
+    strength *= strength;
+    pushOffsetWorld += float3(normalize(diff), 0) * strength;
+}</pre>
+    </div>
+
+    <div class="figrow wide-left">
+      <figure class="shot">
+        <img src="assets/grass/interaction.gif" alt="角色走过草地，草被推开" width="640" height="360" loading="lazy">
+        <figcaption>角色横穿草地，推挤半径跟着走。粉色的圈是调试用的半径线，实际材质里没有。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/grass/push.jpg" alt="角色站在草里，脚边草被压平" width="1800" height="1013" loading="lazy">
+        <figcaption>站定时的状态。圈内草明显变矮、向外倒；为了让半径看得清，这把推力乘数从 0.84 调到了 2.0。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 外观与光照 -->
+<section id="look" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">07</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一片叶子怎么被照亮</h2>
+    <div class="prose-c">
+      <p>叶片本体是一张很窄的条带网格：每个顶点带一个 <span class="inline-code">t</span>（根部 0，叶尖 1）和一个 <span class="inline-code">side</span>（-1 到 1）。顶点着色器按这两个值把条带弯成贝塞尔，宽度往上收，法线从切线算出来。材质是 <span class="inline-code">Cull Off</span>，正反两面都走同一套片元；但几何本身仍是一张扁条带，俯视时接近一条线。</p>
+      <p>只有一条法线的话，flat 的条带会像纸片。所以法线再按 side 加一个横向偏移，做出圆一点的截面；背面用 <span class="inline-code">reflect</span> 翻法线，正反两面都吃光。颜色按 t 在底部色和顶部色之间插值，最后是 SH 环境光加主光，草的阴影不投，只收。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>1.shader</span><span>贝塞尔、宽度和圆起来的面</span></div>
+<pre>float3 centerPos = CubicBezier(p0, p1, p2, p3, t);
+float width = blade.width * (1 - _TaperAmount * t);
+float3 position = centerPos + float3(0, 0, side * width);
+
+float3 normal = normalize(cross(tangent, float3(0, 0, 1)));
+float3 curvedNorm = normal;
+curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带“吹圆”一点</span></pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/grass/macro.jpg" alt="近处的草叶" width="1800" height="1013" loading="lazy">
+      <figcaption>近看。叶尖收窄、根部宽，几片叶子互相穿插；这一版的草不投阴影，画面里的暗部来自地形和树的投影。</figcaption>
+    </figure>
+
+    <figure class="diagram shot">
+      <svg viewBox="0 0 760 260" role="img" aria-label="平法线与加了横向偏移的法线对比">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/>
+          </marker>
+        </defs>
+        <line x1="380" y1="20" x2="380" y2="240" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="70" y="36" fill="rgba(255,255,255,.45)" font-size="12" letter-spacing="1">flat normal</text>
+        <path d="M70,175 L330,175" stroke="#2c3d35" stroke-width="14" stroke-linecap="round"/>
+        <path d="M70,175 L330,175" stroke="#5d7268" stroke-width="1.5"/>
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#ar)">
+          <line x1="110" y1="168" x2="110" y2="92"/>
+          <line x1="190" y1="168" x2="190" y2="92"/>
+          <line x1="270" y1="168" x2="270" y2="92"/>
+        </g>
+        <text x="70" y="210" fill="rgba(255,255,255,.55)" font-size="12.5">整条叶面一个方向，亮度是平的</text>
+
+        <text x="440" y="36" fill="rgba(255,255,255,.45)" font-size="12" letter-spacing="1">offset normal</text>
+        <path d="M440,180 Q600,128 720,180" stroke="#2c3d35" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M440,180 Q600,128 720,180" stroke="#5d7268" stroke-width="1.5" fill="none"/>
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#ar)">
+          <line x1="440" y1="174" x2="419" y2="106"/>
+          <line x1="600" y1="144" x2="600" y2="70"/>
+          <line x1="720" y1="174" x2="741" y2="106"/>
+        </g>
+        <text x="440" y="210" fill="rgba(255,255,255,.55)" font-size="12.5">边缘的法线往外偏，截面圆起来</text>
+      </svg>
+      <figcaption>示意图，不是渲染结果。左边是只有一条法线时的平叶片；把法线按 side 往外推之后，边缘开始转向侧面，远看就有圆截面的明暗过渡。</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>这也是为什么草地看起来“有厚度”，其实每片叶子还是一张薄片。正面平光下这个差别很小，镜头转到侧光才看得出来；如果哪天换成更写实的草，可以在这条法线上再做一层叶片弯曲法线，而不是只有一个横向偏移。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 世界接线 -->
+<section id="world" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">08</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">接进 World_B</h2>
+    <div class="prose-c">
+      <p>World_B 里这块草地是独立地形：50 米见方，两层地表，草层是第 1 层。草系统挂在 <span class="inline-code">GrassSstemy</span> 上，相机用 <span class="inline-code">CameraB</span>，地形指向这块 <span class="inline-code">Terrain (1)</span>，角色是 <span class="inline-code">Player_Render_B</span>。这几个引用一接上，tile 就跟着相机走、遮罩就按地形采样、推挤就跟着角色。</p>
+      <p>系统放在 <span class="inline-code">LateUpdate</span> 的最后（执行顺序 10000）。第三人称相机在普通 <span class="inline-code">LateUpdate</span> 里更新，草必须等它更新完再选 tile，否则用的永远是上一帧的相机位姿，转视角时屏幕边缘会闪一下草。</p>
+    </div>
+
+    <div class="wires">
+      <div class="wire"><div class="k">相机</div><div class="v"><code>CameraB</code> → g2.cam；tile 的选择和视锥剔除都用它</div></div>
+      <div class="wire"><div class="k">地形</div><div class="v"><code>Terrain (1)</code> → g2.terrain；高度图和 splat 遮罩都从这里取</div></div>
+      <div class="wire"><div class="k">遮罩</div><div class="v">草层在地形 Layers 的第 <code>1</code> 位；采样 G 通道，权重 ≥ 0.5 才长草</div></div>
+      <div class="wire"><div class="k">推挤</div><div class="v"><code>Player_Render_B</code> 的 <code>GrassCollider01</code>（半径 1.7，中心抬高 0.7）</div></div>
+      <div class="wire"><div class="k">执行顺序</div><div class="v"><code>[DefaultExecutionOrder(10000)]</code> 的 LateUpdate：选 tile → 传参数 → 绘制</div></div>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/grass/world.jpg" alt="World_B 中角色与草地的关系" width="1800" height="1013" loading="lazy">
+      <figcaption>World_B 的草地和角色。树影横穿画面，草在亮部和暗部里是两种绿；这块地没有单独做一套材质。</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>这组引用接上后，tile 跟随、遮罩采样和推挤都不需要额外脚本；真正的限制集中在下面这组参数和几个没做的功能上。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 总结 -->
+<section id="summary" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">09 / 总结</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">这片草的预算</h2>
+    <div class="prose-c">
+      <p>这套草没有“草 LOD 模型”，LOD 改的是每个 tile 的生成分辨率；也没有把草叶摆进场景，密度来自 compute 的 Append 计数。下面这些数字来自 World_B 的场景实例、材质和捕获报告，不是示意值。</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-row"><b>地形 / tile</b><span>50×50 米；5×5 块，10 米/块；<code>tileResolution 128</code>，<code>tileMax 25</code>，窗口半径 <code>35</code> 米</span></div>
+      <div class="spec-row"><b>LOD</b><span>分界 <code>12 / 20</code> 米；分辨率 <code>1 / 0.5 / 0.25</code>；过渡 <code>5</code> 米，滞回 <code>3</code> 米</span></div>
+      <div class="spec-row"><b>抽稀</b><span>距离 <code>12→35</code> 米，最低保留 <code>0.35</code>；视锥在裁剪空间剔除</span></div>
+      <div class="spec-row"><b>草簇</b><span>Voronoi <code>512²</code>，100 个 cell，<code>clumpScale 0.2</code>；4 个类型槽位，<code>clumpParameters</code> 只有 1 组</span></div>
+      <div class="spec-row"><b>风</b><span><code>scale 0.01</code>，<code>speed 0.02</code>，<code>strength 0.5</code>，<code>rotate 0.387</code></span></div>
+      <div class="spec-row"><b>推挤</b><span>半径 <code>1.7</code> 米，中心抬高 <code>0.7</code>；默认 <code>pushStrengthMultiplier 0.84</code></span></div>
+      <div class="spec-row"><b>叶片</b><span>每条记录 19 个 float；<code>Taper 0.81</code>，<code>NormalOffset 0.5</code>，材质 <code>Cull Off</code></span></div>
+      <div class="spec-row"><b>绘制</b><span><code>AppendStructuredBuffer</code> + <code>CopyCount</code> + <code>DrawProceduralIndirect</code>，CPU 不回读叶片数量</span></div>
+    </div>
+
+    <div class="note">
+      <b>没做的部分：</b>草没有 shadow caster，不投阴影，只收主光；叶片是扁平条带（材质 <code>Cull Off</code>，两面都渲染），正上方俯视仍接近一条线；遮罩是按 0.5 硬切，没有软边；tile 窗口是方的，斜视角四角会比屏幕多算一点；交互只有实时推挤，没有踩倒后的恢复状态；风 GIF 首尾不严格循环。
+    </div>
+
+    <p class="source">
+      代码与参数：<code>Assets/G-T/Grass/Scripts/g2.cs</code>、<code>Scripts/GetPlayerPos01.cs</code>、<code>Scripts/GrassCollider01.cs</code>、<code>Compute/1.compute</code>、<code>Shaders/1.shader</code>、<code>Materials/1.mat</code>。场景：<code>Assets/Scenes/World_B.unity</code> 的 <code>GrassSstemy</code>。捕获数据：<code>Shots/GrassShowcase/report.json</code>、<code>config.json</code>。画面：<code>assets/grass</code>。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

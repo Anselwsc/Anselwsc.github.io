@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水晶 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  .step { padding-top: 56px; padding-bottom: 56px; scroll-margin-top: 110px; }
+  @media (min-width: 640px) { .step { padding-top: 76px; padding-bottom: 76px; } }
+  @media (min-width: 1024px) { .step { scroll-margin-top: 84px; } }
+  .step + .step { border-top: 1px solid rgba(255,255,255,.05); }
+  .step-inner { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .step-inner { padding-left: 32px; padding-right: 32px; } }
+  .step-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .step-num { flex: none; font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
+  .step-title { font-size: 22px; line-height: 1.4; font-weight: 500; color: #fff; letter-spacing: .01em; }
+  @media (min-width: 640px) { .step-title { font-size: 26px; } }
+  .step-phase { margin-left: auto; font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.24); }
+  .step-grid { margin-top: 24px; display: grid; gap: 24px; }
+  .step-media { max-width: none; margin: 0; }
+  .step-media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: #1b1d1e; }
+  .step-copy { margin-top: 0; }
+  .step-copy.prose-c > p:first-child { margin-top: 0; }
+
+  .deep { margin-top: 24px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(255,255,255,.015); }
+  .deep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 12px; color: rgba(255,255,255,.6); transition: color .15s; }
+  .deep summary::-webkit-details-marker { display: none; }
+  .deep summary::before { content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C08A5E; font-size: 13px; }
+  .deep[open] summary::before { content: "−"; }
+  .deep summary:hover { color: #fff; }
+  .deep-body { padding: 2px 14px 16px; }
+  .deep-body p { margin-top: 10px; font-size: 13.5px; line-height: 1.95; color: rgba(255,255,255,.52); }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#translucency" class="hover:text-white transition-colors">透光</a>
+      <a href="#specular" class="hover:text-white transition-colors">高光</a>
+      <a href="#shadow" class="hover:text-white transition-colors">阴影</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#translucency" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">透光</a>
+    <a href="#specular" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">高光</a>
+    <a href="#shadow" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">阴影</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <img class="absolute inset-0 w-full h-full object-cover opacity-80" style="object-position:62% center"
+       src="assets/crystal/hero.jpg" alt="水晶洞里的透光水晶" width="1920" height="1080">
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/60 to-black/20"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.9) 0%, rgba(11,15,13,.55) 32%, rgba(11,15,13,0) 62%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 水晶</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">水晶</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Crystal · Unity 6.6 · URP · SineVFX 改</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        透光水晶：自发光给体色，背光穿过晶体的部分最亮，Blinn-Phong 高光提亮棱面，阴影把水晶压回地面。透明队列里还要自己补一层介质雾。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">World_A 水晶洞复刻 · 1920×1080</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#translucency" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从透光开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 效果展示 -->
+<section id="loop" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">透光水晶</h2>
+    <div class="prose-c">
+      <p>一个 Pass 里做自发光、Blinn-Phong 高光、背光透光和附加光累加；阴影和深度 Pass 单独存在。展示场景换了一套蓝紫色调，做法和 World_A 的水晶一样。</p>
+    </div>
+    <figure class="shot mt-8">
+      <img src="assets/crystal/crystal-loop.gif" alt="绕着水晶簇的循环" width="640" height="360" loading="eager">
+      <figcaption>展示场景里绕水晶簇的循环，3.6 秒；背光在高光之后把晶体内部点亮</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 01 透光 -->
+<section id="translucency" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">背光透光</h2>
+    <div class="prose-c">
+      <p>透光项把光线方向沿法线偏移，再用视线和反方向的点积做衰减：光从晶体背面穿过来时最亮。结果再乘一张透光遮罩，棱角多的地方透光弱。主光和附加光各算一遍。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Crystal.shader</span><span>透光项</span></div>
+<pre>half3 transLightDir = mainLight.direction + N * _TransNormalDistortion;
+half transVdotL = pow(saturate(dot(V, -transLightDir)), _TransScattering);
+half3 transLightAtten = lerp(mainLight.color, mainAttenuatedColor, _TransShadow);
+half3 translucency = transLightAtten * (transVdotL * _TransDirect + SampleSH(N) * _TransAmbient) * translucencyMask;
+translucencyColor += albedo * translucency * _Translucency;</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/crystal/translucency-off.jpg" alt="关闭背光" width="1000" height="563">
+      <img src="assets/crystal/translucency-on.jpg" alt="开启背光" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="背光开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>背光关 · 同机位</span><span>背光开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>视线和偏移后的反光方向夹角越小，透光越强；阴影强度在直射色和阴影色之间插值，背光点亮后晶体内部是亮的，不只是边缘发蓝。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 高光 -->
+<section id="specular" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">高光与棱面</h2>
+    <div class="prose-c">
+      <p>高光用 Blinn-Phong：法线来自法线贴图，光泽度和高光遮罩从同一张 MetallicSmoothness 贴图里取，主光和附加光各算一次。棱面把高光切成一块一块，整颗晶体不会同时亮成一片。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Crystal.shader</span><span>Blinn-Phong</span></div>
+<pre>half specMask = metallicSmoothness.r;
+half shininess = max(1.0, _Shininess * metallicSmoothness.a);
+half3 specularColor = _SpecularColor.rgb * specMask;
+
+half3 H = normalize(L + V);
+half3 specular = specularColor * mainAttenuatedColor * pow(saturate(dot(N, H)), shininess);
+
+<span class="c">// 附加光用同一套高光逐盏累加</span>
+Light addLight = GetAdditionalLight(lightIndex, i.positionWS, half4(1,1,1,1));
+half3 addH = normalize(addLight.direction + V);
+lightColor += specularColor * addAttenuatedColor * pow(saturate(dot(N, addH)), shininess);</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/crystal/spec-off.jpg" alt="关闭高光" width="1000" height="563">
+      <img src="assets/crystal/spec-on.jpg" alt="开启高光" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="高光开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>高光关 · 同机位</span><span>高光开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>遮罩把高光限制在棱线上，平的面保持暗；光泽度也从贴图取，所以同一颗晶体上不同棱面的高光宽度不一样。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 阴影 -->
+<section id="shadow" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">投影与落地</h2>
+    <div class="prose-c">
+      <p>水晶在透明队列里，但 ShadowCaster Pass 让它照样参与投影。阴影投不投是单独定的：站在台上时投一层影子，晶体才有落地的重量；要更干净的轮廓，就把投射关掉。</p>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/crystal/shadow-off.jpg" alt="关闭投影" width="1000" height="563">
+      <img src="assets/crystal/shadow-on.jpg" alt="开启投影" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="投影开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3" style="display:flex;justify-content:space-between">
+      <span>投影关 · 同机位</span><span>投影开</span>
+    </div>
+
+    <div class="prose-c">
+      <p>影子落在地面的光池里，和台面的亮斑错开；关掉投影后晶体像浮在光里，这是要落地感还是要干净边缘的取舍。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

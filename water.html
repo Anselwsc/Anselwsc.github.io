@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  .step { padding-top: 56px; padding-bottom: 56px; scroll-margin-top: 110px; }
+  @media (min-width: 640px) { .step { padding-top: 76px; padding-bottom: 76px; } }
+  @media (min-width: 1024px) { .step { scroll-margin-top: 84px; } }
+  .step + .step { border-top: 1px solid rgba(255,255,255,.05); }
+  .step-inner { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .step-inner { padding-left: 32px; padding-right: 32px; } }
+  .step-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .step-num { flex: none; font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
+  .step-title { font-size: 22px; line-height: 1.4; font-weight: 500; color: #fff; letter-spacing: .01em; }
+  @media (min-width: 640px) { .step-title { font-size: 26px; } }
+  .step-phase { margin-left: auto; font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.24); }
+  .step-grid { margin-top: 24px; display: grid; gap: 24px; }
+  .step-media { max-width: none; margin: 0; }
+  .step-media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: #1b1d1e; }
+  .step-copy { margin-top: 0; }
+  .step-copy.prose-c > p:first-child { margin-top: 0; }
+
+  .deep { margin-top: 24px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(255,255,255,.015); }
+  .deep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 12px; color: rgba(255,255,255,.6); transition: color .15s; }
+  .deep summary::-webkit-details-marker { display: none; }
+  .deep summary::before { content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C08A5E; font-size: 13px; }
+  .deep[open] summary::before { content: "−"; }
+  .deep summary:hover { color: #fff; }
+  .deep-body { padding: 2px 14px 16px; }
+  .deep-body p { margin-top: 10px; font-size: 13.5px; line-height: 1.95; color: rgba(255,255,255,.52); }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#refract" class="hover:text-white transition-colors">折射</a>
+      <a href="#ramp" class="hover:text-white transition-colors">色带</a>
+      <a href="#caustic" class="hover:text-white transition-colors">焦散</a>
+      <a href="#foam" class="hover:text-white transition-colors">泡沫</a>
+      <a href="#light" class="hover:text-white transition-colors">光</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#refract" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">折射</a>
+    <a href="#ramp" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">色带</a>
+    <a href="#caustic" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">焦散</a>
+    <a href="#foam" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">泡沫</a>
+    <a href="#light" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">光</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <video class="absolute inset-0 w-full h-full object-cover opacity-75"
+         src="assets/water/water-loop.mp4"
+         poster="assets/water/hero.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/65 to-black/25"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.55) 30%, rgba(11,15,13,0) 58%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 水</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">水</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Water · Unity 6.6 · URP · 自研 Shader</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        水面在一个 Pass 里算完，不参与引擎光照，也没有反射相机。从相机深度图开始，依次做屏幕空间折射、深度色带、焦散、泡沫、高光和反射。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">1280×720 · 3.9s 循环</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#refract" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从折射开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 效果展示 -->
+<section id="loop" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">实时水面</h2>
+    <div class="prose-c">
+      <p>一个 Pass 在片元里手算的水面，用到屏幕空间折射、深度色带、水下焦散、深度差泡沫、Blinn-Phong 高光和 cubemap 反射。下图是同一套参数的循环，后面按每层单独拆。</p>
+    </div>
+    <figure class="shot mt-8">
+      <img src="assets/water/water-loop.gif" alt="水面循环：法线扰动、焦散和泡沫在动" width="640" height="360" loading="eager">
+      <figcaption>同一套参数下的循环：法线扰动、焦散和泡沫在动，3.9 秒</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 01 折射 -->
+<section id="refract" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">屏幕空间折射</h2>
+    <div class="prose-c">
+      <p>用两张法线贴图相乘扰动屏幕坐标，再用扰动后的坐标采样不透明纹理。水下的石头会跟着波纹扭。扰动点比水面更近时退回原始坐标，避免把水上的物体折进水里。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Water.shader</span><span>深度差与折射采样</span></div>
+<pre><span class="c">// 水体厚度：场景深度 - 水面深度</span>
+half depthScene = LinearEyeDepth(SAMPLE_TEXTURE2D(_CameraDepthTexture, sampler_CameraDepthTexture, screenUV).r, _ZBufferParams);
+half depthWater = (depthScene + i.positionVS.z) * atten;
+
+<span class="c">// 扰动屏幕坐标，采样不透明色</span>
+float2 distortUV = screenUV + normal.xy;
+half depthDistortScene = LinearEyeDepth(SAMPLE_TEXTURE2D(_CameraDepthTexture, sampler_CameraDepthTexture, distortUV).r, _ZBufferParams);
+half depthDistortWater = depthDistortScene + i.positionVS.z;
+
+<span class="c">// 扰动点在水面之前，退回原坐标</span>
+float2 opaqueUV = depthDistortWater &lt; 0 ? screenUV : distortUV;
+half4 opaqueTex = SAMPLE_TEXTURE2D(_CameraOpaqueTexture, sampler_CameraOpaqueTexture, opaqueUV);</pre>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/water/distort-off.jpg" alt="关闭法线扰动" width="1000" height="563">
+      <img src="assets/water/distort-on.jpg" alt="开启法线扰动" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="法线扰动开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3">
+      <span>扰动关 · 同机位</span><span>扰动开</span>
+    </div>
+    <div class="prose-c">
+      <p>回退那两行防止石头的岸上部分被水体的法线拉出一圈毛边。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 色带 -->
+<section id="ramp" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">深度色带</h2>
+    <div class="prose-c">
+      <p>水的颜色按深度查表。WaterColor 把两条 Gradient 生成一张 512×2 的纹理，作为全局贴图；片元用 depthWater 采样，上排叠加水体颜色，下排乘在折射色和焦散上。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/water/ramp-lut.png" alt="水的深度色带" width="1024" height="232" loading="lazy">
+      <figcaption>WaterColor 生成的两行色带，横轴从左到右是水越来越深</figcaption>
+    </figure>
+
+    <div class="code">
+      <div class="code-head"><span>WaterColor.cs</span><span>生成纹理</span></div>
+<pre>RampTexture = new Texture2D(512, 2);
+for (int i = 0; i &lt; 512; i++)
+    cols[i] = WaterGradient01.Evaluate(i / 511f);       <span class="c">// 下排</span>
+for (int i = 512; i &lt; 1024; i++)
+    cols[i] = WaterGradient02.Evaluate((i - 512) / 511f); <span class="c">// 上排</span>
+Shader.SetGlobalTexture("_RampTexture", RampTexture);</pre>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Water.shader</span><span>按深度采样</span></div>
+<pre>half4 rampTex01 = SAMPLE_TEXTURE2D(_RampTexture, sampler_RampTexture, float2(depthWater, 1));
+half4 rampTex02 = SAMPLE_TEXTURE2D(_RampTexture, sampler_RampTexture, float2(depthWater, 0));
+
+c  = rampTex01 * lightness;
+c += (opaqueTex + caustic * lightness) * rampTex02;</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>色带固定，机位变了水色也会变。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 焦散 -->
+<section id="caustic" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">焦散</h2>
+    <div class="prose-c">
+      <p>用屏幕坐标和深度还原水下表面的世界坐标，拿它的 XZ 采样焦散图。两组不同方向和速度的 UV 各采一次，取 min，亮斑互相咬合，不会看出贴图在循环。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/water/caustic.jpg" alt="焦散层单独输出" width="1000" height="563" loading="lazy">
+      <figcaption>焦散层单独输出：采样坐标是水下表面的世界位置，亮斑贴着石头和池底走</figcaption>
+    </figure>
+
+    <div class="code">
+      <div class="code-head"><span>Water.shader</span><span>重建水下坐标并双层采样</span></div>
+<pre><span class="c">// 屏幕坐标 + 深度还原视空间位置，转到世界空间</span>
+float4 depthVS = 1;
+depthVS.xy = i.positionVS.xy * depthDistortScene / -i.positionVS.z;
+depthVS.z = depthDistortScene;
+float3 depthWS = mul(unity_CameraToWorld, depthVS).xyz;
+
+<span class="c">// 两层不同方向、不同速度，取较暗的一份</span>
+float2 causticUV01 = depthWS.xz * _CausticTex_ST.xy + depthWS.y * 0.2 + i.timeOffset;
+float2 causticUV02 = depthWS.xz * _CausticTex_ST.xy + depthWS.y * 0.1 + i.timeOffset * float2(-1.07, 1.43);
+half4 caustic = min(SAMPLE_TEXTURE2D(_CausticTex, sampler_CausticTex, causticUV01),
+                    SAMPLE_TEXTURE2D(_CausticTex, sampler_CausticTex, causticUV02));</pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 泡沫 -->
+<section id="foam" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">泡沫</h2>
+    <div class="prose-c">
+      <p>深度差乘系数得到泡沫宽度，噪声用世界 XZ 坐标采样并按时间滚动。噪声值大于宽度的地方输出泡沫。</p>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/water/foam-off.jpg" alt="关闭泡沫" width="1000" height="563">
+      <img src="assets/water/foam-on.jpg" alt="开启泡沫" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="泡沫开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3">
+      <span>泡沫关 · 同机位</span><span>泡沫开</span>
+    </div>
+
+    <div class="code mt-8">
+      <div class="code-head"><span>Water.shader</span><span>泡沫遮罩</span></div>
+<pre><span class="c">// 世界 XZ 做 UV，加时间偏移滚动</span>
+o.uv.xy = o.positionWS.xz * _FoamTex_ST.xy + o.timeOffset;
+
+half foamWidth = depthWater * foamRange;
+half foamTex = pow(abs(SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, i.uv.xy).r), foamNoise);
+half foamMask = step(foamWidth, foamTex);
+half4 foam = foamMask * _FoamColor;</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>范围设 0 时 step 恒成立，整片水面会变成泡沫色；关闭要清空泡沫颜色，或者把范围调到大于噪声。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 高光与反射 -->
+<section id="light" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">高光与反射</h2>
+    <div class="prose-c">
+      <p>高光用 Blinn-Phong。法线先拿水面法线和法线贴图做一次 lerp，主光算一次，场景里的聚光灯走附加光循环逐盏累加。反射是 cubemap 乘菲涅尔，没有实时倒影。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Water.shader</span><span>高光与反射</span></div>
+<pre>half3 N = lerp(normalize(i.normalWS), normalTex.xyz, specularDistort);
+Light light = GetMainLight();
+half3 H = normalize(light.direction + V);
+half4 specular = _SpecularColor * specularIntensity * pow(saturate(dot(N, H)), specularSmoothness);
+
+<span class="c">// 附加光逐盏算同一个高光</span>
+LIGHT_LOOP_BEGIN(pixelLightCount)
+    Light addLight = GetAdditionalLight(lightIndex, i.positionWS, half4(1,1,1,1));
+    half addH = normalize(addLight.direction + V);
+    additionalSpecular += addLight.color * addLight.distanceAttenuation
+                        * pow(saturate(dot(N, addH)), specularSmoothness) * specularIntensity;
+LIGHT_LOOP_END
+
+half fresnel = pow(1 - saturate(dot(i.normalWS, V)), 3);
+half4 reflection = SAMPLE_TEXTURECUBE(_ReflectionTex, sampler_ReflectionTex, reflect(-V, normal)) * fresnel;</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/water/debug-reflection.jpg" alt="反射项单独输出" width="1100" height="619" loading="lazy">
+      <figcaption>反射项单独输出：一张压暗的 cubemap 乘菲涅尔</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

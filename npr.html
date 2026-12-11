@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NPR 角色 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 26px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 1023px) {
+    #site-header nav.no-sb {
+      padding-right: 28px;
+      mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    }
+  }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#0d1412; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+  .media-badge { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 5px 8px; border-radius: 999px; border: 1px solid rgba(192,138,94,.35); background: rgba(11,15,13,.76); color: #d9b28d; font-size: 10px; letter-spacing: .12em; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .sdf-gif { position: relative; }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+
+  .split { display:grid; gap:28px; align-items:start; }
+  @media (min-width: 800px) { .split { grid-template-columns:minmax(0,1fr) 300px; gap:36px; } }
+  .pair { display:grid; gap:16px; align-items:start; }
+  @media (min-width: 640px) { .pair { grid-template-columns:1fr 1fr; } }
+  .split .prose-c p:first-child { margin-top:0; }
+
+  .sub-h { margin-top:48px; font-size:18px; font-weight:500; color:#fff; letter-spacing:.01em; }
+  .sub-h + .prose-c p { margin-top:12px; }
+  .sub-h + figure { margin-top:18px; }
+
+  .mini { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .mini figcaption { font-size:10px; margin-top:6px; }
+
+  .mat-map { margin-top:26px; border-top:1px solid rgba(255,255,255,.06); }
+  .mat-row { display:grid; grid-template-columns:7.2rem minmax(0,1fr); gap:16px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:13px; line-height:1.9; color:rgba(255,255,255,.52); }
+  .mat-row b { color:rgba(255,255,255,.84); font-weight:500; }
+  .mat-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.88em; color:#d8c3a9; }
+  @media (max-width: 640px) { .mat-row { grid-template-columns:1fr; gap:3px; } }
+
+  .tex-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; margin-top:28px; }
+  @media (min-width: 640px) { .tex-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  figure.tex { margin:0; min-width:0; }
+  figure.tex img { width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:8px; border:1px solid rgba(255,255,255,.07); background:#0d1412; cursor:zoom-in; }
+  figure.tex figcaption { margin-top:8px; font-size:10.5px; line-height:1.65; color:rgba(255,255,255,.66); overflow-wrap:anywhere; }
+  figure.tex figcaption span { display:block; margin-top:2px; font-size:9.5px; line-height:1.6; color:rgba(255,255,255,.34); }
+
+  .lut-list { display:grid; gap:14px; margin-top:22px; }
+  @media (min-width: 640px) { .lut-list { grid-template-columns:1fr 1fr; gap:16px 22px; } }
+  .lut { padding-top:12px; border-top:1px solid rgba(255,255,255,.06); }
+  .lut-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; font-size:11px; color:rgba(255,255,255,.68); }
+  .lut-head code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:10.5px; color:#d8c3a9; }
+  .lut-head span { font-size:10px; color:rgba(255,255,255,.34); text-align:right; }
+  .lut img { width:100%; height:36px; object-fit:fill; image-rendering:pixelated; display:block; border-radius:4px; border:1px solid rgba(255,255,255,.08); background:#0d1412; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#overview" class="hover:text-white transition-colors">整体</a>
+      <a href="#inputs" class="hover:text-white transition-colors">素材</a>
+      <a href="#eyes" class="hover:text-white transition-colors">眼睛</a>
+      <a href="#materials" class="hover:text-white transition-colors">材质</a>
+      <a href="#limits" class="hover:text-white transition-colors">总结</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#overview" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">整体</a>
+    <a href="#inputs" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">素材</a>
+    <a href="#eyes" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">眼睛</a>
+    <a href="#materials" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">材质</a>
+    <a href="#limits" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">总结</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <video class="absolute inset-0 w-full h-full object-cover opacity-70"
+         src="assets/npr/npr-hero-loop.mp4"
+         poster="assets/npr/hero.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/65 to-black/25"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.55) 30%, rgba(11,15,13,0) 58%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / NPR 角色</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">NPR 角色</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">NPR Character · Unity 6.6 · URP</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        瓷语行者由皮肤、面部 SDF、眼睛、头发和披风/裤/鞋/腰带的布料与皮革组成。它们分开调，共用同一个 URP 场景和两套灯。这一页先看完整角色，再拆眼睛的输入和视差，最后回到皮肤、面部、头发、布料和描边。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">分层静帧 · 眼睛 / 皮肤 / 布料 · 10s 循环</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#overview" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">看整体效果 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 整体效果 -->
+<section id="overview" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01 · 整体效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">先看完整角色</h2>
+    <div class="prose-c">
+      <p>完整角色在舞台上只吃几盏实时灯：一盏地面聚光、冷暖轮廓和眼部补光。皮肤是二分色加边缘光/SSS，脸单独走 SDF，眼睛单独一套 shader；头发和布料/皮革共用 pbr.shader，但 Ramp 配置不同。下面的图都来自同一个角色，不是拿不同角色拼的；每组图换的是机位、灯光或材质隔离，具体写在图注里。</p>
+      <p>这一页不按制作步骤排，而是先看最终效果，再看输入贴图和拍摄条件，然后拆眼睛，最后按皮肤、面部、头发、布料和描边展开。每个效果都先给结果，再给输入、原理、代码和验证。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/npr/capture/full-body.jpg" alt="NPR 角色完整效果" width="1600" height="900" loading="eager">
+      <figcaption>完整角色 · 舞台光 · Volume 为空，没有 Bloom / DoF / ACES</figcaption>
+    </figure>
+
+    <div class="pair mt-6">
+      <figure class="shot" style="margin:0">
+        <img src="assets/npr/capture/eye-closeup.jpg" alt="眼睛与面部局部" width="1600" height="900" loading="lazy">
+        <figcaption>眼睛与面部局部 · 眼睛、面部 SDF 和皮肤在同一张脸上</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="assets/npr/face-production.jpg" alt="面部 SDF 生产态" width="1600" height="900" loading="lazy">
+        <figcaption>面部 SDF 生产态 · 阴影边界贴着颧骨、鼻翼和下颌走</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-c">
+      <p>接下来不按“建模步骤”走，而是按渲染层拆：<strong>眼睛</strong>是重点，因为它同时用到底色、灰度、遮罩、高度/视差和 GGX 高光；<strong>皮肤和面部</strong>是身体上面积最大的两块；<strong>头发</strong>和<strong>布料/皮革</strong>共用 PBR shader，但 Ramp 配置不同；<strong>描边</strong>最后加，避免中途调宽度影响形体判断。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 素材与拍摄条件 -->
+<section id="inputs" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02 · 素材与拍摄条件</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">输入贴图不是一组，是五组</h2>
+    <div class="prose-c">
+      <p>角色材质分五组：皮肤、面部、眼睛、头发、布料/皮革。每组都有自己的底色；法线、AO 和 Ramp 按需使用，Ramp 也不是共用一张。下面先列皮肤、面部、头发和布料/皮革的图；眼睛的五张贴图放在 03 单独拆。文件名和用途来自材质槽，不是按命名猜的。</p>
+    </div>
+
+    <div class="tex-grid">
+      <figure class="tex"><img src="assets/npr/textures/body-color.jpg" alt="body-up_Base_color" loading="lazy"><figcaption><code>body-up_Base_color</code><span>皮肤底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/head-color.jpg" alt="head_Base_color" loading="lazy"><figcaption><code>head_Base_color</code><span>面部底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/head-ao.png" alt="head_Mixed_AO" loading="lazy"><figcaption><code>head_Mixed_AO</code><span>面部 AO</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/hair-color.jpg" alt="hair_Base_color" loading="lazy"><figcaption><code>hair_Base_color</code><span>头发底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/hair-normal.png" alt="hair_Normal" loading="lazy"><figcaption><code>hair_Normal</code><span>头发法线</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/cope-color.jpg" alt="cope_Base_color" loading="lazy"><figcaption><code>cope_Base_color</code><span>披风底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/pants-color.jpg" alt="pants_Base_color" loading="lazy"><figcaption><code>pants_Base_color</code><span>裤子底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/shoes-color.jpg" alt="shoes2_Base_color" loading="lazy"><figcaption><code>shoes2_Base_color</code><span>鞋底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/belt-color.jpg" alt="belt_Base_color" loading="lazy"><figcaption><code>belt_Base_color</code><span>腰带底色</span></figcaption></figure>
+    </div>
+
+    <div class="prose-c">
+      <p>Ramp LUT 原图只有两行：上排漫反射、下排高光。下面把每张 LUT 纵向拉高显示两行的响应；拉高只为看清颜色变化，不代表贴图本身被放大。</p>
+    </div>
+    <div class="lut-list">
+      <div class="lut"><div class="lut-head"><code>ramp-skin</code><span>皮肤 · 当前未采样</span></div><img src="assets/npr/textures/lut-skin.png" alt="ramp-skin LUT" loading="lazy"></div>
+      <div class="lut"><div class="lut-head"><code>未标题-1 1</code><span>披风 / 钥匙 / 鞋 / 护腕</span></div><img src="assets/npr/textures/lut-cloth.png" alt="披风、钥匙、鞋、护腕共用的 Ramp" loading="lazy"></div>
+      <div class="lut"><div class="lut-head"><code>pants-ramp</code><span>裤子</span></div><img src="assets/npr/textures/lut-pants.png" alt="pants-ramp LUT" loading="lazy"></div>
+      <div class="lut"><div class="lut-head"><code>未标题-1</code><span>腰带</span></div><img src="assets/npr/textures/lut-belt.png" alt="腰带 Ramp" loading="lazy"></div>
+    </div>
+    <div class="prose-c">
+      <p><code>ramp-skin</code> 在材质里挂了，但 <code>body.shader</code> / <code>skin.shader</code> 都没有声明 <code>_RampMap</code>；这张 LUT 当前不参与皮肤计算。下面的皮肤代码也按实际的 N·L step 讲。</p>
+    </div>
+
+    <div class="mat-map">
+      <div class="mat-row"><b>皮肤</b><span><code>M_Hero_body-up</code> / <code>M_Hero_feet</code> 走 <code>body.shader</code> / <code>skin.shader</code>；底色 <code>body-up_Base_color</code>；<code>ramp-skin</code> 见上，当前不采样。</span></div>
+      <div class="mat-row"><b>面部</b><span><code>M_Hero_head</code> 走 <code>face.shader</code>；底色 <code>head_Base_color</code>，AO <code>head_Mixed_AO</code>，阴影用 <code>FinalShadow.png</code>（SDF）。</span></div>
+      <div class="mat-row"><b>眼睛</b><span><code>M_Hero_eyes</code> 走 <code>Eyes.shader</code>；<code>Sclera_BC</code>（RGB）、<code>Iris03_BC</code>（R）、<code>mask</code>（R）、<code>H</code>（R）、<code>Iris_N</code>（法线）。</span></div>
+      <div class="mat-row"><b>头发</b><span><code>M_Hero_hair</code> 走 <code>pbr.shader</code>；<code>hair_Base_color</code> / <code>hair_Normal</code>；<code>_RampMap</code> 为空。</span></div>
+      <div class="mat-row"><b>布料 / 皮革</b><span>披风、钥匙、鞋、护腕共用 <code>未标题-1 1</code>；裤子用 <code>pants-ramp</code>；腰带用 <code>未标题-1</code>。同一套 shader，不是同一张曲线。</span></div>
+    </div>
+
+    <div class="prose-c">
+      <p>拍摄条件分两套。舞台图用多盏实时灯和场景内置雾；拆解图用一盏中性侧主光、平环境光、灰底，脸和眼睛换深一点的底。两组灯混着引用会对不上。Volume 是空的，没有 Bloom、DoF 和 ACES；雾来自场景的 RenderSettings，不是后处理。</p>
+      <p>角色层用 Light Layer 把地面聚光摘掉。它只过滤光照累加，不改阴影投射；阴影要看 Renderer 的 ShadowCastingMode、光源阴影和阴影距离。这是两套设置：光对了，影子不一定对；排层的时候要分开看。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>body.shader</span><span>Light Layer 过滤</span></div>
+<pre>#pragma multi_compile _ _LIGHT_LAYERS
+
+#ifdef _ADDITIONAL_LIGHTS
+    uint lightCount = GetAdditionalLightsCount();
+#ifdef _LIGHT_LAYERS
+    uint meshRenderingLayers = GetMeshRenderingLayer();
+#endif
+    for (uint i = 0u; i &lt; lightCount; i++)
+    {
+        Light light = GetAdditionalLight(i, positionWS);
+#ifdef _LIGHT_LAYERS
+        if (!IsMatchingLightLayer(light.layerMask, meshRenderingLayers)) continue;
+#endif
+        <span class="c">// ...</span>
+    }
+#endif</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/npr/capture/scene-breakdown.jpg" alt="Scene View 场景结构" width="1600" height="900" loading="lazy">
+      <figcaption>Scene View 结构：角色、地台、cove 的空间关系；灯光对象本身不渲染，图中看到的是场景几何</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 眼睛 -->
+<section id="eyes" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03 · 眼睛</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">从贴图到视差，再到高光</h2>
+    <div class="prose-c">
+      <p>眼睛和身体不共用材质。眼白只要底色，虹膜要灰度、遮罩、高度和视差，高光是单独一个 GGX 项；硬塞进皮肤的 shader 里不划算。下面按最终效果、贴图输入、视差、关键代码、高光的顺序拆。</p>
+    </div>
+
+    <h3 class="sub-h">A · 最终效果</h3>
+    <figure class="shot mt-5">
+      <img src="assets/npr/eyes-final.jpg" alt="眼睛特写" width="1600" height="900" loading="lazy">
+      <figcaption>眼部特写；脸和头发保持完成态，给眼睑和眉毛做参照</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>最终图里能看到的层次：眼白底色、虹膜图案、遮罩边界、高度视差、单个 GGX 高光。高光不是后期画的白点，位置会跟着灯光和视角走。</p>
+    </div>
+
+    <h3 class="sub-h">B · 贴图输入</h3>
+    <div class="prose-c">
+      <p>五张贴图对应五个槽位。它们都在 <code>M_Hero_eyes</code> 里实际使用；<code>Iris03_BC</code> 是 RGB 存储、画面接近灰阶，shader 只取 R 通道，所以叫“灰度图”是功能叫法，颜色由材质参数给。</p>
+    </div>
+    <div class="tex-grid">
+      <figure class="tex"><img src="assets/npr/textures/eye-sclera.jpg" alt="Sclera_BC.tif" loading="lazy"><figcaption><code>Sclera_BC.tif</code><span>RGB · 眼白底色</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/eye-iris.jpg" alt="Iris03_BC.tif" loading="lazy"><figcaption><code>Iris03_BC.tif</code><span>R 通道 · 虹膜图案</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/eye-mask.png" alt="mask.png" loading="lazy"><figcaption><code>mask.png</code><span>R 通道 · 虹膜遮罩</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/eye-height.png" alt="H.png" loading="lazy"><figcaption><code>H.png</code><span>R 通道 · 高度 / 视差</span></figcaption></figure>
+      <figure class="tex"><img src="assets/npr/textures/eye-normal.png" alt="Iris_N.tif" loading="lazy"><figcaption><code>Iris_N.tif</code><span>法线 · 虹膜细节</span></figcaption></figure>
+    </div>
+    <div class="prose-c">
+      <p><strong>眼白</strong>：<code>Sclera_BC</code> 用 RGB，直接作为巩膜底色。<strong>虹膜</strong>：<code>Iris03_BC</code> 是 RGB 存储、画面接近灰阶；shader 只取 <code>.r</code>，再乘 <code>_IrisColor</code> 和亮度。叫它“虹膜灰度图”是功能叫法，颜色由材质参数决定，不是贴图自带。<strong>遮罩</strong>：<code>mask.png</code> 取 R，<code>smoothstep</code> 后决定虹膜和眼白的混合边界。</p>
+      <p><strong>高度</strong>：<code>H.png</code> 取 R，参与视差的 UV 偏移。<strong>法线</strong>：<code>Iris_N</code> 给虹膜细节。<code>Sclera_N</code> 的贴图槽目前为空；<code>Iris01/02/04</code> 是备选，当前材质没有使用。不要把备选图当成输入图。</p>
+    </div>
+
+    <h3 class="sub-h">C · 视差：正对着看和斜着看</h3>
+    <div class="prose-c">
+      <p>眼睛是球面，虹膜贴图是平的。高度图给出虹膜表面的高低；视线斜着看时，UV 要按高度往视线方向偏，眼白和虹膜的交界才会像嵌在球面上。正对着看偏移接近 0，越到侧面越明显。</p>
+      <p>下面两张是同一只眼、同一机位、同一灯、同一分辨率，只改 <code>_HeightScale</code>：Off 是 0，On 是材质当前值 0.0639。对比图用 45° 单眼微距，FOV 7；正面对比几乎看不出，所以换了斜视角。</p>
+    </div>
+    <div class="compare mt-6">
+      <img src="assets/npr/capture/eye-parallax-off-eye.jpg" alt="同一只眼，关闭视差">
+      <img src="assets/npr/capture/eye-parallax-on-eye.jpg" alt="同一只眼，开启视差" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="同一只眼的视差关闭与开启对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3">
+      <span>视差关 · _HeightScale = 0</span><span>视差开 · _HeightScale = 0.0639</span>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/npr/eye-parallax.jpg" alt="视差偏移调试视图" width="1600" height="900" loading="lazy">
+      <figcaption>调试模式 <code>_DEBUGMODE_PARALLAX_OFFSET</code>：R 是偏移量，G/B 是偏移方向；它证明 UV 确实在动，不是后期加的</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>偏移量做了 <code>clamp</code>（<code>_ParallaxClamp</code>），避免视线太斜时 UV 翻出虹膜；<code>parallaxUV</code> 再 <code>saturate</code>。虹膜和遮罩各自缩放，对眼裂时只动其中一个。</p>
+    </div>
+
+    <h3 class="sub-h">D · 关键代码</h3>
+    <div class="code">
+      <div class="code-head"><span>Eyes.shader</span><span>视线转切线空间 + 高度采样</span></div>
+<pre>float3x3 TBN = float3x3(tangentWS, bitangentWS, geomNormalWS);
+float3 viewDirTS = mul(TBN, viewDirWS);
+
+half height = SAMPLE_TEXTURE2D(_IrisHeightMap, sampler_IrisHeightMap, input.uv).r;</pre>
+    </div>
+    <div class="prose-c">
+      <p>视线从世界空间转到切线空间；只有切线平面上的 <code>xy</code> 分量会推动 UV，<code>z</code> 不影响偏移。高度图取 R，值越大，偏移越强。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Eyes.shader</span><span>ParallaxMapping + clamp</span></div>
+<pre>half2 ParallaxMapping(float3 viewDirTS, half2 uv, half height,
+                      half heightScale, half clampVal)
+{
+    half2 p = viewDirTS.xy * (height * heightScale);
+    p = clamp(p, half2(-clampVal, -clampVal), half2(clampVal, clampVal));
+    return uv - p;
+}
+
+half2 parallaxUV = ParallaxMapping(viewDirTS, input.uv, height,
+                                   _HeightScale, _ParallaxClamp);
+parallaxUV = saturate(parallaxUV);</pre>
+    </div>
+    <div class="prose-c">
+      <p><code>height * _HeightScale</code> 是偏移强度；<code>clamp</code> 是安全边界；<code>uv - p</code> 是往视线反方向采样，让虹膜看起来凹进去。高度图只改 UV，不改几何。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>Eyes.shader</span><span>虹膜 / 遮罩 / 上色</span></div>
+<pre>half2 irisGrayUV = (parallaxUV - 0.5) * _IrisGrayScale + 0.5;
+half3 irisGrayCol = SAMPLE_TEXTURE2D(_IrisGrayMap, sampler_IrisGrayMap, irisGrayUV).rgb;
+
+half2 irisMaskUV = (parallaxUV - 0.5) * _IrisMaskScale + 0.5;
+half rawMask = SAMPLE_TEXTURE2D(_IrisMaskMap, sampler_IrisMaskMap, irisMaskUV).r;
+
+half irisMask = smoothstep(_IrisMaskThreshold - _IrisMaskSharpness,
+                           _IrisMaskThreshold + _IrisMaskSharpness, rawMask);
+half3 irisColor = irisGrayCol.r * _IrisColor.rgb * _IrisBrightness;
+half3 baseCol = lerp(scleraCol, irisColor, irisMask);</pre>
+    </div>
+    <div class="prose-c">
+      <p>虹膜和遮罩分别缩放；遮罩用 <code>smoothstep</code> 切边；虹膜颜色只取 R 通道再乘 <code>_IrisColor</code>。输入贴图只提供明暗图案，最终颜色由材质参数决定。</p>
+    </div>
+
+    <h3 class="sub-h">E · 高光与最终组合</h3>
+    <figure class="shot mt-5">
+      <img src="assets/npr/eyes-spec.jpg" alt="眼睛 GGX 高光" width="1600" height="900" loading="lazy">
+      <figcaption>GGX 高光项；不是后期画的白点</figcaption>
+    </figure>
+    <div class="code">
+      <div class="code-head"><span>Eyes.shader</span><span>GGX D 项</span></div>
+<pre>float D_Function(float NdotH, float roughness)
+{
+    float a2 = roughness * roughness;
+    half d = (a2 - 1.0f) * NdotH * NdotH + 1.0f;
+    return a2 * INV_PI / (d * d + 1e-5f);
+}</pre>
+    </div>
+    <div class="prose-c">
+      <p>高光是 GGX 的 D 项，粗糙度压得很低，再乘高光强度和 sharpen；转起来是一个清晰的小点。它和底色/虹膜是相加关系，不改变遮罩边界。眼睛不接收阴影、不投影，避免眼球在脸上投黑边。</p>
+    </div>
+
+    <h3 class="sub-h">调试视图</h3>
+    <div class="prose-c">
+      <p>着色器里留了多个调试模式。下面四张是直接切 <code>_DEBUGMODE_*</code> 出的，不是后期拆的通道。调的时候先看遮罩和高度；只看最终图很难判断是哪一层不对。视差偏移和高光已经在上面的对比和 GGX 段里给过，这里不重复。</p>
+    </div>
+    <div class="mini mt-5">
+      <figure class="shot"><img src="assets/npr/eye-sclera.jpg" alt="巩膜" width="1600" height="900" loading="lazy"><figcaption>巩膜 · Sclera</figcaption></figure>
+      <figure class="shot"><img src="assets/npr/iris-gray.jpg" alt="虹膜灰度" width="1600" height="900" loading="lazy"><figcaption>虹膜灰度 · R 通道</figcaption></figure>
+      <figure class="shot"><img src="assets/npr/eye-mask.jpg" alt="虹膜遮罩" width="1600" height="900" loading="lazy"><figcaption>遮罩 · smoothstep 后</figcaption></figure>
+      <figure class="shot"><img src="assets/npr/eye-height.jpg" alt="虹膜高度" width="1600" height="900" loading="lazy"><figcaption>高度 · H.png</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 其他材质 -->
+<section id="materials" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04 · 其他材质</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">皮肤、面部、头发、布料、描边</h2>
+    <div class="prose-c">
+      <p>这一节按技术含量分配篇幅：皮肤和面部 SDF 详细，头发和描边简要；布料/皮革讲清 Ramp 和两条高光路径。所有材质都共用同一套舞台光和角色，隔离灰模只用于判断单个材质。</p>
+    </div>
+
+    <h3 class="sub-h">皮肤：二分、边缘光、SSS</h3>
+    <div class="prose-c">
+      <p>皮肤是身上面积最大的一块，先定它。顺序是二分、轮廓光、透光；三层都叠在贴图颜色上，不改贴图本身，哪一层不合适就退回去关掉。这一组把披风、裤子、鞋、腰带、钥匙、护腕和头发都换成中性灰，画面里的白色块不是材质丢了，是故意留的隔离。</p>
+    </div>
+    <div class="pair mt-6">
+      <figure class="shot" style="margin:0">
+        <img src="assets/npr/skin-base.jpg" alt="皮肤贴图态" width="1600" height="900" loading="lazy">
+        <figcaption>贴图态：二分色、SSS、边缘光、描边全部关掉</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="assets/npr/skin-production.jpg" alt="皮肤生产值" width="1600" height="900" loading="lazy">
+        <figcaption>生产值：SSS、边缘光和描边全部打开</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-h">二分色</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/skin-two-tone.jpg" alt="皮肤二分色" width="1600" height="900" loading="lazy">
+      <figcaption>二分色 · 只看 N·L 的 step；SSS、边缘光和描边还关着</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>皮肤先切二分色。N·L 过 <code>smoothstep</code> 切成两块，阈值和软硬范围控制边界；暗部不是单纯压暗，先乘一层偏冷的阴影色，再混回底色。实时阴影只做硬切，用 <code>step</code> 和二分相乘，<code>_UseRealtimeShadow</code> 可以整体关掉。附加光也走同一段 step，每盏灯单独切一次再累加。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>body.shader</span><span>二分色</span></div>
+<pre>half3 shadowTint = lerp(half3(1, 1, 1), _ShadowColor.rgb, _ShadowTintStrength);
+half3 albedoColorDark = albedoColor * shadowTint;
+
+half ramp = NoL * 0.5h + 0.5h;
+half toonStep = smoothstep(_ShadowThreshold - _ShadowSoftness, _ShadowThreshold + _ShadowSoftness, ramp);
+
+half realtimeShadow = mainLight.shadowAttenuation;
+half realtimeStep = step(_RealtimeShadowThreshold, realtimeShadow);
+half finalStep = lerp(toonStep, toonStep * realtimeStep, _UseRealtimeShadow);
+
+half3 diffuseColor = lerp(albedoColorDark, albedoColorLight, finalStep);
+half3 finalColor = diffuseColor * lightColor;
+<span class="c">// 附加光：同一段 step 对每盏灯再算一次</span></pre>
+    </div>
+
+    <h3 class="sub-h">边缘光</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/skin-rim.jpg" alt="皮肤边缘光" width="1600" height="900" loading="lazy">
+      <figcaption>边缘光 · 叠在二分色上；脸用更柔的曲线和阈值</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>暗部切完，在轮廓加一圈亮边。菲涅尔：视线越贴切线，<code>1−N·V</code> 越大。皮肤用较高的指数和强度，脸单独用更柔的曲线和阈值，不然侧光时脸颊先亮。只叠在轮廓上，不动二分的位置。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>body.shader</span><span>边缘光</span></div>
+<pre>half rim = 1.0 - NoV;
+rim = pow(rim, _RimPower);
+rim *= _RimIntensity;
+finalColor += _RimColor.rgb * rim;</pre>
+    </div>
+
+    <h3 class="sub-h">SSS 近似</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/skin-sss.jpg" alt="皮肤 SSS" width="1600" height="900" loading="lazy">
+      <figcaption>SSS 近似 · 只在轮廓混暖色；强度拉高以便看清</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>轮廓里再混一点暖色。不做物理透射，用 <code>1−N·V</code> 近似，越靠边暖色越多；只改颜色，不动二分。图里把强度拉高；生产值很克制，范围也收窄，颜色偏暖。全身图里实际只有轮廓几像素的变化，所以这层要用特写看。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>body.shader</span><span>SSS 近似</span></div>
+<pre>half sssArea = saturate(_SSSRange * (1.0h - NoV)) * _SSSIntensity;
+half3 sssColorEffect = lerp(half3(1, 1, 1), _SSSColor.rgb, sssArea);
+albedoColor *= sssColorEffect;</pre>
+    </div>
+
+    <h3 class="sub-h">面部：SDF 阴影</h3>
+    <div class="prose-c">
+      <p>身体的二分色靠 N·L，脸不行。N·L 只看表面朝向，光一偏，阴影边界就横穿鼻梁和颧骨，像戴了张面具。脸需要的是：光从哪边来，阴影就贴着那边的脸颊和下颌走。这一组把披风藏了，头发留着贴图；头发是脸的外轮廓，换成白模像一顶灰帽子，反而抢眼。</p>
+    </div>
+    <figure class="shot sdf-gif mt-6">
+      <span class="media-badge">GIF · 场景录屏</span>
+      <img src="assets/npr/sdf-sweep-hold.gif" alt="动态：主光扫到两侧，SDF 阴影铺满整张脸" width="720" height="405" loading="lazy">
+      <figcaption>场景录屏：主光扫到一侧，SDF 阴影铺满整张脸，停一秒，退回正面，再扫另一侧；循环播放</figcaption>
+    </figure>
+    <div class="split mt-6">
+      <div class="prose-c">
+        <p>SDF 是一张提前画好的灰阶遮罩。每个像素存的不是颜色，是这里离阴影边界还有多远；用光照方向去查，再卡一个阈值，就能得到一条沿着五官形状走的阴影线。左右脸各存一半，光从哪边来就采哪半边。</p>
+      </div>
+      <figure class="shot" style="margin:0">
+        <img src="assets/npr/sdf-map.jpg" alt="面部 SDF 灰阶遮罩" width="640" height="640" loading="lazy">
+        <figcaption>SDF 贴图，1024² 缩到 640，线性导入的数据贴图</figcaption>
+      </figure>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>face.shader</span><span>SDF 采样 + 面部基向量</span></div>
+<pre>half sdfRight = SAMPLE_TEXTURE2D(_SDFMap, sampler_SDFMap, i.uv_SDF).r;
+half sdfLeft = SAMPLE_TEXTURE2D(_SDFMap, sampler_SDFMap, float2(1.0 - i.uv_SDF.x, i.uv_SDF.y)).r;
+
+float3 faceForward = normalize(_FaceForward.xyz);
+float3 faceRight = normalize(_FaceRight.xyz);
+float3 faceUp = normalize(_FaceUp.xyz);
+
+float3 lightOnFacePlane = lightDir - faceUp * dot(lightDir, faceUp);
+float3 facePlaneLightDir = normalize(lightOnFacePlane);</pre>
+    </div>
+    <div class="prose-c">
+      <p>左右脸各采一半；把光投影到脸的平面，再和面部前向/右向比较，决定当前该用哪半边 SDF。<code>faceUp</code> 去掉的是上下方向，避免主光高低变化时阴影线被拉歪。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>face.shader</span><span>前后阴影混合</span></div>
+<pre>half sdf_dot = dot(facePlaneLightDir, faceForward);
+half LOR = step(dot(facePlaneLightDir, faceRight), 0.0);
+half activeSdf = lerp(sdfRight, sdfLeft, LOR);
+
+half soft = max(0.01, _SDFSoftness);
+half frontShadow = smoothstep((sdf_dot + soft), (sdf_dot - soft), (1.0 - activeSdf));
+half dotRemap = saturate(sdf_dot * 0.5 + 0.5);
+half backShadow = smoothstep((dotRemap + soft), (dotRemap - soft), (1.0 - activeSdf));
+half channelBlend = smoothstep(soft, -soft, sdf_dot);
+half sdfShadow = saturate(lerp(frontShadow, backShadow, channelBlend));</pre>
+    </div>
+    <div class="prose-c">
+      <p>暗部强度压出阴影，再叠一圈面部边缘光。面部只读主光，不吃附加光，舞台灯再强也只影响身体。面部不接收实时阴影，这是刻意的：加了阴影变体会在鼻翼和下颌出现一条不属于 SDF 的黑边。</p>
+    </div>
+
+    <h3 class="sub-h">头发：同一套 PBR shader，没有 Ramp</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/capture/hair-closeup.jpg" alt="头发特写" width="1600" height="900" loading="lazy">
+      <figcaption>头发 3/4 特写；棕色发丝、描边和轮廓光</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p><code>M_Hero_hair</code> 用的是 <code>pbr.shader</code>，不是单独的头发 shader。它的 <code>_RampMap</code> 为空，采样落到默认白图，所以头发不走布料那三张 LUT 的明暗曲线；颜色和法线来自 <code>hair_Base_color</code> / <code>hair_Normal</code>，轮廓和描边仍走同一套 PBR pass。</p>
+      <p>这也是当前的一个边界：没有做各向异性高光。头发的高光来自 PBR 的 GGX 项，不是发丝方向的 Marschner/各向异性模型；如果之后要更像头发，需要另加 pass 或 shader。</p>
+    </div>
+
+    <h3 class="sub-h">布料与皮革：Ramp 漫反射和高光</h3>
+    <div class="prose-c">
+      <p>披风、裤子、鞋、腰带、钥匙、护腕共用 <code>pbr.shader</code>，但 Ramp 不是同一张：披风/钥匙/鞋/护腕用 <code>未标题-1 1</code>，裤子用 <code>pants-ramp</code>，腰带用 <code>未标题-1</code>；头发没有 Ramp。Ramp 是一张两行的查找表：上排是漫反射，下排是高光；横轴是光照强度（漫反射用 N·L，高光用归一化的 GGX D）。</p>
+    </div>
+    <figure class="shot mt-6">
+      <img src="assets/npr/pbr-detail-sheet.jpg" alt="披风、裤子、鞋子的 PBR 五阶段" width="1800" height="894" loading="lazy">
+      <figcaption>披风 / 裤子 / 鞋子：贴图 → Ramp 漫反射 + AO → Ramp 高光 → 边缘光 → 生产</figcaption>
+    </figure>
+
+    <h3 class="sub-h">Ramp 漫反射</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/pbr-ramp.jpg" alt="PBR Ramp 漫反射" width="1600" height="900" loading="lazy">
+      <figcaption>Ramp 漫反射 · 只读上排；AO 和阴影强度恢复到生产值</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>漫反射不读 Lambert，读 Ramp 图的上排；下排留给高光。AO 和阴影强度在这一步恢复生产值。图里把 Ramp 强度拉高，披风生产值很克制；布料的生产参数本来就轻，成品看起来接近贴图态。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>pbr.shader</span><span>漫反射 Ramp</span></div>
+<pre><span class="c">// 上排是 Ramp 的漫反射行</span>
+half3 GetDiffuseRamp(float NoL)
+{
+    float2 rampUV = float2(saturate(NoL), RAMP_V_DIFFUSE);
+    return SAMPLE_TEXTURE2D(_RampMap, sampler_RampMap, rampUV).rgb;
+}</pre>
+    </div>
+
+    <h3 class="sub-h">Ramp 高光与两条路径</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/pbr-spec.jpg" alt="PBR Ramp 高光" width="1600" height="900" loading="lazy">
+      <figcaption>Ramp 高光 · 读下排；GGX 的 D 归一化后采样，不是直接乘 Lambert</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>高光读各自 Ramp 的下排。GGX 的 D 项归一化后采样。不同材质用各自的 Ramp 和强度上限，不是一条曲线套所有布料。鞋子切到 <code>_SpecularMode</code> 的风格化路径；高光层用统一示意值，所以鞋子在生产图里反而更亮，这是参数差异，不是图错了。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>pbr.shader</span><span>高光 Ramp</span></div>
+<pre>half3 GetSpecularRamp(float NoH, float roughness, out float D_normalized)
+{
+    float roughness2 = roughness * roughness;
+    float d = NoH * NoH * (roughness2 - 1.0) + 1.00001;
+    D_normalized = saturate((roughness2 * roughness2) / (d * d));
+
+    float2 rampUV = float2(D_normalized, RAMP_V_SPECULAR);
+    return SAMPLE_TEXTURE2D(_RampMap, sampler_RampMap, rampUV).rgb;
+}</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>鞋子最初把高光关掉，一打开就整块过曝。原因是归一化了两次：<code>specRamp</code> 已含 D 的峰值，旧路径又除以 <code>roughness²</code>、乘 <code>G·F/(4NoV)</code>；粗糙度越低越严重，鞋子正好是低粗糙度。后来加 <code>_SpecularMode</code> 开关，风格化路径只留 Ramp 形状，强度能压住。另外 RMA 按 sRGB 导入时粗糙度会被 gamma 解码，偏低，改成线性才对。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>pbr.shader</span><span>高光双路径</span></div>
+<pre><span class="c">// 旧路径：ramp 之后又乘一遍归一化</span>
+float G = G_Smith_Custom(NoL, NoV, roughness);
+float roughness2 = max(roughness * roughness, 0.0001);
+float denominator = 4.0 * NoV + 0.0001;
+spec = specRamp / roughness2 * G * F / denominator;
+
+<span class="c">// 新路径：ramp 已含高光形状</span>
+spec = specRamp * F;</pre>
+    </div>
+    <div class="compare mt-6">
+      <img src="assets/npr/shoes-old.jpg" alt="修复前的高光">
+      <img src="assets/npr/shoes-new.jpg" alt="修复后的高光" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="鞋子高光修复前后对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3">
+      <span>修复前 · 同参数</span><span>修复后</span>
+    </div>
+
+    <h3 class="sub-h">边缘光</h3>
+    <figure class="shot mt-4">
+      <img src="assets/npr/pbr-rim.jpg" alt="PBR 边缘光" width="1600" height="900" loading="lazy">
+      <figcaption>边缘光 · 披风、鞋、腰带、护腕强度依次减弱；裤子生产值为 0</figcaption>
+    </figure>
+    <div class="prose-c">
+      <p>同一套菲涅尔，强度按材质分：披风、鞋、腰带和护腕依次减弱。下摆、裤脚、鞋口亮起来，角色才从背景上脱离。默认走屏幕空间深度差；鞋带那种层叠小网格会被误判成轮廓，鞋子单独切菲涅尔。裤子的生产值本来就是零，所以裤子在这一层几乎没有变化，不是漏做。</p>
+    </div>
+
+    <h3 class="sub-h">描边：最后再加</h3>
+    <div class="prose-c">
+      <p>前面的材质都定稿后再加描边。中途调宽度，二分色和边缘光的对比会失真，对形体的判断也跟着跑偏。</p>
+    </div>
+    <div class="compare mt-5">
+      <img src="assets/npr/outline-off.jpg" alt="关闭描边">
+      <img src="assets/npr/outline-on.jpg" alt="开启描边" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="描边开与关对比">
+    </div>
+    <div class="flex justify-between text-[11px] text-white/35 mt-3">
+      <span>描边关 · 同机位</span><span>描边开</span>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>body / pbr / face.shader</span><span>Outline Pass</span></div>
+<pre>float3 normalVS = mul((float3x3)UNITY_MATRIX_IT_MV, input.normalOS);
+float2 clipNormal2D = mul((float2x3)UNITY_MATRIX_P, normalVS);
+float2 normal2D = normalize(clipNormal2D);
+
+float aspectRatio = _ScreenParams.x / _ScreenParams.y;
+normal2D.x /= aspectRatio;
+
+float depthScale = lerp(_OutlineFarScale, 1.0, smoothstep(0.0, 1.0, positionCS.w - 1.5));
+depthScale = max(0.1, depthScale);
+
+float outlineWidth = _OutlineWidth * 0.01;
+float2 offset = normal2D * outlineWidth * depthScale * positionCS.w;
+positionCS.xy += offset;</pre>
+    </div>
+    <div class="prose-c">
+      <p>Cull Front 背面外扩：法线转到裁剪空间，按屏幕宽高比修正，再按 w 做距离缩放。宽度分三档：脸、身体、鞋，依次加粗；颜色乘 BaseColor，不是纯黑，头发和布料会带一点底色。</p>
+      <p>描边由 <code>TAdemo_Renderer</code> 的 <code>RenderObjects</code> feature 触发，过滤专用的描边层。角色不在这一层，宽度给多大都不会出现。排查“描边没了”先看层，不要先调宽度。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 收束 -->
+<section id="limits" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05 · 收束</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">完整角色与总结</h2>
+    <div class="prose-c">
+      <p>把眼睛、皮肤、面部、头发、布料和描边同时打开，才是这一页开头看到的样子。技术要点可以收成几条线：眼睛用高度图做视差、用 GGX 做高光；皮肤用 N·L 切二分，再叠边缘光和 SSS；脸的阴影不靠 N·L，靠 SDF 的左右采样；头发和布料共用 <code>pbr.shader</code>，但头发没有 Ramp，布料用各自的 LUT；描边最后加，只影响轮廓，不改材质。</p>
+      <p>这些线里，眼睛和面部是独立的 shader，皮肤、头发、布料是另外三组材质；它们共用一套舞台灯和角色，但参数分开调。下面的图是把所有层同时打开后的完整角色。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/npr/hero.jpg" alt="完整角色，所有材质同时开启" width="1920" height="1080" loading="lazy">
+      <figcaption>完整角色 · 所有材质同时开启；舞台光与场景内置雾</figcaption>
+    </figure>
+
+    <h3 class="sub-h">没做的部分</h3>
+    <div class="prose-c">
+      <p>这一页是分层拆解和校准用，不是最终动画或成片。角色没有动画控制器、IK、表情、披风物理、LOD 或碰撞；眼睛和面部只做了渲染，不做表情驱动。</p>
+      <p>素材上，法线贴图目前是占位，法线强度没开；Volume 是空的，没有 Bloom、DoF 和 ACES。斗篷左前片有一处小破洞，所以近景都从右前方拍。数据贴图（SDF、RMA）按线性导入，法线用 NormalMap 类型。</p>
+      <p>示意值和生产值要分开看：SSS、PBR 的 Ramp 和高光在拆解图里用了示意值，生产值更克制；新采集的全身、眼部特写和头发图是生产值，视差对比只改 <code>_HeightScale</code>。SSS 放到全身只有轮廓几像素的变化，不看特写基本看不出；鞋子在生产图里反而更亮，是参数差异，不是图错了。</p>
+      <p>刻意关掉的有三处：面部不接收实时阴影，眼睛不投影，都是为了避开鼻翼、下颌和眼球的假黑边；裤子边缘光的生产值是 0，因为本来不需要。描边还依赖专用层和 RenderObjects，角色不在层里，宽度调多大都不会出现。</p>
+      <p>头发没有单独 shader，<code>_RampMap</code> 为空，也没有各向异性高光；这一层目前只做到 PBR + 描边。更多视角的眼睛、材质面板和头发的各向异性高光还没补，补的时候按“效果 → 输入 → 原理 → 代码 → 验证”的顺序加，不先堆图。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img, figure.tex img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+<script>
+  /* 源文件已经包含 SDF 主图；一次性清掉旧编辑记录里针对这张 GIF 的隐藏操作 */
+  (function () {
+    var KEY = 'lumora-edits-v1';
+    var FLAG = 'lumora-sdf-gif-migrated-v1';
+    var PAGE = location.pathname.split('/').pop() || 'index.html';
+    try {
+      if (localStorage.getItem(FLAG)) return;
+      var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+      var ops = store[PAGE];
+      if (!Array.isArray(ops)) { localStorage.setItem(FLAG, '1'); return; }
+      var before = ops.length;
+      store[PAGE] = ops.filter(function (op) {
+        if (op.type !== 'hide' || !op.selector) return true;
+        var el = null;
+        try { el = document.querySelector(op.selector); } catch (e) {}
+        if (!el) return true;
+        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        return !(img && (img.getAttribute('src') || '').indexOf('sdf-sweep-hold.gif') !== -1);
+      });
+      if (store[PAGE].length !== before) localStorage.setItem(KEY, JSON.stringify(store));
+      localStorage.setItem(FLAG, '1');
+    } catch (e) {}
+  })();
+</script>
+
+</body>
+</html>

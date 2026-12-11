@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>体积雾 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  .step { padding-top: 56px; padding-bottom: 56px; scroll-margin-top: 110px; }
+  @media (min-width: 640px) { .step { padding-top: 76px; padding-bottom: 76px; } }
+  @media (min-width: 1024px) { .step { scroll-margin-top: 84px; } }
+  .step + .step { border-top: 1px solid rgba(255,255,255,.05); }
+  .step-inner { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .step-inner { padding-left: 32px; padding-right: 32px; } }
+  .step-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .step-num { flex: none; font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
+  .step-title { font-size: 22px; line-height: 1.4; font-weight: 500; color: #fff; letter-spacing: .01em; }
+  @media (min-width: 640px) { .step-title { font-size: 26px; } }
+  .step-phase { margin-left: auto; font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.24); }
+  .step-grid { margin-top: 24px; display: grid; gap: 24px; }
+  .step-media { max-width: none; margin: 0; }
+  .step-media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: #1b1d1e; }
+  .step-copy { margin-top: 0; }
+  .step-copy.prose-c > p:first-child { margin-top: 0; }
+
+  .deep { margin-top: 24px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(255,255,255,.015); }
+  .deep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 12px; color: rgba(255,255,255,.6); transition: color .15s; }
+  .deep summary::-webkit-details-marker { display: none; }
+  .deep summary::before { content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C08A5E; font-size: 13px; }
+  .deep[open] summary::before { content: "−"; }
+  .deep summary:hover { color: #fff; }
+  .deep-body { padding: 2px 14px 16px; }
+  .deep-body p { margin-top: 10px; font-size: 13.5px; line-height: 1.95; color: rgba(255,255,255,.52); }
+
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#analytic" class="hover:text-white transition-colors">解析</a>
+      <a href="#volume" class="hover:text-white transition-colors">体积</a>
+      <a href="#banks" class="hover:text-white transition-colors">雾团</a>
+      <a href="#upsample" class="hover:text-white transition-colors">重建</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#analytic" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">解析</a>
+    <a href="#volume" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">体积</a>
+    <a href="#banks" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">雾团</a>
+    <a href="#upsample" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">重建</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <img class="absolute inset-0 w-full h-full object-cover opacity-80"
+       src="assets/fog/hero.jpg" alt="蘑菇谷里的分区雾与光柱" width="1920" height="1080">
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/60 to-black/20"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.9) 0%, rgba(11,15,13,.55) 32%, rgba(11,15,13,0) 62%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 体积雾</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">体积雾</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Volumetric Fog · Unity 6.6 · URP · World_A</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        World_A 的分区雾：两层闭式解析雾负责远景和地雾，体积步进在区域盒子里采样主光阴影和局部灯，3D 噪声雾团加体积感，最后在 1/3 分辨率上按深度重建。
+      </p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">World_A 蘑菇谷 · 演示场景逐层开关</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#analytic" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从解析雾开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 效果展示 -->
+<section id="loop" class="sec">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">四层分区雾</h2>
+    <div class="prose-c">
+      <p>雾按区域配置：解析层便宜，体积层只在该区域的 AABB 里步进，噪声层打破均匀空气。演示场景把这四层拆开单独开关，下面逐层看。</p>
+    </div>
+    <figure class="shot mt-8">
+      <img src="assets/fog/fog-loop.gif" alt="演示场景里绕房间的分区雾" width="640" height="360" loading="eager">
+      <figcaption>演示场景模式 6：四层全开，绕房间的循环，3.6 秒</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 01 解析雾 -->
+<section id="analytic" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">解析雾</h2>
+    <div class="prose-c">
+      <p>远雾墙按距离做 smoothstep，再乘一个仰角衰减，开出远处的灰；贴地薄雾只积分层顶以下那段视线，层顶用 smoothstep 软化，并压到相机下方，低头走进雾层时不会把整屏空气一起加浓。两层都加太阳的 HG 相函数当作被照亮的雾色，但不采样阴影。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>VDZoneFog.shader</span><span>远雾墙与贴地薄雾</span></div>
+<pre><span class="c">// 远雾墙：按距离起雾，仰角越大越薄</span>
+float farRamp = smoothstep(_VDZ_FarStart, farEnd, dist);
+float tau = _VDZ_FarDensity * dist * farRamp * saturate(1.0 - abs(rd.y) * 0.5) * w;
+float fogAmount = 1.0 - exp(-max(tau, 0.0));
+
+<span class="c">// 贴地薄雾：只积分层顶以下，层顶按相机位置下压</span>
+float top = min(_VDZ_MistTopHeight, ro.y - _VDZ_MistEyeClear);
+float mistTau = _VDZ_MistDensity * profile * patch * len * w;
+float mistAmount = 1.0 - exp(-max(mistTau, 0.0));</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/fog/analytic-only.jpg" alt="只开解析雾" width="1000" height="563" loading="lazy">
+      <figcaption>只开解析层：远雾墙和贴地薄雾，没有任何步进</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>解析层负责层次和地雾，成本跟屏幕像素数走；它不参与遮挡，远处雾墙本来也不需要。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 体积步进 -->
+<section id="volume" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">体积步进与光柱</h2>
+    <div class="prose-c">
+      <p>在软边 AABB 里沿视线走 20 步。每步算高度衰减，用 URP 主光级联阴影判断这一步有没有被挡住，再叠局部灯的距离和聚光衰减；前向累积散射和透射率。光柱的形状来自阴影，不是手摆的锥体。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>VDZoneFog.shader</span><span>单步累积</span></div>
+<pre>float rho = (rhoVol + rhoBanks) * edge;
+float sunVis = SunShadow(p);
+float shadow = lerp(1.0, sunVis, _VDZ_VolShadowStrength);
+float3 Li = (_VDZ_VolAmbient.rgb
+           + _VDZ_SunColor.rgb * (shadow * _VDZ_VolSunWeight * phase)
+           + local * _VDZ_VolLocalWeight) * _VDZ_VolColor.rgb * _VDZ_VolScatter;
+
+float stepT = exp(-rho * ds);
+accum += transmittance * Li * (1.0 - stepT);
+transmittance *= stepT;</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/fog/volume-only.jpg" alt="只开体积层" width="1000" height="563" loading="lazy">
+      <figcaption>只开体积层：窗光被柱子和角色切开，局部灯在雾里有光晕</figcaption>
+    </figure>
+
+    <figure class="shot mt-8">
+      <img src="assets/fog/debug-shadow.jpg" alt="太阳阴影缓冲" width="1000" height="563" loading="lazy">
+      <figcaption>太阳阴影缓冲：白是受光，黑是被挡；光柱的形状就是这张图</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>阴影采样是成本大头，所以步数压在 20；局部灯只算距离和聚光锥，不投影，灯附近的雾晕是解析散射。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 噪声雾团 -->
+<section id="banks" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">噪声雾团</h2>
+    <div class="prose-c">
+      <p>同一轮步进里再算一层密度：3D 噪声按世界坐标采样，减稀疏度再压对比度，高度越高越淡。它和高度雾共用步进，但颜色单独混合，所以可以一层偏暖、一层偏冷。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>VDZoneFog.shader</span><span>噪声密度</span></div>
+<pre>float3 uvA = samplePos * _VDZ_BanksNoiseScale + flow;
+float nb = SAMPLE_TEXTURE3D_LOD(_VDZ_BanksNoise3D, sampler_LinearRepeat, uvA, 0).r;
+
+float sp = saturate(_VDZ_BanksSparsity);
+nb = saturate((nb - sp) / max(1.0 - sp, 1e-3));
+nb = pow(nb, max(_VDZ_BanksContrast, 1e-3));
+
+rhoBanks = _VDZ_BanksDensity * exp(-max(0.0, p.y - _VDZ_BanksHeightBase)
+                                 * _VDZ_BanksHeightFalloff) * nb;</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/fog/banks-only.jpg" alt="只开噪声雾团" width="1000" height="563" loading="lazy">
+      <figcaption>只开噪声层：空中的团块有视差，转相机能看出是体积</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>高层再采一次更高频的噪声侵蚀边缘，雾团不会保持方块状的纹理周期；密度为 0 就单独关掉这一层。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 低分辨率重建 -->
+<section id="upsample" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">低分辨率重建</h2>
+    <div class="prose-c">
+      <p>体积在 1/3 分辨率上算，缓冲里不存颜色，存每米散射 Λ 和每米消光 σ。重建时对当前像素做 4 个双线性取样，每个 tap 用当前像素自己的射线长度算透射率；深度差大的 tap 权重趋 0。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>VDZoneFog.shader</span><span>按当前像素的射线长度重建</span></div>
+<pre>float4 v = SAMPLE_TEXTURE2D(_VDZ_LowTex, sampler_LinearClamp, tapUV);
+float sigma = max(v.a, 0.0);
+
+float tau = min(sigma * marched, _VDZ_OpticalDepthMax);
+float T = exp(-tau);
+float3 L = max(v.rgb, 0.0) * (1.0 - T) / max(sigma, 1e-4);
+
+<span class="c">// 深度差大的 tap 权重趋 0，轮廓不会糊</span>
+float depthW = exp2(-abs(sceneT - tapD) / tol);
+float wk = w[k] * lerp(1.0, depthW, _VDZ_DepthWeight);</pre>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/fog/debug-L.jpg" alt="1/3 分辨率的散射缓冲" width="1000" height="563" loading="lazy">
+      <figcaption>散射缓冲：雾团和光柱都在 1/3 分辨率上，右边缘能看到按块存储的痕迹，最终画面再由它逐像素重建</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>缓冲存每米量，重建才和射线长度无关，4 个 tap 估计的是同一个物理量；存已完成颜色再混合，轮廓上会出现光晕和方块。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>

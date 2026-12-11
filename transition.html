@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双世界球形切换 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .eyebrow { font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
+  .subtitle { font-size: 11px; letter-spacing: .16em; color: rgba(255,255,255,.38); }
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
+  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  .code { margin-top: 22px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
+  .code-head { display:flex; justify-content:space-between; gap:12px; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
+  .code pre { margin:0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; color: #c6d1ca; }
+  .code .c { color: #66756c; }
+  @media (max-width: 639px) {
+    .code pre { white-space: pre-wrap; overflow-wrap: break-word; font-size: 11px; line-height: 1.85; padding: 12px 12px; }
+    .code-head { font-size: 9.5px; }
+  }
+
+  figure.shot { margin: 28px 0 0; }
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 10px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#0d1412; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.38); }
+  figure.shot figcaption b { font-weight: 500; color: rgba(255,255,255,.62); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+
+  .compare { position:relative; overflow:hidden; border-radius:10px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+  .compare-labels { display:flex; justify-content:space-between; gap:16px; margin-top:10px; font-size:11px; line-height:1.7; color:rgba(255,255,255,.36); }
+
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .tag { border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:5px 9px; font-size:10px; letter-spacing:.12em; color:rgba(255,255,255,.46); }
+
+  .flow { margin-top:26px; padding:22px 0; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); }
+  .flow-row { display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); align-items:center; gap:8px; }
+  .flow-row + .flow-row { margin-top:14px; }
+  .flow-node { min-width:0; padding:11px 12px; border:1px solid rgba(255,255,255,.12); border-radius:4px; background:rgba(255,255,255,.025); }
+  .flow-node b { display:block; font-size:12px; font-weight:500; color:rgba(255,255,255,.84); overflow-wrap:anywhere; }
+  .flow-node span { display:block; margin-top:4px; font-size:10px; line-height:1.65; color:rgba(255,255,255,.38); }
+  .flow-arrow { text-align:center; color:rgba(192,138,94,.72); font-size:14px; }
+  .flow-foot { margin-top:14px; font-size:10px; line-height:1.8; color:rgba(255,255,255,.3); }
+  @media (max-width: 560px) {
+    .flow-row { grid-template-columns:1fr; gap:6px; }
+    .flow-arrow { transform:rotate(90deg); }
+  }
+
+  .note { margin-top:22px; padding:14px 16px; border-left:2px solid rgba(192,138,94,.6); background:rgba(192,138,94,.045); font-size:12px; line-height:1.85; color:rgba(255,255,255,.48); }
+  .note b { color:rgba(255,255,255,.76); font-weight:500; }
+
+  .mask-svg { margin:26px 0 0; padding:18px 0; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); }
+  .mask-svg svg { display:block; width:100%; height:auto; }
+  .mask-svg figcaption { margin-top:10px; font-size:10.5px; line-height:1.8; color:rgba(255,255,255,.34); }
+  @media (max-width: 560px) { .mask-svg { display:none; } }
+
+  .step { margin-top:34px; padding-top:20px; border-top:1px solid rgba(255,255,255,.07); display:grid; grid-template-columns:2.5rem minmax(0,1fr); gap:16px; }
+  .step-no { padding-top:2px; font-size:11px; letter-spacing:.15em; color:#C08A5E; }
+  .step h3 { margin:0; font-size:18px; font-weight:500; color:#fff; line-height:1.5; }
+  .step .prose-c p:first-child { margin-top:10px; }
+  .step figure.shot { margin-top:18px; }
+  @media (max-width: 639px) {
+    .step { grid-template-columns:1fr; gap:5px; }
+    .step-no { padding-top:0; }
+  }
+
+  .sub-h { margin-top:46px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07); font-size:17px; font-weight:500; color:#fff; line-height:1.5; }
+  .sub-h + .prose-c p { margin-top:10px; }
+  .sub-h + figure.shot { margin-top:18px; }
+
+  .layer-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; margin-top:24px; }
+  .layer-grid figure.shot { margin:0; }
+  .layer-grid figure.shot img { border-radius:6px; }
+  .layer-grid figcaption { font-size:10px; line-height:1.7; }
+  @media (max-width: 560px) { .layer-grid { grid-template-columns:1fr; } }
+
+  .spec { margin-top:24px; border-top:1px solid rgba(255,255,255,.08); }
+  .spec-row { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:16px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.07); font-size:13px; line-height:1.8; color:rgba(255,255,255,.54); }
+  .spec-row b { color:rgba(255,255,255,.84); font-weight:500; }
+  .spec-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.88em; color:#d8c3a9; }
+  .spec-row span { color:rgba(255,255,255,.34); }
+  @media (max-width: 639px) { .spec-row { grid-template-columns:1fr; gap:4px; } }
+
+  .states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:24px; }
+  .state { padding-top:10px; border-top:1px solid rgba(255,255,255,.16); }
+  .state b { display:block; font-size:11px; font-weight:500; letter-spacing:.08em; color:rgba(255,255,255,.82); }
+  .state span { display:block; margin-top:5px; font-size:10px; line-height:1.65; color:rgba(255,255,255,.34); }
+  .state.is-accent { border-top-color:#C08A5E; }
+  @media (max-width: 560px) { .states { grid-template-columns:1fr 1fr; } }
+  .state-flow { margin-top:10px; font-size:11px; line-height:1.8; color:rgba(255,255,255,.34); }
+  .state-flow code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#d8c3a9; }
+
+  .summary-list { margin:24px 0 0; padding:0; list-style:none; }
+  .summary-list li { padding:12px 0; border-bottom:1px solid rgba(255,255,255,.07); font-size:13px; line-height:1.9; color:rgba(255,255,255,.56); }
+  .summary-list li b { color:rgba(255,255,255,.86); font-weight:500; }
+
+  .source { margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,.07); font-size:10.5px; line-height:1.9; color:rgba(255,255,255,.3); }
+  .source code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:rgba(255,255,255,.44); }
+
+  @media (max-width: 1023px) {
+    #site-header nav.no-sb {
+      padding-right: 28px;
+      mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    }
+  }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#overview" class="hover:text-white transition-colors">管线</a>
+      <a href="#mask" class="hover:text-white transition-colors">遮罩</a>
+      <a href="#vfx" class="hover:text-white transition-colors">能量球</a>
+      <a href="#architecture" class="hover:text-white transition-colors">架构</a>
+      <a href="#interaction" class="hover:text-white transition-colors">扫描</a>
+      <a href="#summary" class="hover:text-white transition-colors">总结</a>
+    </nav>
+    <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#overview" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">管线</a>
+    <a href="#mask" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">遮罩</a>
+    <a href="#vfx" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">能量球</a>
+    <a href="#architecture" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">架构</a>
+    <a href="#interaction" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">扫描</a>
+    <a href="#summary" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">总结</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
+  <video class="absolute inset-0 w-full h-full object-cover opacity-75"
+         src="assets/transition/transition-loop.mp4"
+         poster="assets/transition/split.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/70 to-black/20"></div>
+  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.9) 0%, rgba(11,15,13,.58) 34%, rgba(11,15,13,0) 64%)"></div>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
+    <div class="mx-auto max-w-[46rem]">
+      <p class="eyebrow">01 / 最终效果</p>
+      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.02em] leading-[1.08]">双世界<br>球形切换</h1>
+      <p class="mt-4 subtitle">Dual-World Spherical Transition</p>
+      <p class="mt-3 max-w-xl text-[14px] leading-[1.9] text-white/48">A real-time spherical world transition system built with Unity URP.</p>
+      <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+        World_A 和 World_B 同时留在场景里。主相机照常渲染 A，CameraB 把 B 渲染到一张 RenderTexture；全屏合成按 A 的场景深度重建世界坐标，再用一颗球的半径决定每个像素显示谁。扫描完成后，角色和碰撞移到 B，主相机接住上一帧 CameraB 的位姿。
+      </p>
+      <div class="tags">
+        <span class="tag">Unity URP</span>
+        <span class="tag">ShaderLab</span>
+        <span class="tag">HLSL</span>
+        <span class="tag">Renderer Feature</span>
+      </div>
+      <p class="mt-6 text-[11px] tracking-[0.14em] text-white/35 num">Unity 6.6 · World_A / World_B · 1920×1080 B RT</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
+      <a href="#overview" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从渲染管线开始 <span class="text-accent">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 管线 -->
+<section id="overview" class="sec">
+  <div class="read">
+    <p class="eyebrow">02 / 渲染管线</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">两个世界，一张合成图</h2>
+    <div class="prose-c">
+      <p>这不是先渲染 A、再把 B 盖上去的普通叠层。两个场景是 Additive 叠在同一个坐标系里的，各自有自己的相机、灯光和层；B 先渲染到 RT，A 的相机再把 B 当作一张输入纹理，和 A 的颜色缓冲一起交给全屏合成。</p>
+      <p>合成发生在 URP 的 <code>AfterRenderingTransparents</code>。选择这个时机，是因为此时不透明物体的颜色和深度都已经准备好，能量带还能按深度决定前后遮挡；再晚就会把透明物体一起卷进合成，顺序更难控制。</p>
+    </div>
+
+    <div class="flow" aria-label="双世界渲染管线示意">
+      <div class="flow-row">
+        <div class="flow-node"><b>World_A</b><span>主场景，A 相机渲染到屏幕颜色缓冲</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>A Camera</b><span>原始 cullingMask + WorldA，排除 WorldB / WorldBVolume</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>World_B</b><span>Additive 加载，物体归到 WorldB 层</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>CameraB → worldBRenderTexture</b><span>只渲染 WorldB，depth = A.depth - 10</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>A 颜色 + 深度</b><span>已经包含 A 的不透明结果</span></div>
+        <div class="flow-arrow">＋</div>
+        <div class="flow-node"><b>WorldPortalRendererFeature</b><span>ConfigureInput(Depth)，全屏三角形，两次 Blit</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>WorldPortalComposite</b><span>读 A 深度、A 颜色、B RT；按球形 mask 混合</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>屏幕</b><span>球外是 A，球内是 B；完成时 ForceWorldB</span></div>
+      </div>
+      <p class="flow-foot">示意图按实际组件名和渲染顺序绘制；不是引擎截图。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldTransitionController.cs</span><span>B 相机先写 RT</span></div>
+<pre>worldBCamera.targetTexture = worldBRenderTexture;
+worldBCamera.cullingMask = 1 &lt;&lt; layerB;
+<span class="c">// URP 只按整数 depth 排序；B 必须先渲染，A 的合成才能采样到本帧的 RT</span>
+worldBCamera.depth = worldACamera.depth - 10f;</pre>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldPortalRendererFeature.cs</span><span>合成 Pass 的两次 Blit</span></div>
+<pre>ConfigureInput(ScriptableRenderPassInput.Depth);
+requiresIntermediateTexture = true;
+
+renderGraph.AddBlitPass(
+    new RenderGraphUtils.BlitMaterialParameters(
+        source, temporaryColor, material, 0),
+    "World Portal Composite");
+
+renderGraph.AddBlitPass(
+    temporaryColor, source,
+    Vector2.one, Vector2.zero,
+    passName: "World Portal Writeback");</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>先写临时纹理，再写回 source，是因为合成 Shader 要同时读 A 的颜色和 B 的 RT；如果直接读写同一张颜色缓冲，就会踩到 URP 的纹理依赖限制。临时纹理只用来中转一帧，不需要 MSAA，也不需要深度。</p>
+      <p>Feature 只有在 <code>_PortalActive ≥ 0.5</code> 时才入队，空闲时不会常驻两次全屏 Blit。这个开关由控制器统一写，扫描、停留、收缩和完成阶段各有自己的值。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 球形遮罩 -->
+<section id="mask" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="eyebrow">03 / 核心 Shader</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">球形遮罩：先还原世界，再决定像素</h2>
+    <div class="prose-c">
+      <p>最直接的做法是在屏幕上画一个圆，按屏幕距离裁切 A/B。但屏幕上的圆会跟着透视变形，球扫过山坡、箱子和角色时，边缘不会贴着真实表面走；相机一移动，圆的形状还得重新推。这里换了一种做法：用场景深度把每个像素还原成世界坐标，再算它到球心的三维距离。</p>
+      <p>球不是一个 Mesh，也没有单独的材质球。它是全屏合成 Pass 里的一段数学：A 的世界位置、一个球心、一个半径，加上一圈软边。</p>
+    </div>
+
+    <figure class="mask-svg">
+      <svg viewBox="0 0 800 330" role="img" aria-label="球形遮罩的深度重建与距离判断剖面示意">
+        <defs>
+          <marker id="m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(216,195,169,.65)"/>
+          </marker>
+        </defs>
+        <circle cx="548" cy="154" r="104" fill="rgba(64,112,220,.10)" stroke="rgba(192,138,94,.75)" stroke-width="1.2"/>
+        <line x1="548" y1="154" x2="548" y2="50" stroke="rgba(192,138,94,.45)" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="556" y="76" fill="rgba(192,138,94,.9)" font-size="11">radius</text>
+        <circle cx="548" cy="154" r="3.2" fill="#d8c3a9"/>
+        <text x="558" y="170" fill="rgba(255,255,255,.62)" font-size="11">center</text>
+        <text x="610" y="108" fill="rgba(125,172,255,.9)" font-size="11">B 显示区域</text>
+        <text x="610" y="124" fill="rgba(125,172,255,.55)" font-size="10">球内 = B</text>
+
+        <path d="M120 244 C190 224 228 232 286 218 C354 200 392 230 452 214 C520 196 578 204 680 188 L760 180 L760 302 L120 302 Z" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+        <text x="126" y="284" fill="rgba(255,255,255,.38)" font-size="10">A 世界表面</text>
+        <text x="126" y="300" fill="rgba(255,255,255,.26)" font-size="9.5">深度图里的每个像素</text>
+
+        <path d="M54 142 L94 126 L94 158 Z" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.42)" stroke-width="1"/>
+        <text x="34" y="180" fill="rgba(255,255,255,.55)" font-size="11">A Camera</text>
+        <line x1="94" y1="142" x2="286" y2="218" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+        <line x1="94" y1="142" x2="452" y2="214" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+        <line x1="94" y1="142" x2="650" y2="190" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+
+        <circle cx="286" cy="218" r="4" fill="#d8c3a9"/>
+        <text x="236" y="240" fill="rgba(255,255,255,.56)" font-size="10">worldPos · A 侧</text>
+        <circle cx="452" cy="214" r="4" fill="#7dacff"/>
+        <text x="412" y="198" fill="rgba(125,172,255,.85)" font-size="10">worldPos · B 侧</text>
+        <circle cx="650" cy="190" r="4" fill="#d8c3a9"/>
+        <text x="624" y="176" fill="rgba(255,255,255,.50)" font-size="10">A 侧</text>
+
+        <line x1="548" y1="154" x2="452" y2="214" stroke="rgba(216,195,169,.48)" stroke-width="1" marker-end="url(#m-arrow)"/>
+        <text x="452" y="256" fill="rgba(216,195,169,.78)" font-size="10">distance(worldPos, center)</text>
+
+        <text x="34" y="38" fill="rgba(255,255,255,.52)" font-size="10">rawDepth → worldPos</text>
+        <text x="34" y="54" fill="rgba(255,255,255,.34)" font-size="9.5">用逆 VP 还原 A 表面位置</text>
+        <text x="430" y="310" fill="rgba(216,195,169,.72)" font-size="10">mask = 1 - smoothstep(radius - softness, radius + softness, distance)</text>
+      </svg>
+      <figcaption>剖面示意，不是引擎截图。实际计算逐像素进行：A 深度还原世界位置，球心距离决定该像素落在 A 还是 B；软边只影响球面附近的一圈。</figcaption>
+    </figure>
+
+    <div class="step">
+      <div class="step-no">01</div>
+      <div>
+        <h3>从 A 的深度拿到世界位置</h3>
+        <div class="prose-c">
+          <p>先取当前像素的场景深度，再用逆 VP 矩阵把它还原到世界空间。这个位置是 A 表面真正的位置，不是屏幕坐标的近似；所以后面算出来的球面会贴着地形、墙和角色。</p>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>WorldPortalComposite.shader</span><span>深度 → 世界坐标</span></div>
+<pre>float rawDepth = SampleSceneDepth(uv);
+float3 worldPos = ReconstructWorldPosition(uv, rawDepth);
+
+<span class="c">// ReconstructWorldPosition 内部：</span>
+return ComputeWorldSpacePosition(uv, depth, UNITY_MATRIX_I_VP);</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">02</div>
+      <div>
+        <h3>算到球心的距离</h3>
+        <div class="prose-c">
+          <p>球心由 <code>_PortalCenter</code> 传入，控制器优先取 A 场景里的 <code>PortalCenter_A</code>，没有则用 <code>PortalAnchor_A</code>。当前捕获沿用场景里现有的锚点位置，没有额外挪动球心。每个像素算一次 <code>distance(worldPos, center)</code>，得到它在世界空间里离球心多远。</p>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>WorldPortalComposite.shader</span><span>世界空间距离</span></div>
+<pre>float3 center = _PortalCenter.xyz;
+float sceneCenterDistance = distance(worldPos, center);</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">03</div>
+      <div>
+        <h3>用 smoothstep 做软边</h3>
+        <div class="prose-c">
+          <p>半径以内是 B，半径以外是 A，边界用 <code>smoothstep</code> 在 <code>radius ± softness</code> 之间过渡。软边不是后期模糊，它直接参与每个像素的混合；所以球扫过物体时，边缘会自然贴着表面，而不是像一张圆形遮罩贴片。</p>
+          <p>天空没有可还原的表面，代码单独走 <code>isSky</code> 分支：只有相机进入球体、<code>insideAmount</code> 起来之后，才按 <code>_PortalFillSky</code> 补 B 的底色。当前材质里 <code>_PortalFillSky = 0</code>，所以 A 的天空不会因为球扫过就被替换。</p>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>WorldPortalComposite.shader</span><span>球形 mask</span></div>
+<pre>float volumeMask = isSky
+    ? insideAmount * saturate(_PortalFillSky)
+    : 1.0 - smoothstep(
+        radius - softness,
+        radius + softness,
+        sceneCenterDistance);</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">04</div>
+      <div>
+        <h3>用 mask 混合 A 和 B</h3>
+        <div class="prose-c">
+          <p>B 的颜色来自 <code>_WorldPortalTexture</code>，也就是 CameraB 的 RT。合成时先算 <code>portalMask</code>，再乘 <code>_PortalWorldBMix</code>，和 A 的颜色做 <code>lerp</code>。扫描完成时 <code>_PortalForceWorldB = 1</code>，整个画面直接走 B，不再依赖球形 mask。</p>
+          <p>这里有一个容易写错的点：B 的显示范围并不是由 B 自己的深度再裁一次。代码里 <code>worldBMask = volumeMask</code>，显示区域来自 A 侧像素的世界位置；B 深度只参与能量带的遮挡判断。这样 B 在球内是整张画面，不会出现“只显示 B 物体轮廓”的空洞。</p>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>WorldPortalComposite.shader</span><span>混合与强制 B</span></div>
+<pre>float worldBMask = volumeMask;
+float portalMask = _PortalForceWorldB &gt; 0.5
+    ? 1.0
+    : worldBMask;
+
+half3 outputColor = lerp(
+    sourceColor.rgb,
+    worldBColor.rgb,
+    portalMask * saturate(_PortalWorldBMix));</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare mt-8">
+      <img src="assets/transition/band-only.jpg" alt="只画能量罩，不混入 B 世界" width="1280" height="720">
+      <img src="assets/transition/split.jpg" alt="球内换成 B 世界" width="1280" height="720" class="top">
+      <div class="line"></div>
+      <div class="grip">对比</div>
+      <input type="range" min="0" max="100" value="50" aria-label="球形遮罩开关对比">
+    </div>
+    <div class="compare-labels">
+      <span>只画能量罩 · 同机位同半径</span>
+      <span>球内换成 B</span>
+    </div>
+    <figure class="shot">
+      <figcaption><b>验证方式：</b>两张图只改 B 世界混合开关，机位、半径和 A 场景不变。差异集中在球内，说明边界不是屏幕空间圆，而是跟着 A 的世界位置走。</figcaption>
+    </figure>
+
+    <div class="note">
+      <b>世界空间 vs 屏幕空间：</b>屏幕空间圆只依赖 UV，透视一变就要重新匹配；世界空间球依赖深度重建出的三维位置，半径和软边都是世界单位。代价是每个像素都要读深度、做一次逆 VP 变换，并且透明物体不写深度时不会被替换。
+    </div>
+  </div>
+</section>
+
+<!-- 04 能量球 -->
+<section id="vfx" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="eyebrow">04 / 能量球</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">能量球不是模型，是全屏 Pass 里的四层</h2>
+    <div class="prose-c">
+      <p>球壳、接触边、核心亮度和外层辉光都在同一个全屏 Shader 里完成。没有额外的球体 Mesh，也没有一张“能量球贴图”；画面里的每一层都是根据相机射线、球心和场景深度现算的。</p>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/transition/ball.jpg" alt="球扫过山谷时的能量带" width="1280" height="720">
+      <figcaption>球扫过山谷时的能量带。白线是球面与 A 地形/水面的交线，不是后期描边。</figcaption>
+    </figure>
+
+    <h3 class="sub-h">01 / 球面能量带</h3>
+    <div class="prose-c">
+      <p>相机射线和球求交，得到 <code>tNear</code> / <code>tFar</code>。相机在球外时取近表面，进入球体后改取远表面；否则穿过球壳之后，能量带会整个消失。交点换算到球心空间，纵向归一化后得到带宽中心。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>WorldPortalComposite.shader</span><span>近表面 / 远表面</span></div>
+<pre>bool isInside = tNear &lt;= 0.0;
+float tSurface = isInside ? tFar : tNear;
+float3 spherePoint = cameraPos + viewRay * tSurface;
+float3 p = (spherePoint - center) / max(radius, 0.001) * 0.5;
+float contactValue = saturate(p.y * 0.5 + 0.5);</pre>
+    </div>
+
+    <h3 class="sub-h">02 / 表面能量</h3>
+    <div class="prose-c">
+      <p>球面上的流动纹理不是 3D 噪声。代码用 <code>Noise21</code> 在 <code>xy</code>、<code>yz</code>、<code>zx</code> 三个平面各采一次值噪声，再把三张结果平均。它能避免单一平面的拉伸，但本质上是三平面 2D 噪声，不是体素噪声。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>WorldPortalComposite.shader</span><span>三平面噪声</span></div>
+<pre>float noiseA = Noise21(pNoise.xy * _DistortionScale
+    + float2(time * _DistortionSpeed, time * 0.37));
+float noiseB = Noise21(pNoise.yz * (_DistortionScale * 1.37)
+    - float2(time * 0.61, time * _DistortionSpeed));
+float noiseC = Noise21(pNoise.zx * (_DistortionScale * 0.73)
+    + float2(time * 0.43, -time * 0.8));
+float noise = (noiseA + noiseB + noiseC) / 3.0;</pre>
+    </div>
+
+    <h3 class="sub-h">03 / 接触边</h3>
+    <div class="prose-c">
+      <p>接触边用 A 的世界位置到球心的距离，和半径相减后取绝对值。这个距离越接近 0，说明这个像素正好落在球面和 A 表面的交线上；<code>EvaluateContactGlow</code> 再把它变成一条带噪声的核心和一圈更宽的光晕。</p>
+      <p>它描的是 A 几何与球面的真实交线，不是屏幕空间的轮廓线。所以球扫过凹凸地形、箱子和角色时，亮边会贴着这些表面的起伏走。</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>WorldPortalComposite.shader</span><span>接触边</span></div>
+<pre>float volumeDistance = abs(sceneCenterDistance - radius);
+float edgeNoise = Noise21(
+    (worldPos.xz + worldPos.y * float2(0.37, 0.61))
+    * _ContactEdgeNoiseScale
+    + float2(time * _FlickerSpeed * 0.15,
+             -time * _FlickerSpeed * 0.11));
+outputColor += EvaluateContactGlow(
+    volumeDistance, edgeNoise, time,
+    _ContactEdgeIntensity) * edgeSide
+    * saturate(1.0 - _PortalForceWorldB);</pre>
+    </div>
+    <figure class="shot">
+      <img src="assets/transition/contact.jpg" alt="球扫到角色和草地时的接触边" width="1000" height="563">
+      <figcaption>球扫到角色/草地时的接触边。亮线由 A 侧深度和球面距离生成，不依赖 B 的颜色。</figcaption>
+    </figure>
+
+    <h3 class="sub-h">04 / 核心亮度与外层辉光</h3>
+    <div class="prose-c">
+      <p>能量带内部再分核心和外层：<code>_CoreIntensity</code> 控制窄的核心亮度，<code>_OuterGlow</code> 控制更宽的外围光，<code>_Opacity</code> 统一收整体透明度。它们都是同一条能量带的权重，不是额外的贴图或单独的高光层。</p>
+      <p>球面边缘的亮感来自能量带和接触边，而不是一个 Fresnel/N·V 项；当前 Shader 没有法线输入，也没有视角相关的 rim。这样处理的好处是边缘始终贴着世界空间的球面，不随相机角度漂移。</p>
+    </div>
+
+    <div class="layer-grid">
+      <figure class="shot">
+        <img src="assets/transition/layers/shell_band.jpg" alt="能量带分层" width="1600" height="900">
+        <figcaption>能量带：核心 + 外层辉光，球外贴前表面。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/transition/layers/shell_contact.jpg" alt="接触边分层" width="1600" height="900">
+        <figcaption>接触边：A 几何与球面的交线高光。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/transition/layers/shell_split.jpg" alt="A/B 合成分层" width="1600" height="900">
+        <figcaption>合成层：球内换 B，球外保持 A。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/transition/split.jpg" alt="A/B 世界边界" width="1280" height="720">
+        <figcaption>完整结果：能量带、接触边和 B 世界同时出现。</figcaption>
+      </figure>
+    </div>
+
+    <div class="spec">
+      <div class="spec-row"><b>轴向光</b><span><code>_AxisGlowIntensity = 0</code>；Shader 里有沿 Y 轴的实现，当前材质关闭，不作为有效层。</span></div>
+      <div class="spec-row"><b>火花</b><span><code>_SparkIntensity = 0</code>；阈值噪声的代码已实现，当前材质关闭。</span></div>
+      <div class="spec-row"><b>天空填充</b><span><code>_PortalFillSky = 0</code>；A 天空像素不会被 B 替换。</span></div>
+      <div class="spec-row"><b>视野染色</b><span><code>_FieldOpacity = 0</code>、<code>_FieldTintStrength = 0</code>；当前没有额外的整屏染色。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 架构 -->
+<section id="architecture" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="eyebrow">05 / 双世界渲染</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">场景、层、相机和一张 RT</h2>
+    <div class="prose-c">
+      <p>完整控制器启动时先加载 A 和 B：A 如果已经在当前场景里就复用，B 用 Additive 方式加进来。然后逐层配置相机、灯光和碰撞，最后才把控制权交给扫描。下面这些值都来自 Demo 工程的场景和渲染器资产，不是示意参数。</p>
+    </div>
+
+    <div class="flow" aria-label="双世界场景与层隔离示意">
+      <div class="flow-row">
+        <div class="flow-node"><b>World_A / WorldA</b><span>A 角色、地形、灯光；A 相机保留原始 mask 再加 WorldA</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>A Camera</b><span>排除 WorldB / WorldBVolume；targetTexture = null</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>World_B / WorldB</b><span>B 角色副本、地形、灯光；所有根物体归到 WorldB</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>CameraB</b><span>cullingMask = 1 &lt;&lt; WorldB；targetTexture = worldBRenderTexture</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>WorldBVolume</b><span>B 专属 Volume，只给 B 相机</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>Volume Mask</b><span>A 相机排除该层，B 相机只包含该层</span></div>
+      </div>
+      <p class="flow-foot">层名取自场景序列化数据：WorldA、WorldB、WorldBVolume；相机和 Volume 的 mask 由控制器运行时设置。</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-row"><b>场景加载</b><span><code>EnsureSceneLoaded(World_A)</code> → <code>EnsureSceneLoaded(World_B)</code>；B 用 Additive。</span></div>
+      <div class="spec-row"><b>B 相机深度</b><span><code>worldBCamera.depth = worldACamera.depth - 10f</code>；B 先渲染，A 的合成当帧可读。</span></div>
+      <div class="spec-row"><b>B RT</b><span>序列化资产 1920×1080，depth 24，linear；完整控制器直接使用它。Preview 模式才会按屏幕尺寸创建 HDR RT。</span></div>
+      <div class="spec-row"><b>合成时机</b><span><code>TAdemo_Renderer</code> 上的 Feature，事件 <code>AfterRenderingTransparents</code>（500）。</span></div>
+      <div class="spec-row"><b>Pass 输入</b><span><code>ConfigureInput(Depth)</code>，<code>requiresIntermediateTexture = true</code>，全屏三角形。</span></div>
+      <div class="spec-row"><b>B 后期</b><span>CameraB 的 <code>renderPostProcessing = 1</code>；如果合成仍在透明之后，B 的颜色会被 A 的后期再处理一次，存在双重 tonemap 的风险。</span></div>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldTransitionController.cs</span><span>加载两个世界</span></div>
+<pre>yield return EnsureSceneLoaded(worldASceneName);
+yield return EnsureSceneLoaded(worldBSceneName);
+
+sceneA = SceneManager.GetSceneByName(worldASceneName);
+sceneB = SceneManager.GetSceneByName(worldBSceneName);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>两套场景共用坐标，但碰撞不能同时开。A 阶段只开 A 的 Collider，B 阶段只开 B 的；否则 B 的地形会把 A 的角色顶出地面。灯光也按层排开：A 灯排除 WorldB，B 灯只照 WorldB，避免 B 的光提前漏到 A 里。</p>
+      <p>保存的 <code>World_A</code> 里，<code>WorldTransitionRoot</code> 默认是 inactive，控制器和镜像组件也是 disabled；启用根物体后，<code>autoStart</code> 会开始扫描。下面第 06 节按启用后的完整控制器路径说明。</p>
+    </div>
+
+    <div class="note">
+      <b>为什么保留 RT 而不是直接渲染 B：</b>B 必须先成为一张可以被 A 相机采样的纹理，合成 Pass 才能在同一帧里同时拿到 A 的颜色/深度和 B 的颜色。CameraB 的 depth 比 A 小，是为了让这张 RT 在本帧合成之前写完。
+    </div>
+  </div>
+</section>
+
+<!-- 06 交互 -->
+<section id="interaction" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="eyebrow">06 / 扫描与角色转移</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">从 Idle 到 Completed，再把角色交过去</h2>
+    <div class="prose-c">
+      <p>完整控制器有六个状态。正常转场走 <code>Idle → Scanning → Completed</code>，然后在完成回调里执行 <code>TransferRoutine</code>；<code>Holding</code> 和 <code>Closing</code> 是预览循环用的，正常单向转场不会经过；<code>Cancelled</code> 可以在扫描中取消。</p>
+    </div>
+
+    <div class="states" aria-label="扫描状态">
+      <div class="state"><b>Idle</b><span>半径停在起点，合成关闭</span></div>
+      <div class="state is-accent"><b>Scanning</b><span>半径线性增长，每帧推 Shader 参数</span></div>
+      <div class="state"><b>Completed</b><span>半径到终点，ForceWorldB = 1</span></div>
+      <div class="state"><b>Holding</b><span>仅 previewLoop：最大半径停留</span></div>
+      <div class="state"><b>Closing</b><span>仅 previewLoop：半径收回</span></div>
+      <div class="state"><b>Cancelled</b><span>扫描中取消，清全局参数</span></div>
+    </div>
+    <p class="state-flow"><code>Completed</code> 之后由 <code>CompleteScan</code> 调 <code>TransferNow</code>；<code>TransferRoutine</code> 是协程，不是 <code>ScanState</code>。转移完成后 <code>currentWorld</code> 切到 B，A 仍留在场景里。以下画面来自同一合成 Shader 的捕获，用于看球壳变化；完整控制器的状态和半径按下面的代码与参数说明。</p>
+
+    <div class="prose-c">
+      <p>半径不是 Preview 的四段曲线，而是每帧朝终点做一次 <code>MoveTowards</code>。场景里的值是 <code>0.1 → 25.89</code>，速度 <code>3.13</code> 世界单位/秒，所以一次完整扫描大约 8.2 秒；软边固定 <code>0.15</code>。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldTransitionController.cs</span><span>线性半径</span></div>
+<pre>currentRadius = Mathf.MoveTowards(
+    currentRadius,
+    scanEndRadius,
+    scanExpandSpeed * deltaTime);
+
+PushScanParameters();</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>每帧只推四个全局量：扫描半径、软边、总开关和 B 混合。完成时把 <code>_PortalForceWorldB</code> 置 1，球壳和边界光会退场，整屏保持 B。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldTransitionController.cs</span><span>推参数与完成</span></div>
+<pre>Shader.SetGlobalFloat(ScanRadiusId, currentRadius);
+Shader.SetGlobalFloat(ScanSoftnessId, Mathf.Max(0.001f, scanEdgeSoftness));
+Shader.SetGlobalFloat(PortalActiveId, portalOn ? 1f : 0f);
+Shader.SetGlobalFloat(WorldBMixId, portalOn ? 1f : 0f);
+
+<span class="c">// CompleteScan：</span>
+scanState = ScanState.Completed;
+PushScanParameters();
+Shader.SetGlobalFloat(ForceWorldBId, 1f);</pre>
+    </div>
+
+    <div class="prose-c">
+      <p>转移时，控制器用 <code>PortalCharacterMirror</code> 把 A 角色的位置/旋转映射到 B 的锚点坐标系，关掉 CharacterController，移动 GameObject 到目标场景，再换层、换碰撞体，并把 A 相机直接放到上一帧 CameraB 的位姿。这样切换瞬间画面不会跳，角色也不会被另一套地形顶飞。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>WorldTransitionController.cs</span><span>TransferRoutine</span></div>
+<pre>Vector3 mappedPosition =
+    characterMirror.MapSourcePosition(playerRoot.position);
+Quaternion mappedRotation =
+    characterMirror.MapSourceRotation(playerRoot.rotation);
+
+SceneManager.MoveGameObjectToScene(
+    playerRoot.gameObject, targetScene);
+
+ApplyLayerRecursively(playerRoot.gameObject, targetLayer);
+SetSceneCollidersEnabled(sceneA, targetSide == WorldSide.A);
+SetSceneCollidersEnabled(sceneB, targetSide == WorldSide.B);
+
+worldACamera.transform.SetPositionAndRotation(
+    cameraBPosition, cameraBRotation);</pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/transition/stages.jpg" alt="扫描过程的四个观察点" width="1280" height="720">
+      <figcaption><b>四个观察点：</b>起步、展开、接近相机、完成。画面来自同一合成 Shader 的捕获，用来看球壳和接触边的变化；完整控制器的半径是线性推进，扫描时长按 <code>0.1→25.89 / 3.13</code> 约为 8.2 秒。</figcaption>
+    </figure>
+
+    <div class="note">
+      <b>边界条件：</b>完整控制器转移后不会卸载 A，也没有把 A 相机改成直接渲染 B；它继续保留 B RT 和 <code>ForceWorldB</code>。代码里目标侧会根据 <code>currentWorld</code> 切换，但没有找到完整的反向扫描序列，所以这一页只写 A→B 的单向转移，不把“双向扫描”当既成事实。
+    </div>
+
+    <figure class="shot">
+      <img src="assets/transition/landing.jpg" alt="落地后的 B 世界" width="1280" height="720">
+      <figcaption>落地后的 B：角色和机位保持切换前的相对关系，画面直出 B。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 07 总结 -->
+<section id="summary" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="eyebrow">07 / 技术总结</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">把世界切换拆成可验证的几步</h2>
+    <div class="prose-c">
+      <p>这个效果的重点不是“做一个能量球”，而是让两个世界在同一帧里按真实空间关系共存。球形 mask 负责空间，Renderer Feature 负责合成，控制器负责节奏和角色归属；三块各自独立，又能在一帧里对齐。</p>
+    </div>
+
+    <ul class="summary-list">
+      <li><b>空间边界：</b>用 A 深度重建世界位置，球形 mask 贴着地形和物体走，不依赖屏幕空间圆。</li>
+      <li><b>双世界合成：</b>CameraB 先写 RT，A 相机的全屏 Pass 再读 A 颜色/深度和 B RT，两次 Blit 避免读写同一张颜色缓冲。</li>
+      <li><b>能量球：</b>射线求交 + 三平面 2D 噪声 + 接触边；没有独立 Mesh，也没有 Fresnel 项。</li>
+      <li><b>扫描：</b>完整控制器是线性半径 <code>0.1→25.89</code>，每帧只推四个全局参数；完成时 ForceWorldB 接管整屏。</li>
+      <li><b>转移：</b>角色、层、碰撞和相机位姿一起映射到 B；A 继续留在场景里，反向扫描没有实测证据。</li>
+    </ul>
+
+    <div class="spec">
+      <div class="spec-row"><b>扫描起点</b><span><code>0.1</code></span></div>
+      <div class="spec-row"><b>扫描终点</b><span><code>25.89</code></span></div>
+      <div class="spec-row"><b>扩张速度</b><span><code>3.13</code> 世界单位/秒（约 8.2 秒走完）</span></div>
+      <div class="spec-row"><b>软边</b><span><code>scanEdgeSoftness = 0.15</code>；材质默认 <code>_PortalSoftness = 0.114</code></span></div>
+      <div class="spec-row"><b>能量带</b><span><code>_CoreIntensity = 1.86</code>，<code>_OuterGlow = 2.16</code>，<code>_Opacity = 0.627</code></span></div>
+      <div class="spec-row"><b>接触边</b><span><code>_ContactEdgeIntensity = 4</code>，<code>_ContactEdgeWidth = 0.641</code></span></div>
+      <div class="spec-row"><b>B RT</b><span>1920×1080，depth 24；CameraB 只渲染 WorldB，depth = A - 10</span></div>
+      <div class="spec-row"><b>默认关闭</b><span><code>_AxisGlowIntensity = 0</code>，<code>_SparkIntensity = 0</code>，<code>_PortalFillSky = 0</code></span></div>
+    </div>
+
+    <div class="note">
+      <b>已知限制：</b>不写深度的透明物体不会被球形 mask 替换；A 天空在当前材质下不补 B；CameraB 后期和合成后处理存在双重 tonemap 风险；完整控制器转移后 A 仍加载；反向扫描没有实测证据；球心沿用当前 A 场景锚点，没有额外挪动。
+    </div>
+
+    <p class="source">
+      代码与参数：<code>Assets/Scripts/World—Transition/WorldTransitionController.cs</code>、<code>PortalCharacterMirror.cs</code>、<code>WorldPortalRendererFeature.cs</code>、<code>WorldPortalComposite.shader</code>、<code>WorldPortalComposite.mat</code>。场景：<code>Assets/Scenes/World_A.unity</code>、<code>World_B.unity</code>。渲染器：<code>Assets/TAdemo.asset</code> → <code>TAdemo_Renderer.asset</code>。画面：<code>Demo/Shots/TransitionShowcase</code> 与 <code>assets/transition</code>。
+    </p>
+  </div>
+</section>
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var input = box.querySelector('input');
+    var set = function () { box.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+
+</body>
+</html>
