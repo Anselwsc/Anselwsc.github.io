@@ -206,10 +206,10 @@ const EFFECTS = [
     desc: "两只相机同时渲染 A 和 B，后处理按场景深度和一颗球的位置决定每个像素显示谁。球从角色脚下长出来，扫过的地面换成 B，球面上再叠噪声能量带和边界接触光。",
     tags: ["双世界", "后处理", "扫描"] },
   { id: 7, index: "07", title: "昼夜系统", en: "Day & Night", tone: "c",
-    href: "daynight.html?v=1", image: "assets/daynight/card-dusk.jpg",
-    video: "assets/daynight/daynight-loop.mp4",
-    desc: "手写 skybox 加两层纸片云挂在 Timeline 上，日月方向由无限片段推着走；一盏主光白天跟太阳、夜里跟月亮，颜色随高度从橙回到常色。云层走独立 pivot，不然会被天空的 Transform 曲线锁住。",
-    tags: ["动态天空", "Timeline", "单灯"] },
+    href: "daynight.html?v=1", image: "assets/daynight/v2/hero_sunrise.jpg",
+    video: "assets/daynight/v2/full_cycle.mp4",
+    desc: "手写 skybox 负责渐变、太阳、月亮和星空，两层云各自旋转并接收日月方向；一条 4.08 秒的 Timeline 循环驱动颜色与天体位置，运行时 0.06 倍速，约 68 秒一天。一盏主光在太阳与月亮之间切换颜色和强度。",
+    tags: ["天空", "双层云", "单灯"] },
   { id: 8, index: "08", title: "GPU 草", en: "GPU Grass", tone: "d",
     href: "grass.html?v=1", image: "assets/grass/hero-card.jpg",
     desc: "50 米草地切成 5×5 的 tile，compute 按地形遮罩生成叶片，Voronoi 拉出草簇，视锥/距离剔除加三级 LOD，风和角色推挤都在 GPU 上算。World_B 的草地整块是草层，接 CameraB 和玩家脚边的 GrassCollider。",
@@ -960,6 +960,5 @@ function App() {
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 </script>
-
 </body>
 </html>
