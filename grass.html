@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GPU 草 — 黎安节</title>
+<title>GPU 程序化草地 — 黎安节</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,8 @@
   @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
   @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
   h1, h2, h3 { text-wrap: balance; }
+  .subhead { margin-top:34px; font-size:18px; font-weight:500; line-height:1.5; letter-spacing:.01em; color:rgba(255,255,255,.88); }
+  .subhead + .prose-c p:first-child { margin-top:.7em; }
 
   .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
   .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
@@ -87,6 +89,10 @@
   .diagram svg { display:block; width:100%; height:auto; }
   .diagram text { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; }
   .diagram figcaption { margin-top:8px; font-size:11px; line-height:1.8; color:rgba(255,255,255,.35); }
+  @media (max-width: 767px) {
+    .diagram { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .diagram svg { min-width:720px; }
+  }
 
   .chain { margin-top:26px; padding-left:18px; border-left:1px solid rgba(192,138,94,.38); }
   .chain-step { position:relative; padding-bottom:18px; }
@@ -129,30 +135,30 @@
   <div class="flex items-center justify-between gap-6">
     <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
     <nav class="hidden xl:flex items-center gap-4 text-[11px] tracking-[0.12em] text-white/40">
-      <a href="#system" class="hover:text-white transition-colors">管线</a>
+      <a href="#system" class="hover:text-white transition-colors">概览</a>
       <a href="#gen" class="hover:text-white transition-colors">生成</a>
-      <a href="#tile" class="hover:text-white transition-colors">切分</a>
+      <a href="#tile" class="hover:text-white transition-colors">分块</a>
       <a href="#clump" class="hover:text-white transition-colors">草簇</a>
       <a href="#lod" class="hover:text-white transition-colors">LOD</a>
       <a href="#wind" class="hover:text-white transition-colors">风</a>
       <a href="#push" class="hover:text-white transition-colors">交互</a>
-      <a href="#look" class="hover:text-white transition-colors">光照</a>
-      <a href="#world" class="hover:text-white transition-colors">接线</a>
-      <a href="#summary" class="hover:text-white transition-colors">总结</a>
+      <a href="#look" class="hover:text-white transition-colors">着色</a>
+      <a href="#world" class="hover:text-white transition-colors">集成</a>
+      <a href="#summary" class="hover:text-white transition-colors">规格</a>
     </nav>
     <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
   </div>
   <nav class="xl:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
-    <a href="#system" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">管线</a>
+    <a href="#system" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">概览</a>
     <a href="#gen" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">生成</a>
-    <a href="#tile" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">切分</a>
+    <a href="#tile" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">分块</a>
     <a href="#clump" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">草簇</a>
     <a href="#lod" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">LOD</a>
     <a href="#wind" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">风</a>
     <a href="#push" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">交互</a>
-    <a href="#look" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">光照</a>
-    <a href="#world" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">接线</a>
-    <a href="#summary" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">总结</a>
+    <a href="#look" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">着色</a>
+    <a href="#world" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">集成</a>
+    <a href="#summary" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">规格</a>
   </nav>
 </header>
 <div id="read-progress" aria-hidden="true"></div>
@@ -162,17 +168,17 @@
   <img class="absolute inset-0 w-full h-full object-cover opacity-85"
        src="assets/grass/hero.jpg" alt="World_B 的草地和站在草里的角色" width="1920" height="1080">
   <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/45 to-black/15"></div>
-  <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.5) 34%, rgba(11,15,13,0) 64%)"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(90deg, rgba(11,15,13,.88) 0%, rgba(11,15,13,.5) 48%, rgba(11,15,13,.08) 78%, rgba(11,15,13,0) 100%)"></div>
 
   <div class="relative z-10 w-full px-5 sm:px-8 md:px-12 pb-14 sm:pb-20">
     <div class="mx-auto max-w-[46rem]">
-      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / GPU 草</p>
-      <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">GPU 草</h1>
-      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">GPU Grass · Unity 6.6 · URP · Compute Shader</p>
+      <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / GPU 程序化草地</p>
+      <h1 class="mt-5 text-[40px] sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">GPU 程序化草地</h1>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">GPU-Driven Procedural Grass · Unity 6.6 · URP · Compute Shader</p>
       <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
         World_B 的这片草不是一棵一棵摆进场景的。50 米见方的地形上，CPU 每帧只决定哪几块 tile 要画，然后把参数递给 compute。叶片的位置、朝向、高度、风、被角色压下去的形状，都在 GPU 上算，最后由一次间接绘制交出去。
       </p>
-      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">GIF 3s 循环 · 静帧 1920×1080 · MSAA 4×</p>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">GIF 3s 循环 · 静帧拍摄 1920×1080 / 网页 1800×1012 · MSAA 4×</p>
       <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
       <a href="#gen" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从一片叶子开始 <span class="text-accent">↓</span></a>
     </div>
@@ -183,51 +189,79 @@
 <section id="system" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">先看全貌</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一块 50 米的草地，25 块 tile</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">系统概览：CPU 调度，GPU 生成</h2>
     <div class="prose-c">
-      <p>World_B 这块草地是单独的地形块，50 米见方。草的生成、切 tile、草簇、剔除、LOD、风、角色推挤，是同一套 <span class="inline-code">GrassSystem</span> 里的几层，拆开看各自只做一件事，合起来才是画面里的这片草。</p>
-      <p>CPU 不生成叶片，也不读回数量。它每帧只做三件事：选 tile、绑地形参数、发 dispatch；叶片由 compute 追加到一个 Append buffer，最后用 GPU 上的计数器做一次间接绘制。</p>
+      <p>World_B 这块草地是单独的地形块，50 米见方。生成、切 tile、草簇、剔除、LOD、风、角色推挤，都是同一套草系统里的层（类名 <span class="inline-code">g2</span>，场景对象 <span class="inline-code">GrassSstemy</span>）。拆开看每层只做一件事，合起来才是画面里的这片草。</p>
+      <p>CPU 不生成叶片，也不读回数量。它每帧只做选择和调度：选 tile、绑地形参数、发 dispatch；叶片由 compute 追加到 Append buffer，最后由 GPU 上的计数器驱动一次间接绘制。</p>
     </div>
     <div class="kpis">
       <div class="kpi"><div class="v num">25 <span>块</span></div><div class="l">10 米 tile，5×5</div></div>
       <div class="kpi"><div class="v num">128² <span>点/tile</span></div><div class="l">最高一档的生成分辨率</div></div>
       <div class="kpi"><div class="v num">3 <span>级</span></div><div class="l">LOD，128 / 64 / 32</div></div>
-      <div class="kpi"><div class="v num">1.7 <span>米</span></div><div class="l">角色推草的半径</div></div>
+      <div class="kpi"><div class="v num">1.43 <span>米</span></div><div class="l">有效推草半径（1.7 × 0.84）</div></div>
     </div>
 
-    <div class="chain" aria-label="GPU 草的每帧执行顺序">
-      <div class="chain-step">
-        <b>01 · LateUpdate</b>
-        <strong>g2.LateUpdate()</strong>
-        <span><code>[DefaultExecutionOrder(10000)]</code>；等第三人称相机和 CameraB 同步写完本帧位姿。</span>
-      </div>
-      <div class="chain-step">
-        <b>02 · 选 tile</b>
-        <strong>UpdateGrassTiles()</strong>
-        <span>以相机为中心取 35 米窗口，按地形 5×5 切块；视锥剔除后，超过 25 块时按距离保留最近的。</span>
-      </div>
-      <div class="chain-step">
-        <b>03 · 递参数</b>
-        <strong>UpdateGpuParameters()</strong>
-        <span>清空 Append 计数器；逐块绑定高度图、遮罩通道、LOD 分辨率和间距，然后 <code>Dispatch(0)</code>。</span>
-      </div>
-      <div class="chain-step">
-        <b>04 · GPU 生成</b>
-        <strong>1.compute · Main</strong>
-        <span>每个点过遮罩、距离抽稀、视锥、草簇、风和推挤；活下来的叶片用 <code>AppendStructuredBuffer</code> 追加，记录 19 个 float。</span>
-      </div>
-      <div class="chain-step">
-        <b>05 · 间接绘制</b>
-        <strong>RenderGrass()</strong>
-        <span><code>CopyCount</code> 把 Append 计数写到 <code>argsBuffer</code>；<code>DrawProceduralIndirect</code> 直接按 GPU 数量绘制。</span>
-      </div>
-      <div class="chain-step">
-        <b>06 · 着色</b>
-        <strong>1.shader · vert / frag</strong>
-        <span>顶点按 19 float 记录重建贝塞尔、宽窄、风相位和推挤；片元算 albedo、SH、主光和阴影接收。</span>
-      </div>
-    </div>
-    <p class="text-[10.5px] leading-[1.8] text-white/30 mt-3">按 <code>g2.cs</code> / <code>1.compute</code> / <code>1.shader</code> 的实际调用顺序绘制，不是引擎截图。</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 760 310" role="img" aria-label="GPU 草每帧管线：CPU 选 tile 和发 dispatch，compute 生成并追加叶片，GPU 间接绘制和着色">
+        <defs>
+          <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/>
+          </marker>
+        </defs>
+        <rect x="10" y="18" width="190" height="250" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="26" y="43" fill="#C08A5E" font-size="10.5" letter-spacing="1.2">CPU · g2.LateUpdate</text>
+        <text x="26" y="62" fill="rgba(255,255,255,.32)" font-size="9.5">ExecutionOrder(10000)</text>
+        <g font-size="10.5">
+          <text x="26" y="92" fill="rgba(255,255,255,.78)">01 选 tile</text>
+          <text x="26" y="108" fill="rgba(255,255,255,.36)" font-size="9.5">窗口 + 视锥 + tileMax</text>
+          <text x="26" y="140" fill="rgba(255,255,255,.78)">02 绑参数</text>
+          <text x="26" y="156" fill="rgba(255,255,255,.36)" font-size="9.5">地形 / 遮罩 / LOD 分辨率</text>
+          <text x="26" y="188" fill="rgba(255,255,255,.78)">03 发 dispatch</text>
+          <text x="26" y="204" fill="rgba(255,255,255,.36)" font-size="9.5">每块 tile 一次 Dispatch(0)</text>
+          <text x="26" y="236" fill="rgba(255,255,255,.78)">04 提交绘制</text>
+          <text x="26" y="252" fill="rgba(255,255,255,.36)" font-size="9.5">CopyCount → argsBuffer</text>
+        </g>
+
+        <rect x="260" y="18" width="230" height="250" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="276" y="43" fill="#7CBF6A" font-size="10.5" letter-spacing="1.2">Compute · 1.compute</text>
+        <text x="276" y="62" fill="rgba(255,255,255,.32)" font-size="9.5">每个点独立生成</text>
+        <g font-size="10.5">
+          <text x="276" y="92" fill="rgba(255,255,255,.78)">点阵 + jitter</text>
+          <text x="276" y="108" fill="rgba(255,255,255,.36)" font-size="9.5">128² / 64² / 32²</text>
+          <text x="276" y="140" fill="rgba(255,255,255,.78)">遮罩 / 草簇 / 高度</text>
+          <text x="276" y="156" fill="rgba(255,255,255,.36)" font-size="9.5">Voronoi + SampleHeight</text>
+          <text x="276" y="188" fill="rgba(255,255,255,.78)">剔除 / 风 / 推挤</text>
+          <text x="276" y="204" fill="rgba(255,255,255,.36)" font-size="9.5">距离 + 视锥 + 角色</text>
+          <text x="276" y="236" fill="rgba(255,255,255,.78)">Append 叶片记录</text>
+          <text x="276" y="252" fill="rgba(255,255,255,.36)" font-size="9.5">GrassBlade · 19 floats</text>
+        </g>
+
+        <rect x="550" y="18" width="200" height="250" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="566" y="43" fill="#6AA9BF" font-size="10.5" letter-spacing="1.2">GPU · 1.shader</text>
+        <text x="566" y="62" fill="rgba(255,255,255,.32)" font-size="9.5">DrawProceduralIndirect</text>
+        <g font-size="10.5">
+          <text x="566" y="92" fill="rgba(255,255,255,.78)">vert</text>
+          <text x="566" y="108" fill="rgba(255,255,255,.36)" font-size="9.5">Bezier + 风 + 推挤</text>
+          <text x="566" y="140" fill="rgba(255,255,255,.78)">frag</text>
+          <text x="566" y="156" fill="rgba(255,255,255,.36)" font-size="9.5">albedo + SH + 主光</text>
+          <text x="566" y="188" fill="rgba(255,255,255,.78)">Cull Off</text>
+          <text x="566" y="204" fill="rgba(255,255,255,.36)" font-size="9.5">正反两面同一套片元</text>
+          <text x="566" y="236" fill="rgba(255,255,255,.78)">阴影</text>
+          <text x="566" y="252" fill="rgba(255,255,255,.36)" font-size="9.5">不投，只收</text>
+        </g>
+
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#arch-arrow)">
+          <line x1="200" y1="150" x2="252" y2="150"/>
+          <line x1="490" y1="150" x2="542" y2="150"/>
+        </g>
+        <text x="200" y="140" fill="rgba(255,255,255,.34)" font-size="9" letter-spacing=".6">参数</text>
+        <text x="494" y="140" fill="rgba(255,255,255,.34)" font-size="9" letter-spacing=".6">计数</text>
+
+        <text x="10" y="292" fill="rgba(255,255,255,.30)" font-size="9.5">容量 409,600 片 · 每条 76 B · CPU 不回读数量</text>
+        <text x="550" y="292" fill="rgba(255,255,255,.30)" font-size="9.5">一次间接绘制交出去</text>
+      </svg>
+      <figcaption>按 <code>g2.cs</code> → <code>1.compute</code> → <code>1.shader</code> 的实际调用顺序画的结构示意，不是引擎截图。CPU 只负责选块和递参数，叶片数量留在 GPU 上。窄屏上示意图可以左右滑动。</figcaption>
+    </figure>
 
     <div class="code">
       <div class="code-head"><span>g2.cs</span><span>一次间接绘制</span></div>
@@ -249,11 +283,54 @@ Graphics.DrawProceduralIndirect(
 <section id="gen" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">从地形上长出来</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">地形驱动的生成</h2>
     <div class="prose-c">
-      <p>每个 tile 先 dispatch 一张 128×128 的点阵。每个点先加一点 jitter，再按归一化的 XZ 去采样地形的遮罩：权重低于 0.5 的点直接 return，不生成叶片；活下来的点用高度图取地面高度，再按 hash 生成高度、宽度、倾斜和弯曲。一个点最后变成 19 个 float 的叶片记录。</p>
-      <p>这里用的是 Append 结构的 buffer：GPU 一边算一边往后追加，最后绘制时只读计数器，不需要 CPU 知道这一帧到底有多少片草。绘制是一次 <span class="inline-code">DrawProceduralIndirect</span>，参数都在 GPU 上。</p>
+      <p>每个 tile 先铺一张点阵（最高一档 128×128）。点先加 jitter，再按归一化 XZ 采样地形遮罩：权重低于 0.5 的点直接 return，不生成叶片。活下来的点用高度图贴地，再按 hash 生成高度、宽度、倾斜和弯曲，最后变成 19 个 float 的叶片记录。</p>
+      <p>遮罩决定“有没有”，高度决定“贴不贴地”，hash 决定“长成什么样”。这三件事在同一次 compute 里完成，不需要 CPU 预先摆点。</p>
     </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 250" role="img" aria-label="生成流程：遮罩判断有无，高度贴地，hash 决定叶片属性">
+        <defs>
+          <marker id="gen-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/>
+          </marker>
+        </defs>
+        <rect x="10" y="34" width="220" height="164" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="26" y="58" fill="#C08A5E" font-size="10.5" letter-spacing="1.1">01 · 遮罩</text>
+        <rect x="30" y="76" width="180" height="88" rx="4" fill="#16211c" stroke="rgba(255,255,255,.08)"/>
+        <g fill="#7CBF6A" opacity=".55">
+          <rect x="36" y="82" width="38" height="32" rx="2"/><rect x="80" y="82" width="38" height="32" rx="2"/><rect x="124" y="82" width="38" height="32" rx="2"/><rect x="168" y="82" width="36" height="32" rx="2"/>
+          <rect x="36" y="120" width="38" height="38" rx="2"/><rect x="80" y="120" width="38" height="38" rx="2"/><rect x="124" y="120" width="38" height="38" rx="2"/><rect x="168" y="120" width="36" height="38" rx="2"/>
+        </g>
+        <text x="30" y="184" fill="rgba(255,255,255,.50)" font-size="10.5">G 通道 ≥ 0.5 才保留</text>
+        <text x="30" y="220" fill="rgba(255,255,255,.30)" font-size="9.5">低于阈值：直接 return</text>
+
+        <rect x="270" y="34" width="220" height="164" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="286" y="58" fill="#C08A5E" font-size="10.5" letter-spacing="1.1">02 · 高度</text>
+        <path d="M286,145 C330,112 366,168 408,124 C432,100 452,112 474,96" fill="none" stroke="#6AA9BF" stroke-width="2"/>
+        <line x1="372" y1="76" x2="372" y2="140" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="372" cy="140" r="3" fill="#6AA9BF"/>
+        <text x="286" y="184" fill="rgba(255,255,255,.50)" font-size="10.5">SampleHeight(normalizedPos)</text>
+        <text x="286" y="220" fill="rgba(255,255,255,.30)" font-size="9.5">高度来自地形，不靠手摆</text>
+
+        <rect x="530" y="34" width="220" height="164" rx="10" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="546" y="58" fill="#C08A5E" font-size="10.5" letter-spacing="1.1">03 · 属性</text>
+        <g font-size="10.5" fill="rgba(255,255,255,.62)">
+          <text x="546" y="88">hash → height</text>
+          <text x="546" y="114">hash → width</text>
+          <text x="546" y="140">hash → tilt</text>
+          <text x="546" y="166">hash → bend</text>
+        </g>
+        <text x="546" y="192" fill="rgba(255,255,255,.34)" font-size="9.5">写入 19 float 的 GrassBlade</text>
+
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#gen-arrow)">
+          <line x1="230" y1="116" x2="262" y2="116"/>
+          <line x1="490" y1="116" x2="522" y2="116"/>
+        </g>
+      </svg>
+      <figcaption>World_B 的生成顺序，结构示意。遮罩是 0.5 硬切；高度采样和属性随机都在 compute 里完成，没有 CPU 预生成的点列表。</figcaption>
+    </figure>
 
     <div class="code">
       <div class="code-head"><span>1.compute</span><span>遮罩、高度、叶片属性</span></div>
@@ -275,7 +352,7 @@ blade.bend   = baseBend   + Remap(Rand(id.xyy * float3(12.32, 0.23, 3.39))) * be
         <figcaption>遮罩的 G 通道。正常状态下 World_B 这整块都是草层，这张图是在运行时临时挖了一个洞，用来看边界。</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/grass/mask.jpg" alt="遮罩空洞在草地上的效果" width="1800" height="1013" loading="lazy">
+        <img src="assets/grass/mask.jpg" alt="遮罩空洞在草地上的效果" width="1800" height="1012" loading="lazy">
         <figcaption>同一个洞在场景里的样子。中间平的那块是草层下面的地表贴图，不是把草压平，而是这里根本没有生成叶片。</figcaption>
       </figure>
     </div>
@@ -290,14 +367,67 @@ blade.bend   = baseBend   + Remap(Rand(id.xyy * float3(12.32, 0.23, 3.39))) * be
 <section id="tile" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">把 50 米切成 25 块</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">空间分块与调度</h2>
     <div class="prose-c">
-      <p>草地被切成 5×5 的 tile，每块 10 米。每帧以相机为中心取 35 米窗口，最多保留 25 块；窗口边缘用距离淡出盖住，所以不会看到 tile 突然出现。每块 tile 单独 dispatch 一次 compute，屏幕外的 tile 连算都不算。</p>
-      <p>切 tile 的好处是预算可控：草叶总量跟着可见 tile 的数走，而不是整块地形。代价是 tile 的边界要处理干净，LOD 和淡出都得对齐，不然会看到方块状的疏密。</p>
+      <p>草地被切成 5×5 的 tile，每块 10 米。窗口是 ±35 米，在 World_B 上已经覆盖整块 50 米地形，所以 25 块都会进入候选；真正每帧减少 tile 的是视锥测试。屏幕外的 tile 连 dispatch 都不发，25 块上限留给更大的地形，本场景不触发。</p>
+      <p>分块让预算跟着可见 tile 走，而不是整块地形。代价是边界要处理干净：LOD 在 12/20 米硬切，外圈 30–35 米才按相机距离淡出。</p>
     </div>
 
+    <figure class="diagram">
+      <svg viewBox="0 0 760 350" role="img" aria-label="5×5 tile 切分与相机视锥调度示意">
+        <text x="30" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">5×5 · 每块 10 m</text>
+        <g stroke="rgba(255,255,255,.14)" stroke-width="1">
+          <rect x="50" y="52" width="220" height="220" fill="#101816"/>
+          <line x1="94" y1="52" x2="94" y2="272"/><line x1="138" y1="52" x2="138" y2="272"/><line x1="182" y1="52" x2="182" y2="272"/><line x1="226" y1="52" x2="226" y2="272"/>
+          <line x1="50" y1="96" x2="270" y2="96"/><line x1="50" y1="140" x2="270" y2="140"/><line x1="50" y1="184" x2="270" y2="184"/><line x1="50" y1="228" x2="270" y2="228"/>
+        </g>
+        <g fill="rgba(255,255,255,.26)" font-size="8.5" text-anchor="middle">
+          <text x="72" y="76">0</text><text x="116" y="76">1</text><text x="160" y="76">2</text><text x="204" y="76">3</text><text x="248" y="76">4</text>
+          <text x="72" y="120">5</text><text x="116" y="120">6</text><text x="160" y="120">7</text><text x="204" y="120">8</text><text x="248" y="120">9</text>
+          <text x="72" y="164">10</text><text x="116" y="164">11</text><text x="160" y="164">12</text><text x="204" y="164">13</text><text x="248" y="164">14</text>
+          <text x="72" y="208">15</text><text x="116" y="208">16</text><text x="160" y="208">17</text><text x="204" y="208">18</text><text x="248" y="208">19</text>
+          <text x="72" y="252">20</text><text x="116" y="252">21</text><text x="160" y="252">22</text><text x="204" y="252">23</text><text x="248" y="252">24</text>
+        </g>
+        <line x1="50" y1="300" x2="270" y2="300" stroke="rgba(255,255,255,.25)" stroke-width="1" marker-end="url(#tile-axis)"/>
+        <defs>
+          <marker id="tile-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,.35)"/></marker>
+        </defs>
+        <text x="50" y="320" fill="rgba(255,255,255,.30)" font-size="9.5">0</text>
+        <text x="252" y="320" fill="rgba(255,255,255,.30)" font-size="9.5">50 m</text>
+        <text x="50" y="340" fill="rgba(255,255,255,.26)" font-size="9.5">最高一档 128² 点 / tile</text>
+
+        <text x="410" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">相机窗口 + 视锥</text>
+        <rect x="480" y="52" width="200" height="200" fill="#101816" stroke="rgba(255,255,255,.14)"/>
+        <g stroke="rgba(255,255,255,.12)" stroke-width="1">
+          <line x1="520" y1="52" x2="520" y2="252"/><line x1="560" y1="52" x2="560" y2="252"/><line x1="600" y1="52" x2="600" y2="252"/><line x1="640" y1="52" x2="640" y2="252"/>
+          <line x1="480" y1="92" x2="680" y2="92"/><line x1="480" y1="132" x2="680" y2="132"/><line x1="480" y1="172" x2="680" y2="172"/><line x1="480" y1="212" x2="680" y2="212"/>
+        </g>
+        <g fill="#7CBF6A" opacity=".16">
+          <rect x="481" y="53" width="38" height="38"/><rect x="521" y="53" width="38" height="38"/><rect x="561" y="53" width="38" height="38"/><rect x="601" y="53" width="38" height="38"/><rect x="641" y="53" width="37" height="38"/>
+          <rect x="481" y="93" width="38" height="38"/><rect x="521" y="93" width="38" height="38"/><rect x="561" y="93" width="38" height="38"/><rect x="601" y="93" width="38" height="38"/><rect x="641" y="93" width="37" height="38"/>
+          <rect x="481" y="133" width="38" height="38"/><rect x="521" y="133" width="38" height="38"/><rect x="561" y="133" width="38" height="38"/><rect x="601" y="133" width="38" height="38"/><rect x="641" y="133" width="37" height="38"/>
+          <rect x="481" y="173" width="38" height="38"/><rect x="521" y="173" width="38" height="38"/><rect x="561" y="173" width="38" height="38"/><rect x="601" y="173" width="38" height="38"/><rect x="641" y="173" width="37" height="38"/>
+          <rect x="561" y="213" width="38" height="38"/>
+        </g>
+        <g fill="rgba(255,255,255,.07)">
+          <rect x="481" y="213" width="38" height="38"/><rect x="521" y="213" width="38" height="38"/><rect x="601" y="213" width="38" height="38"/><rect x="641" y="213" width="37" height="38"/>
+        </g>
+        <path d="M580,320 L480,52 L680,52 Z" fill="#C08A5E" opacity=".055" stroke="rgba(192,138,94,.45)" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="580" cy="320" r="4" fill="#C08A5E"/>
+        <text x="410" y="284" fill="rgba(255,255,255,.38)" font-size="9.5">窗口 ±35 m ⊃ 50 m 地形</text>
+        <text x="410" y="300" fill="rgba(255,255,255,.38)" font-size="9.5">→ 25 块全部进入候选</text>
+        <text x="410" y="320" fill="rgba(255,255,255,.30)" font-size="9.5">视锥外：不 dispatch</text>
+        <text x="410" y="340" fill="rgba(255,255,255,.30)" font-size="9.5">tileMax 25：本场景不触发</text>
+        <g font-size="9.5">
+          <rect x="580" y="284" width="8" height="8" fill="#7CBF6A" opacity=".35"/><text x="594" y="292" fill="rgba(255,255,255,.34)">dispatch</text>
+          <rect x="580" y="300" width="8" height="8" fill="rgba(255,255,255,.10)"/><text x="594" y="308" fill="rgba(255,255,255,.34)">视锥外</text>
+        </g>
+      </svg>
+      <figcaption>左：5×5 的切分与编号；右：本场景的调度结果。±35 米窗口覆盖全图，所以 25 块都进入候选，真正减少 tile 的是视锥。结构示意，不是运行时线框图；窄屏可左右滑动。</figcaption>
+    </figure>
+
     <div class="code">
-      <div class="code-head"><span>g2.cs</span><span>tile 的 LOD 分辨率</span></div>
+      <div class="code-head"><span>g2.cs</span><span>tile 的 LOD 分辨率（节选）</span></div>
 <pre>int lodOverride = enableLOD
     ? ResolveLodLevel(distToCam, TileKey(terrainIndex, tileX, tileZ))
     : -1;
@@ -305,26 +435,15 @@ blade.bend   = baseBend   + Remap(Rand(id.xyy * float3(12.32, 0.23, 3.39))) * be
 ComputeLodParams(distToCam, new Vector2(sizeX, sizeZ),
     out lod, out res, out spacing, out fadeStart, out fadeEnd, lodOverride);
 
-<span class="c">// ComputeLodParams 内部：12m / 20m 两个分界</span>
+<span class="c">// 12m / 20m 分界在 ResolveLodLevel 里；这里只按档位取分辨率</span>
 float scale = lodResolutionScale[lod];      <span class="c">// 1 / 0.5 / 0.25</span>
 resolution = Mathf.Max(4, Mathf.RoundToInt(tileResolution * scale));</pre>
     </div>
 
-    <div class="figrow two">
-      <figure class="shot">
-        <img src="assets/grass/tiles-ortho.jpg" alt="俯视的 5×5 tile 网格" width="1800" height="1013" loading="lazy">
-        <figcaption>正俯视的 25 块 tile。每个方块 10 米；从正上方看，扁平的草叶几乎只剩下地表的颜色，所以这张只适合看切分。</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/grass/tiles-persp.jpg" alt="斜视角下的 tile 线框，按 LOD 上色" width="1800" height="1013" loading="lazy">
-        <figcaption>从侧面看同一组 tile。线框抬高 2 米，按 LOD 上色：近处绿、次近黄、远处粉。</figcaption>
-      </figure>
-    </div>
-    <div class="legend">
-      <span><i style="background:#1eff6b"></i>L0 · 128²</span>
-      <span><i style="background:#ffd814"></i>L1 · 64²</span>
-      <span><i style="background:#ff268c"></i>L2 · 32²</span>
-    </div>
+    <figure class="shot">
+      <img src="assets/grass/tiles-ortho.jpg" alt="俯视的 5×5 tile 网格" width="1800" height="1012" loading="lazy">
+      <figcaption>运行时 debug 线框的俯视图。25 个方块各 10 米；树影和草色会压住线框，所以这张只作为“确实按 5×5 切开”的旁证，切分关系以上面的示意图为准。</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -332,10 +451,10 @@ resolution = Mathf.Max(4, Mathf.RoundToInt(tileResolution * scale));</pre>
 <section id="clump" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Voronoi 草簇</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Voronoi 草簇分布</h2>
     <div class="prose-c">
-      <p>如果每片草的方向都完全随机，远看会像一层噪点。草簇解决的是“成丛”的感觉：启动时用一张 Voronoi 贴图生成 100 个 cell，每个 cell 存一个编号；compute 按世界坐标采样这张图，把叶片的根往 cell 中心拉，再让同一个 cell 里的叶片共享一个大致朝向。</p>
-      <p>高度、宽度、倾斜、弯曲这些形状参数在代码里是按 cell 的编号去取 <span class="inline-code">_ClumpParameters</span> 的；World_B 现在只配了一组，所以这一版的叶片形状是全片一致的，真正随 cell 变的是中心位置和共享朝向。多组参数是给不同草型留的接口，这里还没配第二组。</p>
+      <p>如果每片草的方向都完全随机，远看会像一层噪点。草簇解决的是“成丛”的感觉：启动时用一张 Voronoi 贴图生成种子点（材质参数 100，循环 1..99，实际 99 个），每个 cell 存类型 id 和中心；compute 按地形局部坐标采样这张图，把叶片的根往 cell 中心拉，再让同一个 cell 里的叶片共享一个大致朝向。</p>
+      <p>高度、宽度、倾斜、弯曲这些形状参数在代码里是按 cell 的编号去取 <span class="inline-code">_ClumpParameters</span> 的；World_B 只有一组，compute 会把类型 id clamp 到 0，所以这一版的叶片形状是全片一致的，真正随 cell 变的是中心位置和共享朝向。多组参数是给不同草型留的接口，这里还没配第二组。</p>
     </div>
 
     <div class="code">
@@ -351,25 +470,25 @@ bladeFacing = normalize(lerp(bladeFacing, sharedClumpFacing, bladeParameters.poi
     <div class="figrow two">
       <figure class="shot map">
         <img src="assets/grass/clump-cells.png" alt="Voronoi cell 分布图" width="512" height="512" loading="lazy">
-        <figcaption>512² 的 Voronoi 图，100 个 cell。深色线是 cell 边界；每个 cell 有自己的中心，同一 cell 内的草共享中心与朝向。颜色只表示 cell 的类型编号（当前 4 种），但 <code>_ClumpParameters</code> 只填了一组，所以四种类型共用同一套形状。</figcaption>
+        <figcaption>512² 的 Voronoi 图，材质参数 100（实际循环 1..99，99 个种子点）。深色线是 cell 边界；每个 cell 有自己的中心，同一 cell 内的草共享中心与朝向。颜色只表示 cell 的类型 id（当前 4 种），但 <code>_ClumpParameters</code> 只填了一组，所以四种类型共用同一套形状。</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/grass/clump.jpg" alt="草簇在草地上的疏密" width="1800" height="1013" loading="lazy">
-        <figcaption>草簇打开时的地面。近处能看出叶片不是均匀铺开，而是几片挤在一起、中间留一点缝。</figcaption>
+        <img src="assets/grass/grass_clump_comparison_side_on.jpg" alt="默认日光下草簇打开时的疏密" width="1800" height="1012" loading="lazy">
+        <figcaption>默认日光下的草簇。近处能看出叶片不是均匀铺开，而是几片挤在一起、中间留一点缝；这张就是下面滑块的右半。</figcaption>
       </figure>
     </div>
 
     <div class="compare mt-8">
-      <img src="assets/grass/clump-off.jpg" alt="关闭草簇的草" width="1800" height="1013">
-      <img src="assets/grass/clump-on.jpg" alt="打开草簇的草" class="top">
+      <img src="assets/grass/grass_clump_comparison_side_off.jpg" alt="默认日光下关闭草簇的草" width="1800" height="1012">
+      <img src="assets/grass/grass_clump_comparison_side_on.jpg" alt="默认日光下打开草簇的草" class="top">
       <div class="line"></div>
       <div class="grip">对比</div>
       <input type="range" min="0" max="100" value="50" aria-label="草簇拉近与朝向的开关对比">
     </div>
-    <div class="compare-cap"><span>pull = 0，dir = 0 · 同机位</span><span>pull = 0.2，dir = 0.74</span></div>
+    <div class="compare-cap"><span>默认日光 · pull = 0，dir = 0</span><span>默认日光 · pull = 0.2，dir = 0.74</span></div>
 
     <div class="prose-c">
-      <p>这组对比在正面平光下不算明显，因为颜色几乎一样，得看叶片的疏密和朝向：打开后，叶片会顺着 cell 的方向偏，边界附近更稀。侧光或低角度看差别会更大。</p>
+      <p>这组是默认日光。颜色差别仍然不大，主要看叶片的疏密和朝向：打开后，叶片会顺着 cell 的方向偏，边界附近更稀。要看得更清楚，得把镜头再压低、把主光转到侧光，或者把 cell 做大。</p>
     </div>
   </div>
 </section>
@@ -378,11 +497,53 @@ bladeFacing = normalize(lerp(bladeFacing, sharedClumpFacing, bladeParameters.poi
 <section id="lod" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">看不见的，和看不清的</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">GPU 剔除与 LOD</h2>
     <div class="prose-c">
-      <p>剔除分两层。第一层在每个点上：距离远的草不是一刀切掉，而是按 hash 抽稀，越远留下的越少；抽稀从 12 米开始、35 米结束，最远仍保留 35%。视锥剔除则在裁剪空间里判断，屏幕外的点不 append。第二层在 tile 上：近处 128²，12 米外降到 64²，20 米外 32²，换档有 3 米的滞回，避免在边界来回抖。</p>
-      <p>LOD 换档的时候，叶片的淡出参数会跟着 tile 走。顶点着色器按距离把高度和宽度一起缩小，所以密度变化是渐隐的，而不是整块 tile 突然变稀。</p>
+      <p>剔除分两层。第一层在每个点上：距离远的草不是一刀切掉，而是按 hash 抽稀，越远留下的越少；抽稀从 12 米开始、35 米结束，最远仍保留 35%。视锥剔除在裁剪空间里判断，屏幕外的点不 append。第二层在 tile 上：近处 128²，12 米外降到 64²，20 米外 32²，换档有 3 米的滞回，避免在边界来回抖。</p>
+      <p>LOD 换档本身是硬切；顶点着色器按相机距离把高度和宽度缩小，作用在外圈 30–35 米。密度的连续下降主要来自距离抽稀，不是 LOD 淡出。</p>
     </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 320" role="img" aria-label="距离抽稀、tile LOD 分档和 30 到 35 米淡出的关系">
+        <defs>
+          <pattern id="lod-fade" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(217,124,154,.35)" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <line x1="60" y1="96" x2="720" y2="96" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1">
+          <line x1="60" y1="90" x2="60" y2="102"/><line x1="258" y1="90" x2="258" y2="102"/><line x1="420" y1="90" x2="420" y2="102"/><line x1="555" y1="90" x2="555" y2="102"/><line x1="690" y1="90" x2="690" y2="102"/><line x1="720" y1="90" x2="720" y2="102"/>
+        </g>
+        <g fill="rgba(255,255,255,.36)" font-size="9.5" text-anchor="middle">
+          <text x="60" y="84">0</text><text x="258" y="84">12</text><text x="420" y="84">20</text><text x="555" y="84">30</text><text x="690" y="84">35</text><text x="720" y="84">40 m</text>
+        </g>
+
+        <rect x="60" y="104" width="198" height="34" fill="rgba(124,191,106,.16)" stroke="rgba(124,191,106,.35)"/>
+        <rect x="258" y="104" width="162" height="34" fill="rgba(224,193,90,.14)" stroke="rgba(224,193,90,.32)"/>
+        <rect x="420" y="104" width="135" height="34" fill="rgba(217,124,154,.13)" stroke="rgba(217,124,154,.32)"/>
+        <rect x="555" y="104" width="135" height="34" fill="url(#lod-fade)" stroke="rgba(217,124,154,.35)"/>
+        <rect x="690" y="104" width="30" height="34" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+        <g font-size="10.5" text-anchor="middle">
+          <text x="159" y="125" fill="#A8D79A">L0 · 128²</text>
+          <text x="339" y="125" fill="#E0C15A">L1 · 64²</text>
+          <text x="487" y="125" fill="#D97C9A">L2 · 32²</text>
+          <text x="622" y="125" fill="#D97C9A">L2 + fade</text>
+          <text x="705" y="125" fill="rgba(255,255,255,.45)" font-size="9">cull</text>
+        </g>
+        <text x="60" y="160" fill="rgba(255,255,255,.34)" font-size="9.5">tile LOD：硬切，滞回 3 m</text>
+        <text x="555" y="160" fill="rgba(255,255,255,.34)" font-size="9.5">30–35 m：高度/宽度淡出</text>
+
+        <line x1="60" y1="230" x2="690" y2="260" stroke="#C08A5E" stroke-width="1.8"/>
+        <line x1="60" y1="230" x2="60" y2="270" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        <line x1="690" y1="260" x2="690" y2="292" stroke="rgba(255,255,255,.12)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="60" cy="230" r="3" fill="#C08A5E"/><circle cx="690" cy="260" r="3" fill="#C08A5E"/>
+        <text x="74" y="222" fill="rgba(255,255,255,.55)" font-size="10">100%</text>
+        <text x="640" y="284" fill="rgba(255,255,255,.55)" font-size="10">35%</text>
+        <text x="240" y="286" fill="rgba(255,255,255,.34)" font-size="9.5">每点按 hash 抽稀：12 → 35 m，最低保留 35%</text>
+        <text x="60" y="312" fill="rgba(255,255,255,.30)" font-size="9.5">视锥剔除在 clip space：屏幕外的点不 append；它和 LOD 是两件事。</text>
+      </svg>
+      <figcaption>距离轴上的三件事：tile 生成分辨率、每点抽稀、30–35 米淡出。LOD 换档是硬切，没有交叉淡入淡出；这张是结构示意，不是逐帧统计。</figcaption>
+    </figure>
 
     <div class="code">
       <div class="code-head"><span>1.compute / 1.shader</span><span>抽稀、视锥和淡出</span></div>
@@ -397,12 +558,12 @@ height *= fadeOut;  width *= fadeOut;</pre>
     </div>
 
     <figure class="shot">
-      <img src="assets/grass/far.jpg" alt="从北侧看草地的远近层次" width="1800" height="1013" loading="lazy">
-      <figcaption>从北侧看过去，近处是 L0，远处逐渐降到 L1/L2。这一帧 13 个 tile；候选数随相机位置和 LOD 分布变化。</figcaption>
+      <img src="assets/grass/far.jpg" alt="从北侧看草地的远近层次" width="1800" height="1012" loading="lazy">
+      <figcaption>从北侧看过去的远近层次，作为密度变化的氛围参考。它不能直接证明某一帧的 LOD 档位；可见 tile 数随相机位置变化，已有 report 的镜头里记录过 13–20 块。</figcaption>
     </figure>
 
     <div class="prose-c">
-      <p>还有一层保险：可见 tile 超过 25 块时，按相机距离排序，只留最近的 25 块。窗口边缘的淡出和这个上限是一起工作的，少了任何一个，远处都会出现突然消失的方块。</p>
+      <p>还有一层给更大地形留的保险：可见 tile 超过 25 块时，按相机距离排序，只留最近的 25 块。World_B 只有 5×5=25 块，这层不会触发；外圈 30–35 米的距离淡出负责让边缘渐隐。</p>
     </div>
   </div>
 </section>
@@ -411,11 +572,46 @@ height *= fadeOut;  width *= fadeOut;</pre>
 <section id="wind" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">风从一张贴图来</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">GPU 风场动画</h2>
     <div class="prose-c">
-      <p>风分两层。大方向是一张噪声贴图在世界 XZ 上滚动，采样到的灰度转成角度，让叶片的朝向整体偏一点；每片叶子自己的弯曲再用顶点着色器里的正弦补。这样近处的草有各自的小摆动，远处的草又跟着同一阵风走。</p>
-      <p>风是每帧重算的，不是烘焙的。Compute 在每个可见 tile 重新采样风贴图，把这一帧的 <span class="inline-code">windForce</span> 和 <span class="inline-code">rotAngle</span> 写进叶片记录；顶点着色器再用 <span class="inline-code">windForce</span> 和 <span class="inline-code">_Time</span> 给贝塞尔控制点加正弦相位，所以同一阵风在不同叶片上不同步。</p>
+      <p>风分两层。大方向来自一张噪声贴图在世界 XZ 上滚动，采样到的灰度转成风向；每片叶子再按自己的侧向量和风向做点积，决定这片叶子偏多少。叶片自身的弯曲由顶点着色器用正弦补。这样近处的草各有小摆动，远处的草又跟着同一阵风走。</p>
+      <p>风是每帧重算的，不是烘焙的。Compute 在每个可见 tile 重新采样风贴图，把这一帧的 <span class="inline-code">windForce</span> 和 <span class="inline-code">rotAngle</span> 写进叶片记录；顶点着色器再用 <span class="inline-code">windForce</span> 和 <span class="inline-code">_Time</span> 给贝塞尔控制点加相位，所以同一阵风在不同叶片上不同步。</p>
     </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 280" role="img" aria-label="风场贴图滚动，以及叶片侧向量与风向的点积">
+        <defs>
+          <marker id="wind-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/></marker>
+        </defs>
+        <text x="30" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">风场：世界 XZ 上的 2D 噪声</text>
+        <rect x="30" y="48" width="300" height="150" rx="6" fill="#111a17" stroke="rgba(255,255,255,.10)"/>
+        <g fill="none" stroke="rgba(124,191,106,.30)" stroke-width="1.2">
+          <path d="M45,78 C100,58 150,98 205,78 S285,58 315,78"/>
+          <path d="M45,110 C100,90 150,130 205,110 S285,90 315,110"/>
+          <path d="M45,142 C100,122 150,162 205,142 S285,122 315,142"/>
+          <path d="M45,174 C100,154 150,194 205,174 S285,154 315,174"/>
+        </g>
+        <g stroke="#C08A5E" stroke-width="1.4" marker-end="url(#wind-arrow)" opacity=".8">
+          <line x1="60" y1="86" x2="96" y2="76"/><line x1="150" y1="118" x2="186" y2="108"/><line x1="240" y1="150" x2="276" y2="140"/>
+        </g>
+        <text x="30" y="218" fill="rgba(255,255,255,.52)" font-size="10">UV = worldXZ × 0.01 + time × 0.02</text>
+        <text x="30" y="238" fill="rgba(255,255,255,.30)" font-size="9.5">灰度 → 角度 → 风向</text>
+
+        <text x="390" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">每片叶子按侧向量投影</text>
+        <rect x="390" y="48" width="340" height="150" rx="6" fill="#111a17" stroke="rgba(255,255,255,.10)"/>
+        <line x1="470" y1="150" x2="650" y2="104" stroke="#6AA9BF" stroke-width="2"/>
+        <line x1="560" y1="127" x2="536" y2="196" stroke="rgba(255,255,255,.45)" stroke-width="1.5" marker-end="url(#wind-arrow)"/>
+        <line x1="430" y1="160" x2="520" y2="136" stroke="#C08A5E" stroke-width="1.5" marker-end="url(#wind-arrow)"/>
+        <text x="532" y="214" fill="rgba(255,255,255,.40)" font-size="9.5">sideVec</text>
+        <text x="430" y="178" fill="rgba(255,255,255,.40)" font-size="9.5">windDir</text>
+        <text x="470" y="98" fill="rgba(255,255,255,.40)" font-size="9.5">bladeFacing</text>
+        <text x="556" y="92" fill="rgba(255,255,255,.55)" font-size="10">θ</text>
+        <path d="M548,140 A24,24 0 0 1 570,126" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+        <text x="390" y="218" fill="rgba(255,255,255,.52)" font-size="10">rotate = dot(sideVec, windDir)</text>
+        <text x="390" y="238" fill="rgba(255,255,255,.52)" font-size="10">angle += rotate × π/2 × 0.387</text>
+      </svg>
+      <figcaption>风场是持续动画，没有做静态 off/on 对比；方法用示意图说明，实际摆动看下面的同机位循环。每片叶子按自己的侧向量投影，不是整片草朝同一角度旋转。</figcaption>
+    </figure>
 
     <div class="code">
       <div class="code-head"><span>1.compute</span><span>滚动噪声决定风向</span></div>
@@ -425,6 +621,9 @@ localWindUV += _Time * float2(1, 0.7) * _LocalWindSpeed;
 float localWind = _LocalWindTex.SampleLevel(LinearRepeatSampler, localWindUV, 0).r;
 float localTheta = (localWind * 2 - 1) * 3.14159;
 float2 localWindDir = float2(cos(localTheta), sin(localTheta));
+float2 grassSideVec = normalize(float2(-bladeFacing.y, bladeFacing.x));
+float rotateAmount = dot(grassSideVec, localWindDir);
+combinedFacingAngle += rotateAmount * (3.14159 / 2) * _LocalWindRotateAmount;
 
 blade.bend += localWind * _LocalWindStrength;</pre>
     </div>
@@ -457,11 +656,32 @@ p3 += bezCtrlOffsetDir * p3WindEffect;</pre>
 <section id="push" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">06</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">角色把草压下去</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">角色与草实时交互</h2>
     <div class="prose-c">
-      <p>角色脚边挂了两个东西：一个 1.7 米半径的 <span class="inline-code">GrassCollider01</span>，和一个负责把位置报给草系统的 <span class="inline-code">GetPlayerPos01</span>。每个可见 tile 的 compute 都会遍历这些碰撞体，算出叶片到角色的距离，在半径内把叶尖往外推，推力的形状是 <span class="inline-code">smoothstep</span> 的平方，越靠边越弱。</p>
-      <p>双世界转场里有个细节：纯显示的镜像角色会被关掉 CharacterController。这种副本不该再推一次草，所以 <span class="inline-code">GetPlayerPos01</span> 会跳过 CC 关闭的对象，避免同一只脚推两遍。</p>
+      <p>角色脚边挂了两个东西：一个 1.7 米半径的 <span class="inline-code">GrassCollider01</span>，和一个把位置报给草系统的 <span class="inline-code">GetPlayerPos01</span>。碰撞半径上传前乘 <span class="inline-code">pushStrengthMultiplier</span>（场景 0.84），默认有效半径约 1.43 米。每个可见 tile 的 compute 遍历这些碰撞体，在半径内把叶尖往外推；推力形状是 <span class="inline-code">smoothstep</span> 的平方，越靠边越弱。</p>
+      <p>双世界转场里有个细节：纯显示的镜像角色会关掉 CharacterController。这种副本不该再推一次草，所以 <span class="inline-code">GetPlayerPos01</span> 跳过 CC 关闭的对象，避免同一只脚推两遍。</p>
     </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 270" role="img" aria-label="角色推草的有效半径：碰撞半径 1.7 米，乘数 0.84 后约 1.43 米">
+        <circle cx="380" cy="128" r="104" fill="rgba(192,138,94,.05)" stroke="rgba(255,255,255,.30)" stroke-width="1" stroke-dasharray="5 4"/>
+        <circle cx="380" cy="128" r="88" fill="none" stroke="rgba(192,138,94,.75)" stroke-width="1.5"/>
+        <circle cx="380" cy="128" r="9" fill="#C08A5E"/>
+        <g stroke="rgba(192,138,94,.65)" stroke-width="1.4" marker-end="url(#push-arrow)">
+          <line x1="380" y1="128" x2="463" y2="98"/><line x1="380" y1="128" x2="450" y2="180"/><line x1="380" y1="128" x2="310" y2="180"/><line x1="380" y1="128" x2="297" y2="98"/>
+        </g>
+        <defs>
+          <marker id="push-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(192,138,94,.65)"/></marker>
+        </defs>
+        <line x1="380" y1="128" x2="468" y2="24" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <text x="470" y="20" fill="rgba(255,255,255,.55)" font-size="10">Collider 1.7 m</text>
+        <line x1="380" y1="128" x2="300" y2="18" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <text x="214" y="14" fill="rgba(255,255,255,.55)" font-size="10">有效 1.43 m = 1.7 × 0.84</text>
+        <text x="380" y="252" fill="rgba(255,255,255,.34)" font-size="9.5" text-anchor="middle">strength = smoothstep(1, 0, t)² · t = distance / radius</text>
+        <text x="380" y="268" fill="rgba(255,255,255,.25)" font-size="9" text-anchor="middle">结构示意；实际作用范围还受叶片记录和地形高度影响</text>
+      </svg>
+      <figcaption>默认乘数 0.84 时，有效半径约 1.43 米；虚线是碰撞体的 1.7 米，实线是实际推挤的外缘。下面的静帧为了看清范围，把乘数调成 1.0，所以粉圈与作用范围一致。</figcaption>
+    </figure>
 
     <div class="code">
       <div class="code-head"><span>1.compute</span><span>半径内的推挤</span></div>
@@ -475,16 +695,14 @@ if (dist &lt; player.w) {
 }</pre>
     </div>
 
-    <div class="figrow wide-left">
-      <figure class="shot">
-        <img src="assets/grass/interaction.gif" alt="角色走过草地，草被推开" width="640" height="360" loading="lazy">
-        <figcaption>角色横穿草地，推挤半径跟着走。粉色的圈是调试用的半径线，实际材质里没有。</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/grass/push.jpg" alt="角色站在草里，脚边草被压平" width="1800" height="1013" loading="lazy">
-        <figcaption>站定时的状态。圈内草明显变矮、向外倒；为了让半径看得清，这把推力乘数从 0.84 调到了 2.0。</figcaption>
-      </figure>
-    </div>
+    <figure class="shot">
+      <img src="assets/grass/grass_interaction_motion_walk_02.gif" alt="默认日光下角色走过草地，草被推开后回弹" width="640" height="360" loading="lazy">
+      <figcaption>默认乘数 0.84，没有调试圈。角色从画面右侧走到左侧，脚边的草被推开后回弹；30 帧 / 3 秒循环，首尾不严格衔接。机位比旧 GIF 低，角色完整在画面里。</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/grass/grass_interaction_comparison_push_radius.jpg" alt="角色站在草里，脚边草被压平，粉圈与有效半径一致" width="1800" height="1012" loading="lazy">
+      <figcaption>站定时的状态。粉圈是 1.7 米碰撞半径；这张把推力乘数设为 1.0，所以圈内就是实际作用范围。圈内的草被压矮、向外倒；默认乘数 0.84 时，作用范围会比圈略小。</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -492,27 +710,81 @@ if (dist &lt; player.w) {
 <section id="look" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">07</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">一片叶子怎么被照亮</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">程序化叶片几何与双面着色</h2>
+    <h3 class="subhead">叶片几何</h3>
     <div class="prose-c">
-      <p>叶片本体是一张很窄的条带网格：每个顶点带一个 <span class="inline-code">t</span>（根部 0，叶尖 1）和一个 <span class="inline-code">side</span>（-1 到 1）。顶点着色器按这两个值把条带弯成贝塞尔，宽度往上收，法线从切线算出来。材质是 <span class="inline-code">Cull Off</span>，正反两面都走同一套片元；但几何本身仍是一张扁条带，俯视时接近一条线。</p>
-      <p>只有一条法线的话，flat 的条带会像纸片。所以法线再按 side 加一个横向偏移，做出圆一点的截面；背面用 <span class="inline-code">reflect</span> 翻法线，正反两面都吃光。颜色按 t 在底部色和顶部色之间插值，最后是 SH 环境光加主光，草的阴影不投，只收。</p>
+      <p>叶片本体是一张很窄的条带网格：15 个顶点、13 个三角形。每个顶点带一个 <span class="inline-code">t</span>（根部 0，叶尖 1）和一个 <span class="inline-code">side</span>（-1 到 1）；顶点着色器按贝塞尔曲线把条带弯起来，宽度往上收。材质是 <span class="inline-code">Cull Off</span>，正反两面都渲染，但几何本身仍是扁条带，俯视时接近一条线。</p>
+      <p>叶片侧对相机时，顶点还会把整条截面绕叶轴转过来（<span class="inline-code">sideBend</span>，最大 1.5 弧度），避免看成一条线。这个旋转和法线偏移一起，让薄片在大多数角度下有一点体积感。</p>
+    </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 300" role="img" aria-label="叶片条带几何：15 个顶点、13 个三角形，t 沿叶长，side 沿叶宽，宽度向叶尖收窄">
+        <text x="30" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">一条叶片的条带</text>
+        <path d="M70,230 C160,150 250,180 340,70" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <g stroke="#7CBF6A" stroke-width="1.4">
+          <line x1="70" y1="230" x2="46" y2="246"/><line x1="70" y1="230" x2="94" y2="214"/>
+          <line x1="132" y1="186" x2="114" y2="208"/><line x1="132" y1="186" x2="150" y2="164"/>
+          <line x1="194" y1="170" x2="181" y2="194"/><line x1="194" y1="170" x2="207" y2="146"/>
+          <line x1="256" y1="142" x2="247" y2="168"/><line x1="256" y1="142" x2="265" y2="116"/>
+          <line x1="318" y1="92" x2="313" y2="118"/><line x1="318" y1="92" x2="323" y2="66"/>
+        </g>
+        <text x="38" y="268" fill="rgba(255,255,255,.38)" font-size="9.5">t = 0（根部）</text>
+        <text x="300" y="52" fill="rgba(255,255,255,.38)" font-size="9.5">t = 1（叶尖）</text>
+        <text x="348" y="176" fill="rgba(255,255,255,.38)" font-size="9.5">side = -1 / +1</text>
+        <text x="30" y="292" fill="rgba(255,255,255,.30)" font-size="9.5">顶点色 R 存 t，G 存 side；15 verts / 13 tris</text>
+
+        <line x1="380" y1="24" x2="380" y2="276" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="410" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">宽度向叶尖收窄</text>
+        <path d="M430,210 L690,210" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <path d="M430,180 L690,198" stroke="#C08A5E" stroke-width="1.6"/>
+        <path d="M430,240 L690,222" stroke="#C08A5E" stroke-width="1.6"/>
+        <line x1="430" y1="180" x2="430" y2="240" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+        <line x1="690" y1="198" x2="690" y2="222" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+        <text x="410" y="264" fill="rgba(255,255,255,.52)" font-size="10">width = w × (1 − 0.81 t)</text>
+        <text x="410" y="284" fill="rgba(255,255,255,.30)" font-size="9.5">Taper 0.81；叶尖只剩约 19% 宽度</text>
+      </svg>
+      <figcaption>结构示意；真实网格是 15 顶点、13 三角的条带，不是圆柱。宽度线性收窄，t 和 side 都存在顶点色里，所以不需要额外的 UV 通道。</figcaption>
+    </figure>
+
+    <div class="code">
+      <div class="code-head"><span>1.shader</span><span>贝塞尔和宽度</span></div>
+<pre>float t = vertcolor.r;
+float3 centerPos = CubicBezier(p0, p1, p2, p3, t);
+
+float width = blade.width * (1 - _TaperAmount * t) * fadeOut;
+float side = vertcolor.g * 2 - 1;
+float3 position = centerPos + float3(0, 0, side * width);</pre>
+    </div>
+
+    <h3 class="subhead">双面着色</h3>
+    <div class="prose-c">
+      <p>只有一条法线的话，flat 的条带会像纸片。所以法线再按 side 加一个横向偏移，做出圆一点的截面。背面用 <span class="inline-code">reflect</span> 翻法线，正反两面都吃光；颜色按 t 在底部色和顶部色之间插值，最后是 SH 环境光加主光。草不投阴影，只接收阴影。</p>
     </div>
 
     <div class="code">
-      <div class="code-head"><span>1.shader</span><span>贝塞尔、宽度和圆起来的面</span></div>
-<pre>float3 centerPos = CubicBezier(p0, p1, p2, p3, t);
-float width = blade.width * (1 - _TaperAmount * t);
-float3 position = centerPos + float3(0, 0, side * width);
-
-float3 normal = normalize(cross(tangent, float3(0, 0, 1)));
+      <div class="code-head"><span>1.shader</span><span>法线偏移 + 背面翻转</span></div>
+<pre>float3 normal = normalize(cross(tangent, float3(0, 0, 1)));
 float3 curvedNorm = normal;
-curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带“吹圆”一点</span></pre>
+curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带“吹圆”一点</span>
+
+half4 frag(v2f i, bool isFrontFace : SV_IsFrontFace) : SV_Target {
+    float3 n = isFrontFace ? normalize(i.normal_WS)
+        : -reflect(-normalize(i.normal_WS), normalize(i.normal_orginal));
+    half3 GI = SampleSH(n);
+    <span class="c">// finalColor = GI * albedo + directBRDF * 主光衰减</span>
+}</pre>
     </div>
 
-    <figure class="shot">
-      <img src="assets/grass/macro.jpg" alt="近处的草叶" width="1800" height="1013" loading="lazy">
-      <figcaption>近看。叶尖收窄、根部宽，几片叶子互相穿插；这一版的草不投阴影，画面里的暗部来自地形和树的投影。</figcaption>
-    </figure>
+    <div class="figrow two">
+      <figure class="shot">
+        <img src="assets/grass/grass_shading_comparison_side_off.jpg" alt="默认日光下关闭法线偏移的近景" width="1800" height="1012" loading="lazy">
+        <figcaption>NormalOffset 0。默认日光，同一个 macro 机位；扁条带的明暗比较平。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/grass/grass_shading_comparison_side_on.jpg" alt="默认日光下打开法线偏移的近景" width="1800" height="1012" loading="lazy">
+        <figcaption>NormalOffset 0.5。叶片边缘和缝隙的明暗分开了，截面看起来更圆；差别不算强，但在这个机位能看出来。</figcaption>
+      </figure>
+    </div>
 
     <figure class="diagram shot">
       <svg viewBox="0 0 760 260" role="img" aria-label="平法线与加了横向偏移的法线对比">
@@ -542,11 +814,40 @@ curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带�
         </g>
         <text x="440" y="210" fill="rgba(255,255,255,.55)" font-size="12.5">边缘的法线往外偏，截面圆起来</text>
       </svg>
-      <figcaption>示意图，不是渲染结果。左边是只有一条法线时的平叶片；把法线按 side 往外推之后，边缘开始转向侧面，远看就有圆截面的明暗过渡。</figcaption>
+      <figcaption>上面两张是渲染结果，这张是原理示意。左边是只有一条法线时的平叶片；把法线按 side 往外推之后，边缘开始转向侧面，远看就有圆截面的明暗过渡。</figcaption>
+    </figure>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 250" role="img" aria-label="双面着色：Cull Off，正面和背面都走同一个片元，背面用 reflect 翻法线">
+        <defs>
+          <marker id="shade-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/></marker>
+        </defs>
+        <text x="50" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">front face</text>
+        <line x1="60" y1="150" x2="300" y2="150" stroke="#5d7268" stroke-width="12" stroke-linecap="round"/>
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#shade-arrow)">
+          <line x1="110" y1="142" x2="110" y2="80"/><line x1="190" y1="142" x2="190" y2="80"/><line x1="270" y1="142" x2="270" y2="80"/>
+        </g>
+        <line x1="300" y1="50" x2="220" y2="120" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#shade-arrow)"/>
+        <text x="304" y="48" fill="rgba(255,255,255,.36)" font-size="9.5">light</text>
+        <text x="60" y="192" fill="rgba(255,255,255,.52)" font-size="10">n = normal_WS</text>
+
+        <text x="430" y="30" fill="rgba(255,255,255,.45)" font-size="10.5" letter-spacing="1.1">back face</text>
+        <line x1="440" y1="150" x2="680" y2="150" stroke="#5d7268" stroke-width="12" stroke-linecap="round"/>
+        <g stroke="#C08A5E" stroke-width="1.5" marker-end="url(#shade-arrow)">
+          <line x1="490" y1="158" x2="490" y2="220"/><line x1="570" y1="158" x2="570" y2="220"/><line x1="650" y1="158" x2="650" y2="220"/>
+        </g>
+        <text x="430" y="242" fill="rgba(255,255,255,.52)" font-size="10">n = −reflect(−normal_WS, normal_orginal)</text>
+
+        <rect x="322" y="108" width="100" height="30" rx="15" fill="rgba(192,138,94,.10)" stroke="rgba(192,138,94,.45)"/>
+        <text x="372" y="128" fill="#C08A5E" font-size="10.5" text-anchor="middle" letter-spacing=".8">Cull Off</text>
+        <text x="322" y="76" fill="rgba(255,255,255,.30)" font-size="9.5">同一套 frag</text>
+        <text x="50" y="232" fill="rgba(255,255,255,.30)" font-size="9.5">SH 环境光 + 主光；草不投阴影，只接收</text>
+      </svg>
+      <figcaption>结构示意。正面和背面都走同一个片元；背面在 frag 里把法线翻过来，所以从叶背看不会直接变黑。Cull Off 不是为了做双面材质，而是因为薄片从任何一侧都可能被看到。</figcaption>
     </figure>
 
     <div class="prose-c">
-      <p>这也是为什么草地看起来“有厚度”，其实每片叶子还是一张薄片。正面平光下这个差别很小，镜头转到侧光才看得出来；如果哪天换成更写实的草，可以在这条法线上再做一层叶片弯曲法线，而不是只有一个横向偏移。</p>
+      <p>这也是为什么草地看起来“有厚度”，其实每片叶子还是一张薄片。默认日光下这个差别很小，得凑近看；如果换成更写实的草，可以在这条法线上再做一层叶片弯曲法线，而不是只有一个横向偏移。</p>
     </div>
   </div>
 </section>
@@ -555,22 +856,66 @@ curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带�
 <section id="world" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">08</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">接进 World_B</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">场景集成与运行时配置</h2>
     <div class="prose-c">
-      <p>World_B 里这块草地是独立地形：50 米见方，两层地表，草层是第 1 层。草系统挂在 <span class="inline-code">GrassSstemy</span> 上，相机用 <span class="inline-code">CameraB</span>，地形指向这块 <span class="inline-code">Terrain (1)</span>，角色是 <span class="inline-code">Player_Render_B</span>。这几个引用一接上，tile 就跟着相机走、遮罩就按地形采样、推挤就跟着角色。</p>
-      <p>系统放在 <span class="inline-code">LateUpdate</span> 的最后（执行顺序 10000）。第三人称相机在普通 <span class="inline-code">LateUpdate</span> 里更新，草必须等它更新完再选 tile，否则用的永远是上一帧的相机位姿，转视角时屏幕边缘会闪一下草。</p>
+      <p>World_B 里这块草地是独立地形：50 米见方，两层地表，草层用索引 1（第二个 layer）。草系统挂在 <span class="inline-code">GrassSstemy</span> 上，相机用 <span class="inline-code">CameraB</span>，地形指向 <span class="inline-code">Terrain (1)</span>，角色 <span class="inline-code">Player_Render_B</span> 上的 <span class="inline-code">GetPlayerPos01</span> 把位置报给草系统（按类型查找，不是序列化引用）。这几个引用一接上，tile 跟着相机走、遮罩按地形采样、推挤跟着角色。</p>
+      <p>系统放在 <span class="inline-code">LateUpdate</span> 的最后（执行顺序 10000）。第三人称相机在普通 <span class="inline-code">LateUpdate</span> 里更新，草必须等它更新完再选 tile，否则用的是上一帧的相机位姿，转视角时屏幕边缘会闪一下草。</p>
     </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 760 310" role="img" aria-label="World_B 中 GrassSstemy 与相机、地形、角色、compute 和 shader 的引用关系">
+        <defs>
+          <marker id="world-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C08A5E"/></marker>
+        </defs>
+        <rect x="30" y="46" width="150" height="44" rx="8" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="105" y="66" fill="rgba(255,255,255,.72)" font-size="11" text-anchor="middle">CameraB</text>
+        <text x="105" y="81" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">tile + 视锥</text>
+
+        <rect x="30" y="124" width="150" height="44" rx="8" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="105" y="144" fill="rgba(255,255,255,.72)" font-size="11" text-anchor="middle">Terrain (1)</text>
+        <text x="105" y="159" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">高度 + 遮罩 index 1</text>
+
+        <rect x="30" y="202" width="150" height="44" rx="8" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="105" y="222" fill="rgba(255,255,255,.72)" font-size="11" text-anchor="middle">Player_Render_B</text>
+        <text x="105" y="237" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">GetPlayerPos01</text>
+
+        <rect x="280" y="112" width="190" height="70" rx="10" fill="#101816" stroke="rgba(192,138,94,.40)"/>
+        <text x="375" y="138" fill="#C08A5E" font-size="11" text-anchor="middle">GrassSstemy · g2</text>
+        <text x="375" y="156" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">LateUpdate · order 10000</text>
+
+        <rect x="570" y="68" width="160" height="44" rx="8" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="650" y="88" fill="rgba(255,255,255,.72)" font-size="11" text-anchor="middle">1.compute</text>
+        <text x="650" y="103" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">Dispatch(0) / tile</text>
+
+        <rect x="570" y="146" width="160" height="44" rx="8" fill="#101816" stroke="rgba(255,255,255,.10)"/>
+        <text x="650" y="166" fill="rgba(255,255,255,.72)" font-size="11" text-anchor="middle">1.shader</text>
+        <text x="650" y="181" fill="rgba(255,255,255,.30)" font-size="9" text-anchor="middle">DrawProceduralIndirect</text>
+
+        <g stroke="#C08A5E" stroke-width="1.4" marker-end="url(#world-arrow)">
+          <line x1="180" y1="68" x2="272" y2="128"/>
+          <line x1="180" y1="146" x2="272" y2="146"/>
+          <line x1="180" y1="224" x2="272" y2="166"/>
+          <line x1="470" y1="132" x2="562" y2="90"/>
+          <line x1="470" y1="162" x2="562" y2="168"/>
+        </g>
+        <g fill="rgba(255,255,255,.42)" font-size="8.5">
+          <text x="202" y="78">cam</text><text x="202" y="136">terrain</text><text x="202" y="216">push</text><text x="500" y="104">参数</text><text x="500" y="184">绘制</text>
+        </g>
+        <text x="280" y="238" fill="rgba(255,255,255,.28)" font-size="9">引用关系来自 World_B 场景文件；结构示意，不是 Inspector 截图。</text>
+      </svg>
+      <figcaption>World_B 的实际接线：相机、地形、角色三个输入进 g2，再由 g2 发 dispatch 和间接绘制。没有 additionalTerrains；草层只指向这一块 Terrain (1)。</figcaption>
+    </figure>
 
     <div class="wires">
       <div class="wire"><div class="k">相机</div><div class="v"><code>CameraB</code> → g2.cam；tile 的选择和视锥剔除都用它</div></div>
       <div class="wire"><div class="k">地形</div><div class="v"><code>Terrain (1)</code> → g2.terrain；高度图和 splat 遮罩都从这里取</div></div>
-      <div class="wire"><div class="k">遮罩</div><div class="v">草层在地形 Layers 的第 <code>1</code> 位；采样 G 通道，权重 ≥ 0.5 才长草</div></div>
-      <div class="wire"><div class="k">推挤</div><div class="v"><code>Player_Render_B</code> 的 <code>GrassCollider01</code>（半径 1.7，中心抬高 0.7）</div></div>
+      <div class="wire"><div class="k">遮罩</div><div class="v">草层在地形 Layers 的索引 <code>1</code>（第二个 layer）；采样 G 通道，权重 ≥ 0.5 才长草</div></div>
+      <div class="wire"><div class="k">推挤</div><div class="v"><code>Player_Render_B</code> 的 <code>GrassCollider01</code>（半径 1.7，中心抬高 0.7；乘数 0.84 → 有效 1.43）</div></div>
       <div class="wire"><div class="k">执行顺序</div><div class="v"><code>[DefaultExecutionOrder(10000)]</code> 的 LateUpdate：选 tile → 传参数 → 绘制</div></div>
     </div>
 
     <figure class="shot">
-      <img src="assets/grass/world.jpg" alt="World_B 中角色与草地的关系" width="1800" height="1013" loading="lazy">
+      <img src="assets/grass/world.jpg" alt="World_B 中角色与草地的关系" width="1800" height="1012" loading="lazy">
       <figcaption>World_B 的草地和角色。树影横穿画面，草在亮部和暗部里是两种绿；这块地没有单独做一套材质。</figcaption>
     </figure>
 
@@ -583,29 +928,29 @@ curvedNorm.z += side * _NormalOffsetStrength;   <span class="c">// 把扁条带�
 <!-- 09 总结 -->
 <section id="summary" class="sec border-t border-white/[0.05]">
   <div class="read">
-    <p class="text-[11px] tracking-[0.3em] text-accent num">09 / 总结</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">这片草的预算</h2>
+    <p class="text-[11px] tracking-[0.3em] text-accent num">09 / 规格</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">技术规格与限制</h2>
     <div class="prose-c">
-      <p>这套草没有“草 LOD 模型”，LOD 改的是每个 tile 的生成分辨率；也没有把草叶摆进场景，密度来自 compute 的 Append 计数。下面这些数字来自 World_B 的场景实例、材质和捕获报告，不是示意值。</p>
+      <p>这套草没有“草 LOD 模型”，LOD 改的是每个 tile 的生成分辨率；也没有把草叶摆进场景，密度来自 compute 的 Append 计数。下面这些数字来自 World_B 的场景实例和材质；可见 tile 数来自已有捕获报告，不是示意值。</p>
     </div>
 
     <div class="spec">
-      <div class="spec-row"><b>地形 / tile</b><span>50×50 米；5×5 块，10 米/块；<code>tileResolution 128</code>，<code>tileMax 25</code>，窗口半径 <code>35</code> 米</span></div>
-      <div class="spec-row"><b>LOD</b><span>分界 <code>12 / 20</code> 米；分辨率 <code>1 / 0.5 / 0.25</code>；过渡 <code>5</code> 米，滞回 <code>3</code> 米</span></div>
+      <div class="spec-row"><b>地形 / tile</b><span>50×50 米；5×5 块，10 米/块；<code>tileResolution 128</code>，<code>tileMax 25</code>，窗口 <code>±35</code> 米（本场景覆盖全图，上限不触发）</span></div>
+      <div class="spec-row"><b>LOD</b><span>分界 <code>12 / 20</code> 米；分辨率 <code>1 / 0.5 / 0.25</code>；硬切换，滞回 <code>3</code> 米；外圈淡出 <code>30–35</code> 米</span></div>
       <div class="spec-row"><b>抽稀</b><span>距离 <code>12→35</code> 米，最低保留 <code>0.35</code>；视锥在裁剪空间剔除</span></div>
-      <div class="spec-row"><b>草簇</b><span>Voronoi <code>512²</code>，100 个 cell，<code>clumpScale 0.2</code>；4 个类型槽位，<code>clumpParameters</code> 只有 1 组</span></div>
+      <div class="spec-row"><b>草簇</b><span>Voronoi <code>512²</code>，材质参数 100（实际 99 个种子点），<code>clumpScale 0.2</code>；4 个类型 id，<code>clumpParameters</code> 只有 1 组</span></div>
       <div class="spec-row"><b>风</b><span><code>scale 0.01</code>，<code>speed 0.02</code>，<code>strength 0.5</code>，<code>rotate 0.387</code></span></div>
-      <div class="spec-row"><b>推挤</b><span>半径 <code>1.7</code> 米，中心抬高 <code>0.7</code>；默认 <code>pushStrengthMultiplier 0.84</code></span></div>
+      <div class="spec-row"><b>推挤</b><span>碰撞半径 <code>1.7</code> 米，中心抬高 <code>0.7</code>；乘数 <code>0.84</code> → 有效半径约 <code>1.43</code> 米；页面图 1.0 → 1.7 米</span></div>
       <div class="spec-row"><b>叶片</b><span>每条记录 19 个 float；<code>Taper 0.81</code>，<code>NormalOffset 0.5</code>，材质 <code>Cull Off</code></span></div>
       <div class="spec-row"><b>绘制</b><span><code>AppendStructuredBuffer</code> + <code>CopyCount</code> + <code>DrawProceduralIndirect</code>，CPU 不回读叶片数量</span></div>
     </div>
 
     <div class="note">
-      <b>没做的部分：</b>草没有 shadow caster，不投阴影，只收主光；叶片是扁平条带（材质 <code>Cull Off</code>，两面都渲染），正上方俯视仍接近一条线；遮罩是按 0.5 硬切，没有软边；tile 窗口是方的，斜视角四角会比屏幕多算一点；交互只有实时推挤，没有踩倒后的恢复状态；风 GIF 首尾不严格循环。
+      <b>没做的部分：</b>草没有 shadow caster，不投阴影，只收主光；叶片是扁平条带（材质 <code>Cull Off</code>，两面都渲染），正上方俯视仍接近一条线；遮罩是按 0.5 硬切，没有软边；LOD 在 12/20 米硬切，没有密度交叉淡出；窗口在本场景覆盖全图，25 块上限不触发；交互只有实时推挤，没有踩倒后的恢复状态；风 GIF 首尾不严格循环；法线偏移只在默认日光下拍了对比，没有低角度侧光版。tile 的运行时证据仍是 debug 线框，树影和草色会干扰，页面用结构示意图补足，不等于逐帧调试视图。
     </div>
 
     <p class="source">
-      代码与参数：<code>Assets/G-T/Grass/Scripts/g2.cs</code>、<code>Scripts/GetPlayerPos01.cs</code>、<code>Scripts/GrassCollider01.cs</code>、<code>Compute/1.compute</code>、<code>Shaders/1.shader</code>、<code>Materials/1.mat</code>。场景：<code>Assets/Scenes/World_B.unity</code> 的 <code>GrassSstemy</code>。捕获数据：<code>Shots/GrassShowcase/report.json</code>、<code>config.json</code>。画面：<code>assets/grass</code>。
+      代码与参数：<code>Assets/G-T/Grass/Scripts/g2.cs</code>、<code>Scripts/GetPlayerPos01.cs</code>、<code>Scripts/GrassCollider01.cs</code>、<code>Compute/1.compute</code>、<code>Shaders/1.shader</code>、<code>Materials/1 1.mat</code>。场景：<code>Assets/Scenes/World_B.unity</code> 的 <code>GrassSstemy</code>。捕获数据：<code>Shots/GrassShowcase/report.json</code>、<code>config.json</code>（report 里的 material 行是旧值，材质以场景实际引用的 <code>1 1.mat</code> 为准）。P0 补拍：<code>Presentation/CAPTURE_REPORTS/p0_capture_report.json</code>；新交互 GIF：<code>interaction_capture_report.json</code>。画面：<code>assets/grass</code>。
     </p>
   </div>
 </section>

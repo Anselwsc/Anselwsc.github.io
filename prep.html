@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>瓷语行者 · 前期准备 — 黎安节</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ["'Noto Sans SC'","'PingFang SC'","'HarmonyOS Sans SC'","'Microsoft YaHei'","system-ui","sans-serif"] },
+        colors: { ink: "#0b0f0d", accent: "#C08A5E" } } },
+    };
+  }
+</script>
+
+<style>
+  html, body { font-family:'Noto Sans SC','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif; background:#0b0f0d; overflow-x:clip; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .liquid-glass { background: rgba(255,255,255,.01); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 1px rgba(255,255,255,.1); }
+
+  #site-header { transition: background .25s ease, border-color .25s ease; border-bottom: 1px solid transparent; }
+  #site-header.is-scrolled { background: rgba(11,15,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.06); }
+  .no-sb { scrollbar-width: none; }
+  .no-sb::-webkit-scrollbar { display: none; }
+
+  .read { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  @media (min-width: 640px) { .read { padding-left: 32px; padding-right: 32px; } }
+  .sec { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 116px; }
+  @media (min-width: 640px) { .sec { padding-top: 96px; padding-bottom: 96px; } }
+  @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
+  .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
+  .read > .prose-c:first-of-type > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+
+  figure.shot { margin:0; }
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#14181a; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+  .fig-note { color: rgba(192,138,94,.75); }
+
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .two figure.shot img { border-radius: 10px; }
+  @media (min-width: 640px) { .two { gap: 14px; } }
+
+  /* 大幅对比图：比正文栏宽，居中；figure.shot 的 margin:0 优先级更高，这里要压过它 */
+  figure.shot.wide-fig { width: min(58rem, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); }
+  @media (min-width: 640px) { figure.shot.wide-fig { width: min(58rem, calc(100vw - 64px)); } }
+
+  /* 待补素材 */
+  .todo { margin-top: 26px; border: 1px dashed rgba(192,138,94,.4); border-radius: 10px; padding: 16px 16px 17px; background: rgba(192,138,94,.035); }
+  .todo .tag { display:block; font-size: 10px; letter-spacing: .22em; color: #C08A5E; margin-bottom: 7px; }
+  .todo p { margin: 0; font-size: 12.5px; line-height: 1.95; color: rgba(255,255,255,.5); }
+
+  /* 骨骼示意 */
+  .rig-box { margin-top: 26px; display:flex; align-items:center; gap: 22px; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 18px 20px; background: rgba(255,255,255,.015); }
+  .rig-box svg { flex:none; }
+  .rig-box p { margin:0; font-size: 12.5px; line-height: 1.95; color: rgba(255,255,255,.45); }
+
+  .end-link { display:inline-flex; align-items:center; gap: 8px; margin-top: 28px; font-size: 13px; letter-spacing: .06em; color: rgba(192,138,94,.95); }
+  .end-link:hover { color: #d9a172; }
+
+  .gaps { list-style:none; margin: 24px 0 0; padding: 0; }
+  .gaps li { font-size: 14.5px; line-height: 2; color: rgba(255,255,255,.55); padding: 12px 0; border-top: 1px solid rgba(255,255,255,.05); }
+  .gaps li b { font-weight: 500; color: rgba(255,255,255,.82); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #lightbox.on { display: flex; }
+  #lightbox img { max-width: min(1600px, 94vw); max-height: 80vh; width: auto; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #lightbox .lb-cap { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(820px, 90vw); text-align: center; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.5); }
+  #lightbox .lb-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,20,.82); color: rgba(255,255,255,.8); font-size: 16px; cursor: pointer; }
+  #lightbox .lb-close:hover { background: rgba(30,38,35,.95); color: #fff; }
+
+  #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
+</style>
+</head>
+<body class="text-white/80 antialiased">
+<div aria-hidden="true" class="fixed inset-x-0 top-0 h-24 z-30 pointer-events-none bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
+  <div class="flex items-center justify-between gap-6">
+    <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
+    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#concept" class="hover:text-white transition-colors">概念设计</a>
+      <a href="#model" class="hover:text-white transition-colors">模型整理</a>
+      <a href="#rigmat" class="hover:text-white transition-colors">骨骼与材质</a>
+      <a href="#engine" class="hover:text-white transition-colors">Unity 接入</a>
+    </nav>
+    <a href="index.html#prep" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
+  </div>
+  <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#concept" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">概念设计</a>
+    <a href="#model" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">模型整理</a>
+    <a href="#rigmat" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">骨骼与材质</a>
+    <a href="#engine" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">Unity 接入</a>
+  </nav>
+</header>
+<div id="read-progress" aria-hidden="true"></div>
+
+<main>
+<!-- Hero -->
+<section class="relative overflow-hidden bg-ink">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 md:px-12 pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-7">
+        <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 前期准备</p>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-[0.03em] leading-[1.22]">瓷语行者</h1>
+        <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Pre-production · Blender · Substance Painter · Unity URP</p>
+        <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
+          瓷语行者是瓷器世界里的少女探索者。这一页记录她从 AI 概念、毛坯网格到 Unity 实时角色的完整制作过程，也标出没做的部分。
+        </p>
+        <p class="mt-5 text-[10px] tracking-[0.12em] text-white/25">图片可点击查看大图</p>
+      </div>
+
+      <figure class="shot lg:col-span-5 justify-self-center lg:justify-self-end w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[300px]">
+        <img src="assets/npr/steps/11.jpg" alt="瓷语行者在 Unity URP 中的最终角色" width="620" height="1440">
+        <figcaption>Unity URP 实时渲染。完整过程见下方四个阶段。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 阶段 01 概念设计 -->
+<section id="concept" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">阶段 01</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">概念设计</h2>
+    <div class="prose-c">
+      <p>环境先定三件体量不同的物件：横向的拱桥、竖向的三层塔楼、圆鼓形的茶碗屋。轮廓各不相同，但都用了卷草檐角、青花缠枝纹、缺角的砖石和缝里的苔藓——共同细节负责统一，体量差异负责区分。</p>
+    </div>
+
+    <figure class="shot wide-fig mt-8">
+      <img src="assets/prep/world-bridge.jpg" alt="青花瓷拱桥" width="1500" height="413" loading="lazy">
+      <figcaption>瓷桥。青花画在石缝和栏板上，苔藓和碎石吃掉一部分桥基。<span class="fig-note">AI 生成，仅作发散</span></figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>主角的配色和世界相反。环境是冷白和青蓝，她身上六成是陶土橙；在冷色建筑前，暖色主体能保持清晰的轮廓识别。亚麻米白占三成，做内衬和披风；青瓷绿只占一成，落在腰带纹样、护腕滚边和钥匙柄上，用来把角色接回青瓷世界。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/prep/sheet.jpg" alt="瓷语行者角色设计总览，包含配色、造型语言和三视图" width="1100" height="1222" loading="lazy">
+      <figcaption>设定总览。配色比例、造型语言、线条比例和三视图都在这里；后面建模、减面和贴图都以这张图为参照。<span class="fig-note">AI 生成</span></figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>服装的线条也来自瓷器。披肩的喇叭口取自瓷瓶口沿的翻折，灯笼裤上宽下收对应瓶腹，短靴的靴口延续同一套器口曲线；腰带露出一小段腰部，在上下两段体量之间留出空隙。形状不完全相同，但线条的来源一致。</p>
+      <p>设定稿把形状比例定成曲线七成、直线两成、尖角一成。减面时按这个比例保留圆角和锐角，模型不会被减成同一种圆钝轮廓。配色一共出了五个方案，最后留 A；另外四个把主色换成冷色，角色放进青花背景里会失去轮廓。</p>
+      <p>钥匙不承担功能，只承担识别。齿形做鹤嘴，锁扣做缠枝纹，和腰带纹样同源。</p>
+    </div>
+
+    <div class="prose-c">
+      <p>概念图有透视和光影，不能直接照着建模。定稿把它转成无光、正投影的三视图，用来对比例和轮廓。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/prep/turnaround.jpg" alt="AI 生成的角色正面、侧面、背面三视图" width="1280" height="1088" loading="lazy">
+      <figcaption>AI 出的三视图。脚是赤的，披风背面还没画，后面再补。<span class="fig-note">AI 生成</span></figcaption>
+    </figure>
+
+    <div class="two">
+      <figure class="shot">
+        <img src="assets/prep/cape-front.jpg" alt="只有正面的披风，背面是空的" width="1200" height="675" loading="lazy">
+      </figure>
+      <figure class="shot">
+        <img src="assets/prep/cape-both.jpg" alt="补完背面之后的披风正反面" width="1200" height="675" loading="lazy">
+      </figure>
+    </div>
+    <p class="mt-3 text-[11px] leading-[1.8] text-white/35">披风正面原本有，背面是空的（左）。用图生图补了一次，正反都有之后才够拿去对图（右）。</p>
+
+    <p class="mt-10 border-l border-accent/40 pl-4 text-sm leading-[1.95] text-white/60">
+      AI 的工作范围包括：概念、配色探索、三视图、用图生图补披风背面，以及最后出一个初始网格。毛坯到手之后，拆件、拓扑、UV、贴图和绑定都是手工完成的。
+    </p>
+  </div>
+</section>
+
+<!-- 阶段 02 模型整理 -->
+<section id="model" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">阶段 02</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">模型整理</h2>
+    <div class="prose-c">
+      <p>这一阶段全部手工：把 AI 毛坯拆件、改比例、补环线、减面、重排 UV。图生 3D 给的是一个穿好衣服的整块网格：面数几十万，布线是均匀三角面，UV 是自动拆的碎片，头和手还被插画透视放大。均匀三角面没有环线，关节一弯，肘部就塌成平面；UV 碎片会让同一块布两边精度不一致；头和手偏大，整体比例也对不上三视图。</p>
+      <p>第一件事是拆件。衣服、腰带、靴子和身体粘在一起，分不了材质，也刷不了权重；拆成独立物体后才能继续。</p>
+      <p>然后是比例。把正、侧、背三张图贴成背景板，让头顶对上参考线、脚落在同一条地平线上，原网格整体缩一圈。肩、肘、腕、腰、膝补环线；没有环线，胳膊一弯，肘部那块就塌成平的。极点收在脸侧面、腋下、大腿内侧这些看不见的地方。</p>
+      <p>面数从几十万降到四万上下。减面先减看不见的：衣服内侧、口腔、鞋底；脸和手不能按同样的比例减。</p>
+      <p>这些 UV 碎片接缝乱、密度也不均，画贴图时同一块布两边精度能差一截。重排按皮肤、布料、皮革、金属分块，每块像素密度对齐，接缝尽量藏在内侧和遮挡处。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/prep/blender-ref.jpg" alt="Blender 里三视图当背景板，网格摆在中间对比例" width="991" height="1083" loading="lazy">
+      <figcaption>三视图贴成背景板，网格摆在中间，三个角度同时看。头顶对参考线、脚落在同一条地平线上。</figcaption>
+    </figure>
+
+    <div class="todo">
+      <span class="tag">待补素材 · 修复前后对比</span>
+      <p>这里还缺 AI 原始网格和修复后网格的同机位正交线框，以及肩、肘、膝的拓扑特写和 UV 展开图。两张线框凑齐后，这一节会换成分割对比：左手毛坯，右手成品。现在这张 Blender 视口图只能说明对图方式，不能代替前后对比。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 阶段 03 骨骼与材质 -->
+<section id="rigmat" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">阶段 03</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">骨骼与材质</h2>
+    <div class="prose-c">
+      <p>骨架按标准人形排，蒙皮用自动权重打底，关节处手工修。这一阶段只做到能摆姿势、能看形变的程度——没有 IK，没有表情控制器，披风也没有骨骼链。</p>
+    </div>
+
+    <div class="rig-box">
+      <svg viewBox="0 0 92 168" width="86" height="157" fill="none" stroke="#C08A5E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="人形骨骼链路示意">
+        <circle cx="46" cy="17" r="9"/>
+        <path d="M46 26 V78"/>
+        <path d="M23 40 H69"/>
+        <path d="M23 40 L14 68 L9 96"/>
+        <path d="M69 40 L78 68 L83 96"/>
+        <path d="M46 78 L29 116 L25 150"/>
+        <path d="M46 78 L63 116 L67 150"/>
+        <circle cx="23" cy="40" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="69" cy="40" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="14" cy="68" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="78" cy="68" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="46" cy="78" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="29" cy="116" r="3" fill="#C08A5E" stroke="none"/>
+        <circle cx="63" cy="116" r="3" fill="#C08A5E" stroke="none"/>
+      </svg>
+      <p>骨骼链路示意，不是截图。肩、肘、腕、髋、膝要补环线、修权重，是这套骨架里花时间最多的几处。</p>
+    </div>
+
+    <div class="todo">
+      <span class="tag">待补素材 · 权重与姿态</span>
+      <p>需要权重绘制截图，以及肩、肘、腕、腰、膝几处摆姿势后的形变截图。这两组图是“能绑定”的直接证据，目前只有骨骼链路示意。</p>
+    </div>
+
+    <div class="prose-c">
+      <p>材质拆成六套：皮肤、头发、眼睛、布料、皮革、金属。代价是材质球和 Draw Call 变多，好处是每套能接自己的 shader——脸要 SDF 阴影，布料要 Ramp 二分，眼睛要视差和高光，塞进一个材质里做不到。</p>
+    </div>
+
+    <figure class="shot mt-8">
+      <img src="assets/prep/head.jpg" alt="头部材质预览，皮肤与头发分层，眼球仍是占位白球" width="1500" height="753" loading="lazy">
+      <figcaption>头部材质。皮肤、头发、眼睛三套已经分开；眼睛位置还是占位的白球，眼球模型和 shader 是在引擎里换上去的。</figcaption>
+    </figure>
+
+    <div class="prose-c">
+      <p>卡通材质有个反直觉的地方：贴图越密，打光之后越脏。NPR 的光照是二分的，亮面一整块、暗面一整块，中间只留一条很窄的过渡。这种光会把高频细节放大成噪点，所以织纹、划痕、磨损的密度和对比度都压着画，让细节退到光照后面。</p>
+      <p>法线推到刚好看得见就停。停的位置是试出来的，再往上推，暗部会先变成一片麻点。</p>
+    </div>
+
+    <div class="two">
+      <figure class="shot">
+        <img src="assets/prep/detail-pants.jpg" alt="灯笼裤的织纹和下摆刺绣" width="1500" height="736" loading="lazy">
+        <figcaption>灯笼裤。织纹是两层高频噪声叠出来的经纬，下摆刺绣只做了很浅的凸起。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/prep/detail-belt.jpg" alt="腰带的皮革和青花扣饰" width="1500" height="739" loading="lazy">
+        <figcaption>腰带。磨损跟着扣眼和折弯走，其余地方接近干净——皮革做旧最容易犯的错是全场均匀。</figcaption>
+      </figure>
+    </div>
+
+    <div class="two">
+      <figure class="shot">
+        <img src="assets/prep/detail-bracer.jpg" alt="布和皮革两层的护腕" width="1500" height="725" loading="lazy">
+        <figcaption>护腕。布面印青花，皮革压在上面，两层分开画。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/prep/detail-cape.jpg" alt="披风的滚边和蓝绣" width="1500" height="749" loading="lazy">
+        <figcaption>披风。滚边跟着边缘走，蓝绣是贴上去的，两条线分开画。</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-c">
+      <p>护腕是布加皮革两层，分开画的好处是进引擎能拆成两个材质，不用一张图硬扛两种粗糙度。披风的滚边和蓝绣也是两条线分开画，改一边不牵动另一边。</p>
+      <p>导出按通道拆：颜色走 sRGB，粗糙度、金属度、法线这类数据贴图按线性放进引擎。颜色空间搞反的话整张图会整体发灰，从截图里很难一眼看出来，排查起来很费劲。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 阶段 04 Unity 引擎接入 -->
+<section id="engine" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">阶段 04</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Unity 引擎接入</h2>
+    <div class="prose-c">
+      <p>在 Unity 里，六套材质分别挂到对应部件；Blender 里占位的白球换成眼球模型和视差加高光的 shader。角色放进 NPR 棚拍场景后，检查六套材质、眼球替换和光照是否都正常显示——这三项都通过，才算完成 URP 接入。</p>
+    </div>
+
+    <figure class="shot wide-fig mt-8">
+      <img src="assets/npr/npr-card-hd.jpg" width="2560" height="1440" loading="lazy"
+           alt="瓷语行者在 Unity URP 场景中的最终展示">
+      <figcaption>Unity URP 中的最终角色。棚拍灯光和 shader 参数在 NPR 案例里有完整拆解。</figcaption>
+    </figure>
+
+    <div class="todo">
+      <span class="tag">待补素材 · 材质与 Shader</span>
+      <p>Unity 里的六套材质面板、URP shader 参数和眼球 shader 的挂载状态还缺截图。现在这一节只有最终渲染图，能证明结果，不能逐套说明接入过程。</p>
+    </div>
+
+    <a href="npr.html" class="end-link">相关案例：NPR 角色 <span class="text-accent">→</span></a>
+  </div>
+</section>
+
+<!-- 没做的部分 -->
+<section id="gaps" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">边界</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">没做的部分</h2>
+
+    <ul class="gaps">
+      <li><b>动画和绑定控制器。</b>骨骼只到能摆姿势的程度，没有 IK，没有表情控制。</li>
+      <li><b>披风的物理。</b>现在是硬网格，动起来会穿腿。</li>
+      <li><b>LOD 和碰撞体。</b>这里只做了渲染要用的资产，LOD 和碰撞体没有做。</li>
+    </ul>
+
+    <div class="prose-c">
+      <p>另外，这份资产没有做版本管理，改图基本是覆盖式的，早期的几版网格已经找不回来了——第二阶段缺的 AI 原始网格线框图，就是因为这个才补不出来。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="lightbox" aria-hidden="true" aria-label="查看大图">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<footer class="px-5 sm:px-8 md:px-12 py-10 border-t border-white/5">
+  <div class="mx-auto max-w-[46rem] flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/35">
+    <div>
+      <p class="text-sm font-medium text-white/70">黎安节</p>
+      <p class="mt-1">技术美术 · Unity URP</p>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="index.html#prep" class="hover:text-white/70 transition-colors">返回作品集</a>
+      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var closeLb = function () {
+    lb.classList.remove('on');
+    lb.removeAttribute('role');
+    lb.removeAttribute('aria-modal');
+    lb.setAttribute('aria-hidden', 'true');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  var openLb = function (img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('on');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  document.querySelectorAll('figure.shot img').forEach(function (img) {
+    img.title = '点击查看大图';
+    img.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('pe-on')) return;
+      e.preventDefault();
+      openLb(img);
+    });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+  });
+
+  var progress = document.getElementById('read-progress');
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = pct + '%';
+  };
+
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(header.querySelectorAll('nav a'));
+  var secs = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && secs.indexOf(el) === -1) secs.push(el);
+  });
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle('text-white', a.getAttribute('href') === '#' + id);
+    });
+  };
+  var updateActive = function () {
+    var y = window.scrollY + 150;
+    var current = null;
+    var best = -Infinity;
+    secs.forEach(function (s) {
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best) { best = top; current = s; }
+    });
+    if (current) setActive(current.id);
+    else links.forEach(function (a) { a.classList.remove('text-white'); });
+  };
+  var onScroll = function () {
+    header.classList.toggle('is-scrolled', window.scrollY > 32);
+    updateActive();
+    updateProgress();
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>
+</body>
+</html>
