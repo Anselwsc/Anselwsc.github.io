@@ -64,7 +64,7 @@
 
   #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
 
-  .media-wide { max-width: 72rem; margin: 34px auto 0; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  .media-wide { max-width: 46rem; margin: 34px auto 0; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
   @media (min-width: 640px) { .media-wide { padding-left: 32px; padding-right: 32px; } }
   .media-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
   @media (min-width: 768px) { .media-grid { grid-template-columns: 1fr 1fr; } }
@@ -127,8 +127,7 @@
 <section id="loop" class="sec">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">00</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Day &amp; Night Overview</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">一整天</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">昼夜总览</h2>
     <div class="prose-c">
       <p>首屏是一段 12 秒的加速循环。天空、太阳、月亮、星空、两层云和主光由同一条时间轴带着走：颜色、日月方向和云的受光在 4.08 秒的片段里循环，运行时降速到约 68 秒一天。</p>
       <p>日出时长影铺地，云的受光面偏暖；正午天空上层转蓝、影子收短；黄昏地平线被太阳染色；夜间主光切到冷色月光，银河和星点出现。下面按天空、云、日月、时间轴和主光拆开。</p>
@@ -146,12 +145,11 @@
 <section id="sky" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Procedural Sky</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">程序化天空</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">程序化天空</h2>
     <div class="prose-c">
       <p>天空由一个单 Pass 的 unlit shader 直接输出：四色渐变、太阳圆盘与光晕、月亮贴图、星空和银河。没有 Cubemap，也没有物理大气。</p>
 
-      <div class="subhead"><span class="tag">A</span><h3>Sky Gradient &amp; Atmosphere</h3></div>
+      <div class="subhead"><span class="tag">A</span><h3>天空渐变与大气</h3></div>
       <p>底色由四个颜色插值：高空和地平线各一组，每组再分近太阳和远太阳。垂直方向用一张 <code>1024×2</code> 的 irradiance 查找表控制过渡，R 通道管天光梯度，G 通道管太阳周围的环形亮带。</p>
     </div>
   </div>
@@ -171,7 +169,7 @@
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">B</span><h3>Sun Disk &amp; Halo</h3></div>
+      <div class="subhead"><span class="tag">B</span><h3>太阳圆盘与光晕</h3></div>
       <p>天空里的太阳不是场景中的网格模型，而是 shader 沿天空方向画出的圆盘：<code>_SunRadius</code> 和内外边界控制大小与硬边，<code>_sun_disk_power_999</code> 用 <code>1 / 0.1 / 0.01</code> 三个指数把同一遮罩叠成芯、晕和散射，<code>_SunAdditionIntensity</code> 控制地平线附近的暖色带。</p>
     </div>
 
@@ -195,7 +193,7 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">C</span><h3>Moon</h3></div>
+      <div class="subhead"><span class="tag">C</span><h3>月亮</h3></div>
       <p>月亮是一张 <code>512×512</code> 贴图，按月亮 Transform 的本地空间 UV 贴在天空盒上，<code>_MoonRadius</code> 和 <code>_MoonMaskRadius</code> 控制大小与遮罩。它只有圆盘和散射光，没有月相或表面光照。</p>
     </div>
   </div>
@@ -209,7 +207,7 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">D</span><h3>Stars</h3></div>
+      <div class="subhead"><span class="tag">D</span><h3>星空</h3></div>
       <p>星星由 <code>2048×2048</code> 的点阵图、两层滚动的噪声图和一张 <code>16×1</code> 的颜色 LUT 组成；高度越低亮度越低，噪声 UV 缓慢移动形成闪烁。它是贴图组合，不是逐颗生成的星表。</p>
     </div>
   </div>
@@ -230,12 +228,11 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 <section id="cloud" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Layered Cloud System</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">双层云</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">双层云</h2>
     <div class="prose-c">
       <p>云是两层独立的透明网格：近层是包住相机的穹顶，高层是远离地面的一组大平面。两层各自旋转、各自接收日月方向，材质共用同一个云 shader。</p>
 
-      <div class="subhead"><span class="tag">A</span><h3>Two Independent Layers</h3></div>
+      <div class="subhead"><span class="tag">A</span><h3>两层独立网格</h3></div>
       <p>近层 <code>cloud</code> 挂在 <code>cloud_pivot</code> 下，世界中心约 105 m，云片分布在相机上方和地平线；高层 <code>cloud2</code> 是独立根节点，节点高度约 434 m，由放大的平面组成。两层高度差约 330 m，近层覆盖相机周围和地平线，高层位于更高的天空区域。</p>
     </div>
   </div>
@@ -246,14 +243,14 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
       <figcaption>近层云效果：仰视时云片在相机上方展开，边缘保持透明</figcaption>
     </figure>
     <figure class="shot">
-      <img src="assets/daynight/v2/cloud_structure.png" alt="正交侧视下的两层云结构" width="1600" height="900" loading="lazy">
+      <img src="assets/daynight/v2/cloud_structure.png" alt="正交侧视下的两层云结构" width="1248" height="730" loading="lazy">
       <figcaption>正交侧视：近层（橙框）与高层（蓝框）的高度差约 330 m</figcaption>
     </figure>
   </div>
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">B</span><h3>Pivot &amp; Rotation</h3></div>
+      <div class="subhead"><span class="tag">B</span><h3>支点与旋转</h3></div>
       <p>近层绕 <code>cloud_pivot</code> 的 Y 轴以 0.7°/s 自转，高层绕自身中心以 0.91°/s 自转。Timeline 只写近层的 Y 浮动和两层的材质颜色；X/Z 位置曲线被移除，避免动画每帧把旋转重置。两层用的都是世界 Y 轴。</p>
     </div>
   </div>
@@ -271,7 +268,7 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">C</span><h3>Lighting Response</h3></div>
+      <div class="subhead"><span class="tag">C</span><h3>受光响应</h3></div>
       <p><code>DirectionToSkybox</code> 每帧把太阳和月亮方向写进两层云材质。云 shader 用像素世界方向与光方向的点积在近光/远光两组颜色之间插值，再用云图 R 通道混合；边缘光由 G 通道和同一个点积叠加。它不是法线光照，所以云没有明确的正面/背面，只有朝向太阳的一侧更亮。两层当前的 <code>_SunMoon</code> 都是 0，都使用太阳方向。</p>
     </div>
   </div>
@@ -294,12 +291,11 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 <section id="celestial" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Celestial Motion</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">日月运动</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">日月运动</h2>
     <div class="prose-c">
       <p>太阳和月亮是两个空物体 <code>SunDir</code> / <code>MoonDir</code>。它们的旋转写在 Timeline 的两条无限片段里，月亮相对太阳相差约 180°，所以一边升起时另一边落下。</p>
 
-      <div class="subhead"><span class="tag">A</span><h3>Sun &amp; Moon Movement</h3></div>
+      <div class="subhead"><span class="tag">A</span><h3>日月轨迹</h3></div>
       <p>太阳锚点主要绕 X 轴旋转，一个循环 4.0833 秒；运行时 Timeline 速度 0.06，约 68 秒一天。轨迹是固定曲线，没有经纬度、季节或真实天文计算。</p>
     </div>
   </div>
@@ -319,7 +315,7 @@ float3 _sun_disk = dot(min(1, pow(sunArea3, _sun_disk_power_999 * float3(1, 0.1,
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">B</span><h3>Direction Data</h3></div>
+      <div class="subhead"><span class="tag">B</span><h3>方向数据</h3></div>
       <p><code>DirectionToSkybox</code> 在每帧把 <code>-transform.forward</code> 归一化后写进天空材质和两层云材质，同时把月亮的 localToWorld 矩阵传给天空 shader，用于月亮贴图的本地空间采样。Transform 负责位置与旋转，shader 只拿到一个单位方向。</p>
     </div>
 
@@ -345,7 +341,7 @@ targetMaterialCloudTB.SetVector(sunDirectionPropertyName, sunDirection);</pre>
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">C</span><h3>Visual Result</h3></div>
+      <div class="subhead"><span class="tag">C</span><h3>画面结果</h3></div>
       <p>太阳圆盘、光晕、天空的近太阳染色、月亮位置和云的受光都读同一个方向。主光不在这一步处理，它由 <code>CelestialLighting</code> 在 LateUpdate 读取两个锚点的方向后单独计算。</p>
     </div>
   </div>
@@ -355,12 +351,11 @@ targetMaterialCloudTB.SetVector(sunDirectionPropertyName, sunDirection);</pre>
 <section id="timeline" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Timeline &amp; Time Control</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">时间轴</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">时间轴</h2>
     <div class="prose-c">
       <p>整条昼夜挂在 <code>controlling_Skybox</code> 的一个 PlayableDirector 上。片段长 4.0833 秒、循环播放，运行时由 <code>TimelineConfig</code> 把速度设为 0.06，所以一天约 68 秒。</p>
 
-      <div class="subhead"><span class="tag">A</span><h3>Timeline Structure</h3></div>
+      <div class="subhead"><span class="tag">A</span><h3>轨道结构</h3></div>
       <p>七条输出轨道：<code>Animation Track (1)</code> 绑 SunDir，<code>Animation Track (2)</code> 绑 MoonDir，两条 My Skybox Track 绑天空材质，<code>Animation Track</code> 绑近层云，<code>Animation Track (3)/(4)</code> 绑高层云。日月轨道是无限片段，天空轨道是一条全长片段加一条日出/日落覆盖片段。</p>
     </div>
   </div>
@@ -374,7 +369,7 @@ targetMaterialCloudTB.SetVector(sunDirectionPropertyName, sunDirection);</pre>
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">B</span><h3>Parameter Animation</h3></div>
+      <div class="subhead"><span class="tag">B</span><h3>参数动画</h3></div>
       <p>天空轨道上的 <code>MySkyboxAsset</code> 记录四段天空颜色、太阳追加色与强度、irradiance 范围、太阳圆盘参数、银河和星星强度。<code>MySkyboxBehaviour</code> 把片段局部时间归一化为 0–1，逐帧把曲线和渐变写进 skybox 材质；日出/日落的短片段只在各自区间覆盖同名属性。</p>
     </div>
 
@@ -392,18 +387,18 @@ foreach (var property in properties) {
 
   <div class="media-wide">
     <figure class="shot">
-      <img src="assets/daynight/v2/timeline_sun.png" alt="Timeline 中 SunDir 轨道的裁剪" width="1600" height="390" loading="lazy">
+      <img src="assets/daynight/v2/timeline_sun.png" alt="Timeline 中 SunDir 轨道的裁剪" width="1588" height="331" loading="lazy">
       <figcaption>SunDir 轨道：无限片段驱动太阳锚点的旋转关键帧</figcaption>
     </figure>
     <figure class="shot">
-      <img src="assets/daynight/v2/timeline_moon.png" alt="Timeline 中 MoonDir 轨道的裁剪" width="1600" height="390" loading="lazy">
+      <img src="assets/daynight/v2/timeline_moon.png" alt="Timeline 中 MoonDir 轨道的裁剪" width="1588" height="331" loading="lazy">
       <figcaption>MoonDir 轨道：与 SunDir 相位相差约 180°，夜间接管方向</figcaption>
     </figure>
   </div>
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">C</span><h3>Time Synchronization</h3></div>
+      <div class="subhead"><span class="tag">C</span><h3>时间同步</h3></div>
       <p>颜色、日月方向、云的颜色和近层云的 Y 浮动都由同一个 director 求值，所以不会出现天空已经入夜、太阳还停在高处的错位。主光不在这条时间轴上：<code>CelestialLighting</code> 在 LateUpdate 读取日月锚点的最终方向，再决定灯的朝向、颜色和强度。</p>
     </div>
   </div>
@@ -420,12 +415,11 @@ foreach (var property in properties) {
 <section id="light" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">Dynamic Lighting</h2>
-    <p class="mt-2 text-xs tracking-[0.14em] text-white/35">动态光照</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">动态光照</h2>
     <div class="prose-c">
       <p>场景里只有一盏 Directional Light。<code>CelestialLighting</code> 每帧比较太阳和月亮的高度得分，谁高跟谁；强度取两者较大的值，颜色按太阳高度在日出橙和常色之间插值。</p>
 
-      <div class="subhead"><span class="tag">A</span><h3>Single Directional Light</h3></div>
+      <div class="subhead"><span class="tag">A</span><h3>单盏平行光</h3></div>
       <p>没有独立的月灯，<code>Moon Light</code> 物体是关闭的。白天灯跟随 <code>SunDir</code>，夜间跟随 <code>MoonDir</code>；两者的方向来自 Timeline 写入的锚点，脚本只读，不写天空。</p>
     </div>
   </div>
@@ -445,7 +439,7 @@ foreach (var property in properties) {
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">B</span><h3>Color &amp; Intensity</h3></div>
+      <div class="subhead"><span class="tag">B</span><h3>颜色与强度</h3></div>
       <p>正午实测强度 0.91、颜色 (1.00, 0.96, 0.87)；日出和日落 0.70、(1.00, 0.56, 0.29)；夜间 0.30、(0.62, 0.74, 1.00)。太阳高度在 0–30° 之间时，颜色从 <code>sunHorizonColor</code> 平滑过渡回 <code>sunColor</code>。</p>
     </div>
 
@@ -471,7 +465,7 @@ _smoothedLightRot = Quaternion.Slerp(_smoothedLightRot, targetRot, rotT);</pre>
 
   <div class="read">
     <div class="prose-c">
-      <div class="subhead"><span class="tag">C</span><h3>Lighting Transition</h3></div>
+      <div class="subhead"><span class="tag">C</span><h3>换向过渡</h3></div>
       <p>日月换向时方向会翻约 180°，脚本用指数平滑把旋转摊开，影子扫过去而不是一帧翻面。主光保留 30°/20° 的最低高度角，避免掠射角下实时阴影抖动；强度有 0.002 下限，保证它始终是 URP 的主光。</p>
       <p>这层只驱动主光的旋转、颜色和强度，不改环境光、雾或材质。环境探针仍按天空盒采样，但运行时不会随天空更新，所以夜间地面不会像天空那样彻底变暗；这是当前系统的边界。</p>
     </div>
@@ -505,7 +499,7 @@ _smoothedLightRot = Quaternion.Slerp(_smoothedLightRot, targetRot, rotT);</pre>
     </div>
     <div class="flex items-center gap-6">
       <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
-      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+      <a href="mailto:1483873274@qq.com" class="hover:text-white/70 transition-colors">1483873274@qq.com</a>
     </div>
   </div>
 </footer>

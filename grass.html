@@ -56,6 +56,7 @@
 
   figure.shot { margin: 28px 0 0; }
   figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#111614; }
+  figure.shot video { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); background:#111614; }
   figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
   figure.shot.map img { background:#f4f1ea; }
 
@@ -441,8 +442,8 @@ resolution = Mathf.Max(4, Mathf.RoundToInt(tileResolution * scale));</pre>
     </div>
 
     <figure class="shot">
-      <img src="assets/grass/tiles-ortho.jpg" alt="俯视的 5×5 tile 网格" width="1800" height="1012" loading="lazy">
-      <figcaption>运行时 debug 线框的俯视图。25 个方块各 10 米；树影和草色会压住线框，所以这张只作为“确实按 5×5 切开”的旁证，切分关系以上面的示意图为准。</figcaption>
+      <video src="assets/grass/tile-dispatch.mp4" poster="assets/grass/tile-dispatch.jpg" muted loop playsinline preload="metadata" data-autoplay></video>
+      <figcaption>运行时录屏，13.6 秒循环，无声，上下分屏：上半 Scene View 里能看到 tile 的调试线框，下半 Game View 里角色走过 tile，草的边界是直的，窗口外没有叶片。切分编号以上面的示意图为准。</figcaption>
     </figure>
   </div>
 </section>
@@ -558,8 +559,8 @@ height *= fadeOut;  width *= fadeOut;</pre>
     </div>
 
     <figure class="shot">
-      <img src="assets/grass/far.jpg" alt="从北侧看草地的远近层次" width="1800" height="1012" loading="lazy">
-      <figcaption>从北侧看过去的远近层次，作为密度变化的氛围参考。它不能直接证明某一帧的 LOD 档位；可见 tile 数随相机位置变化，已有 report 的镜头里记录过 13–20 块。</figcaption>
+      <video src="assets/grass/lod-cull.mp4" poster="assets/grass/lod-cull.jpg" muted loop playsinline preload="metadata" data-autoplay></video>
+      <figcaption>运行时录屏，28.2 秒循环，无声，上下分屏：上半 Scene View 里亮的一块是当前可见的草，边界随相机收成扇形；下半 Game View 是同一时刻的画面，扇形外没有草。这段证明视锥外的点不 append，读不出每帧的 LOD 档位，档位见本节和工程节的参数。</figcaption>
     </figure>
 
     <div class="prose-c">
@@ -971,7 +972,7 @@ half4 frag(v2f i, bool isFrontFace : SV_IsFrontFace) : SV_Target {
     </div>
     <div class="flex items-center gap-6">
       <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
-      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+      <a href="mailto:1483873274@qq.com" class="hover:text-white/70 transition-colors">1483873274@qq.com</a>
     </div>
   </div>
 </footer>
@@ -1061,6 +1062,25 @@ half4 frag(v2f i, bool isFrontFace : SV_IsFrontFace) : SV_Target {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', updateProgress);
+</script>
+
+<script>
+  (function () {
+    var videos = document.querySelectorAll('video[data-autoplay]');
+    if (!videos.length) return;
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(function (v) { v.play().catch(function () {}); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) v.play().catch(function () {});
+        else v.pause();
+      });
+    }, { threshold: 0.3 });
+    videos.forEach(function (v) { io.observe(v); });
+  })();
 </script>
 
 </body>

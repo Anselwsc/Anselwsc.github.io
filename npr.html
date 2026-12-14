@@ -229,14 +229,6 @@
       <p><code>ramp-skin</code> 在材质里挂了，但 <code>body.shader</code> / <code>skin.shader</code> 都没有声明 <code>_RampMap</code>；这张 LUT 当前不参与皮肤计算。下面的皮肤代码也按实际的 N·L step 讲。</p>
     </div>
 
-    <div class="mat-map">
-      <div class="mat-row"><b>皮肤</b><span><code>M_Hero_body-up</code> / <code>M_Hero_feet</code> 走 <code>body.shader</code> / <code>skin.shader</code>；底色 <code>body-up_Base_color</code>；<code>ramp-skin</code> 见上，当前不采样。</span></div>
-      <div class="mat-row"><b>面部</b><span><code>M_Hero_head</code> 走 <code>face.shader</code>；底色 <code>head_Base_color</code>，AO <code>head_Mixed_AO</code>，阴影用 <code>FinalShadow.png</code>（SDF）。</span></div>
-      <div class="mat-row"><b>眼睛</b><span><code>M_Hero_eyes</code> 走 <code>Eyes.shader</code>；<code>Sclera_BC</code>（RGB）、<code>Iris03_BC</code>（R）、<code>mask</code>（R）、<code>H</code>（R）、<code>Iris_N</code>（法线）。</span></div>
-      <div class="mat-row"><b>头发</b><span><code>M_Hero_hair</code> 走 <code>pbr.shader</code>；<code>hair_Base_color</code> / <code>hair_Normal</code>；<code>_RampMap</code> 为空。</span></div>
-      <div class="mat-row"><b>布料 / 皮革</b><span>披风、钥匙、鞋、护腕共用 <code>未标题-1 1</code>；裤子用 <code>pants-ramp</code>；腰带用 <code>未标题-1</code>。同一套 shader，不是同一张曲线。</span></div>
-    </div>
-
     <div class="prose-c">
       <p>拍摄条件分两套。舞台图用多盏实时灯和场景内置雾；拆解图用一盏中性侧主光、平环境光、灰底，脸和眼睛换深一点的底。两组灯混着引用会对不上。Volume 是空的，没有 Bloom、DoF 和 ACES；雾来自场景的 RenderSettings，不是后处理。</p>
       <p>角色层用 Light Layer 把地面聚光摘掉。它只过滤光照累加，不改阴影投射；阴影要看 Renderer 的 ShadowCastingMode、光源阴影和阴影距离。这是两套设置：光对了，影子不一定对；排层的时候要分开看。</p>
@@ -707,7 +699,7 @@ positionCS.xy += offset;</pre>
     </div>
     <div class="flex items-center gap-6">
       <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
-      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+      <a href="mailto:1483873274@qq.com" class="hover:text-white/70 transition-colors">1483873274@qq.com</a>
     </div>
   </div>
 </footer>

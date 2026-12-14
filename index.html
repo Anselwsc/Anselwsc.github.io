@@ -200,11 +200,11 @@ const EFFECTS = [
     href: "crystal.html?v=1", image: "assets/crystal/hero-card.jpg",
     desc: "透光水晶：自发光给体色，背光穿过晶体，Blinn-Phong 高光提亮棱面。阴影投不投单独定，透明队列里自己补一层介质雾。",
     tags: ["透光", "高光", "自发光"] },
-  { id: 6, index: "06", title: "能量切换", en: "Energy Shield", tone: "a",
-    href: "transition.html?v=1", image: "assets/transition/hero-card.jpg",
-    video: "assets/transition/transition-loop.mp4",
-    desc: "两只相机同时渲染 A 和 B，后处理按场景深度和一颗球的位置决定每个像素显示谁。球从角色脚下长出来，扫过的地面换成 B，球面上再叠噪声能量带和边界接触光。",
-    tags: ["双世界", "后处理", "扫描"] },
+  { id: 6, index: "06", title: "世界切换", en: "World Transition", tone: "a",
+    href: "transition.html?v=1", image: "assets/transition/v2/transition-start.jpg",
+    video: "assets/transition/v2/hero-transition.mp4",
+    desc: "两个世界同时加载在同一坐标系，球心取 A 场景锚点，半径按世界空间距离替换画面；扫描结束整屏切到 B，角色换层、碰撞换到 B，A 卸载。",
+    tags: ["双世界", "球形边界", "角色转移"] },
   { id: 7, index: "07", title: "昼夜系统", en: "Day & Night", tone: "c",
     href: "daynight.html?v=1", image: "assets/daynight/v2/hero_sunrise.jpg",
     video: "assets/daynight/v2/full_cycle.mp4",
@@ -215,8 +215,9 @@ const EFFECTS = [
     desc: "50 米草地切成 5×5 的 tile，compute 按地形遮罩生成叶片，Voronoi 拉出草簇，视锥/距离剔除加三级 LOD，风和角色推挤都在 GPU 上算。World_B 的草地整块是草层，接 CameraB 和玩家脚边的 GrassCollider。",
     tags: ["Compute", "LOD", "推挤"] },
   { id: 9, index: "09", title: "体积雾", en: "Volumetric Fog", tone: "b", wide: true,
-    href: "fog.html?v=1", image: "assets/fog/hero-card.jpg",
-    desc: "World_A 的四层分区雾：远雾墙和贴地薄雾走闭式，体积步进采样主光阴影和局部灯，3D 噪声雾团加体积，最后 1/3 分辨率按深度重建。",
+    href: "fog.html?v=1", image: "assets/fog/overview-final-scene-main-01-1920.jpg",
+    video: "assets/fog/overview-camera-move-01.mp4",
+    desc: "World_A 分区雾的独立复刻：远雾墙和贴地薄雾走闭式，体积步进在单区域 AABB 内采样主光阴影和局部灯，3D 噪声雾团加体积，最后 1/3 分辨率按深度重建。",
     tags: ["体积渲染", "Godlight"] },
 ];
 
@@ -629,6 +630,14 @@ function App() {
                    className="rounded-full border border-white/30 px-7 py-3 text-sm text-white/90 transition-colors duration-300 hover:border-white/60 hover:text-white">
                   性能优化
                 </a>
+                <a href="https://www.bilibili.com/video/BV1cJyTzUEMk/" target="_blank" rel="noopener"
+                   className="group inline-flex items-center gap-2.5 rounded-full border border-accent/45 bg-accent/[0.07] px-6 py-3 text-sm text-white/90 transition-colors duration-300 hover:border-accent/80 hover:bg-accent/[0.14] hover:text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent transition-transform duration-300 group-hover:scale-105">
+                    <svg width="7" height="8" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5Z" fill="#0b0f0d" /></svg>
+                  </span>
+                  完整演示
+                  <span className="text-[11px] tracking-[0.08em] text-white/40 num">03:57</span>
+                </a>
               </div>
 
               <div className="mt-10 sm:mt-12 flex items-center gap-5 sm:gap-8">
@@ -673,6 +682,7 @@ function App() {
           </main>
         </div>
       </section>
+
 
       {/* ---------- 01 前期准备 ---------- */}
       <section id="prep" className="relative bg-ink text-paper px-5 sm:px-8 md:px-12 py-20 sm:py-28 scroll-mt-0">
@@ -923,7 +933,7 @@ function App() {
             <p className="mt-1 text-[11px] text-white/40">技术美术 · Unity URP</p>
           </div>
           <div className="flex items-center gap-6 text-[11px] text-white/30">
-            <span>邮箱待填</span>
+            <a href="mailto:1483873274@qq.com" className="hover:text-white/70 transition-colors duration-300">1483873274@qq.com</a>
             <a href="#top" className="hover:text-white/70 transition-colors duration-300">回到顶部 ↑</a>
           </div>
         </div>

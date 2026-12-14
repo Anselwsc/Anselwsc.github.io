@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>体积雾 — 黎安节</title>
+<meta name="description" content="World_A 分区雾的独立复刻：两层闭式解析雾、AABB 体积步进、3D 噪声雾团，以及在 1/3 分辨率上按深度重建。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,10 +39,12 @@
   @media (min-width: 1024px) { .sec { scroll-margin-top: 90px; } }
   h1, h2, h3 { text-wrap: balance; }
 
+  .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.8; }
+
   .prose-c p { margin-top: 1.15em; font-size: 15px; line-height: 2.05; color: rgba(255,255,255,.62); }
   .prose-c p strong { font-weight: 500; color: rgba(255,255,255,.86); }
   .prose-c p code, .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; color: #d8c3a9; background: transparent; padding: 0 1px; }
-  .read > .prose-c > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
+  .read > .prose-c:first-of-type > p:first-child { font-size: 16px; line-height: 1.95; color: rgba(255,255,255,.76); }
 
   .code { margin-top: 24px; background: #0d1412; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; }
   .code-head { display:flex; justify-content:space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.28); }
@@ -52,34 +55,45 @@
     .code-head { font-size: 9.5px; }
   }
 
-  .step { padding-top: 56px; padding-bottom: 56px; scroll-margin-top: 110px; }
-  @media (min-width: 640px) { .step { padding-top: 76px; padding-bottom: 76px; } }
-  @media (min-width: 1024px) { .step { scroll-margin-top: 84px; } }
-  .step + .step { border-top: 1px solid rgba(255,255,255,.05); }
-  .step-inner { max-width: 46rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
-  @media (min-width: 640px) { .step-inner { padding-left: 32px; padding-right: 32px; } }
-  .step-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  .step-num { flex: none; font-size: 11px; letter-spacing: .3em; color: #C08A5E; }
-  .step-title { font-size: 22px; line-height: 1.4; font-weight: 500; color: #fff; letter-spacing: .01em; }
-  @media (min-width: 640px) { .step-title { font-size: 26px; } }
-  .step-phase { margin-left: auto; font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.24); }
-  .step-grid { margin-top: 24px; display: grid; gap: 24px; }
-  .step-media { max-width: none; margin: 0; }
-  .step-media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: #1b1d1e; }
-  .step-copy { margin-top: 0; }
-  .step-copy.prose-c > p:first-child { margin-top: 0; }
+  figure.shot { margin: 32px 0 0; }
+  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; background:#111614; }
+  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.42); }
+  figure.shot video { display:block; width:100%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,.07); background:#1b1d1e; }
 
-  .deep { margin-top: 24px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(255,255,255,.015); }
-  .deep summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 12px; color: rgba(255,255,255,.6); transition: color .15s; }
-  .deep summary::-webkit-details-marker { display: none; }
-  .deep summary::before { content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C08A5E; font-size: 13px; }
-  .deep[open] summary::before { content: "−"; }
-  .deep summary:hover { color: #fff; }
-  .deep-body { padding: 2px 14px 16px; }
-  .deep-body p { margin-top: 10px; font-size: 13.5px; line-height: 1.95; color: rgba(255,255,255,.52); }
+  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
+  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .compare .top { clip-path: inset(0 0 0 var(--p)); }
+  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
+  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
+  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
 
-  figure.shot img { width:100%; height:auto; display:block; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); cursor: zoom-in; }
-  figure.shot figcaption { margin-top: 10px; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,.35); }
+  .cmp { margin: 24px 0 0; }
+  .cmp-labels { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; font-size:10.5px; letter-spacing:.1em; color:rgba(255,255,255,.4); }
+  .cmp figcaption { margin-top:10px; font-size:11px; line-height:1.8; color:rgba(255,255,255,.42); }
+
+  .media-pair { display:grid; gap:12px; margin-top:24px; }
+  .media-pair figure.shot { margin:0; }
+  @media (min-width:640px) { .media-pair { grid-template-columns:1fr 1fr; } }
+
+  .pipe { margin-top:24px; padding:14px; border:1px solid rgba(255,255,255,.07); border-radius:10px; background:rgba(255,255,255,.015); }
+  .pipe-title { font-size:11px; letter-spacing:.18em; color:rgba(255,255,255,.45); }
+  .pipe-grid { margin-top:12px; display:grid; gap:10px; }
+  @media (min-width:640px) { .pipe-grid { grid-template-columns:repeat(4,1fr); } }
+  .pipe-step { padding-top:10px; border-top:1px solid rgba(255,255,255,.06); }
+  .pipe-step:first-child { border-top:0; padding-top:0; }
+  @media (min-width:640px) { .pipe-step { border-top:0; padding-top:0; } }
+  .pipe-num { font-size:10px; letter-spacing:.2em; color:#C08A5E; font-variant-numeric:tabular-nums; }
+  .pipe-name { margin-top:3px; font-size:13px; font-weight:500; color:rgba(255,255,255,.85); }
+  .pipe-meta { margin-top:4px; font-size:10.5px; line-height:1.7; color:rgba(255,255,255,.4); }
+  .pipe-inputs { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.06); font-size:10.5px; line-height:1.7; color:rgba(255,255,255,.4); }
+
+  .table-wrap { margin-top:16px; overflow-x:auto; border:1px solid rgba(255,255,255,.07); border-radius:10px; }
+  .table-wrap table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .table-wrap th { padding:10px 14px; text-align:left; font-size:10.5px; font-weight:400; letter-spacing:.12em; color:rgba(255,255,255,.4); border-bottom:1px solid rgba(255,255,255,.08); white-space:nowrap; }
+  .table-wrap td { padding:9px 14px; color:rgba(255,255,255,.62); border-bottom:1px solid rgba(255,255,255,.05); white-space:nowrap; }
+  .table-wrap tr:last-child td { border-bottom:0; }
+  .table-wrap td:last-child, .table-wrap th:last-child { text-align:right; font-variant-numeric:tabular-nums; }
 
   #lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,7,6,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   #lightbox.on { display: flex; }
@@ -90,13 +104,7 @@
 
   #read-progress { position: fixed; top: 0; left: 0; width: 0; height: 2px; z-index: 50; background: #C08A5E; pointer-events: none; }
 
-  .compare { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:16/9; background:#0d1210; --p:50%; border:1px solid rgba(255,255,255,.06); }
-  .compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-  .compare .top { clip-path: inset(0 0 0 var(--p)); }
-  .compare .line { position:absolute; top:0; bottom:0; left:var(--p); width:1px; background:rgba(255,255,255,.85); pointer-events:none; }
-  .compare .grip { position:absolute; top:50%; left:var(--p); width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:999px; background:rgba(255,255,255,.95); color:#0b0f0d; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.45); }
-  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action: pan-y; }
-  .compare:focus-within .grip { outline:2px solid #C08A5E; outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body class="text-white/80 antialiased">
@@ -104,27 +112,33 @@
 <header id="site-header" class="fixed inset-x-0 top-0 z-40 px-5 sm:px-8 md:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2">
   <div class="flex items-center justify-between gap-6">
     <a href="index.html" class="text-white text-lg sm:text-xl font-medium tracking-[0.08em] shrink-0">黎安节</a>
-    <nav class="hidden lg:flex items-center gap-5 text-[11px] tracking-[0.14em] text-white/40">
+    <nav class="hidden lg:flex items-center gap-4 text-[11px] tracking-[0.14em] text-white/40">
+      <a href="#overview" class="hover:text-white transition-colors">概览</a>
       <a href="#analytic" class="hover:text-white transition-colors">解析</a>
       <a href="#volume" class="hover:text-white transition-colors">体积</a>
       <a href="#banks" class="hover:text-white transition-colors">雾团</a>
       <a href="#upsample" class="hover:text-white transition-colors">重建</a>
+      <a href="#engineering" class="hover:text-white transition-colors">工程</a>
     </nav>
     <a href="index.html#effects" class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm text-white/85 hover:text-white transition-colors shrink-0">← 返回作品集</a>
   </div>
   <nav class="lg:hidden mt-2.5 flex gap-0.5 overflow-x-auto no-sb -mx-1 px-1 pb-1 text-[11px] tracking-[0.12em] text-white/40">
+    <a href="#overview" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">概览</a>
     <a href="#analytic" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">解析</a>
     <a href="#volume" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">体积</a>
     <a href="#banks" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">雾团</a>
     <a href="#upsample" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">重建</a>
+    <a href="#engineering" class="shrink-0 px-2.5 py-1 rounded-full hover:text-white hover:bg-white/5 transition-colors">工程</a>
   </nav>
 </header>
 <div id="read-progress" aria-hidden="true"></div>
 
 <main>
 <section class="relative min-h-[100svh] flex items-end overflow-hidden bg-black">
-  <img class="absolute inset-0 w-full h-full object-cover opacity-80"
-       src="assets/fog/hero.jpg" alt="蘑菇谷里的分区雾与光柱" width="1920" height="1080">
+  <video id="hero-video" class="hero-video" muted loop playsinline preload="none"
+         poster="assets/fog/overview-final-scene-main-01-1920.jpg"
+         data-src="assets/fog/overview-camera-move-01.mp4"
+         aria-label="演示场景中沿弧线移动的体积雾"></video>
   <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f0d] via-[#0b0f0d]/60 to-black/20"></div>
   <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg, rgba(11,15,13,.9) 0%, rgba(11,15,13,.55) 32%, rgba(11,15,13,0) 62%)"></div>
 
@@ -132,28 +146,62 @@
     <div class="mx-auto max-w-[46rem]">
       <p class="text-[11px] tracking-[0.28em] text-white/45">案例 / 体积雾</p>
       <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.03em] leading-[1.1]">体积雾</h1>
-      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Volumetric Fog · Unity 6.6 · URP · World_A</p>
+      <p class="mt-4 text-xs tracking-[0.16em] text-white/35">Volumetric Fog · Unity 6.6 · URP</p>
       <p class="mt-6 max-w-xl text-[15px] leading-[2] text-white/70">
-        World_A 的分区雾：两层闭式解析雾负责远景和地雾，体积步进在区域盒子里采样主光阴影和局部灯，3D 噪声雾团加体积感，最后在 1/3 分辨率上按深度重建。
+        这是 World_A 分区雾的独立复刻场景。四层各自可开关：两层闭式解析雾、受主光阴影影响的体积步进、3D 噪声雾团，最后在 1/3 分辨率上按深度重建。房间平面 14 × 13 米，雾只在单个 AABB 里步进；游戏内效果图来自同一台演示相机的不同机位，Scene View 与调试视图单独标注。
       </p>
-      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">World_A 蘑菇谷 · 演示场景逐层开关</p>
-      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看对比</p>
-      <a href="#analytic" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">从解析雾开始 <span class="text-accent">↓</span></a>
+      <p class="mt-5 text-[11px] tracking-[0.14em] text-white/35 num">VolumetricLightDemo · 单区域 AABB · 四层独立开关</p>
+      <p class="mt-2 text-[10px] tracking-[0.12em] text-white/25">点击配图看大图 · 拖动滑块看同机位对比</p>
+      <a href="#overview" class="mt-9 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-white/45 hover:text-white transition-colors">先看整体效果 <span class="text-accent">↓</span></a>
     </div>
   </div>
 </section>
 
-<!-- 效果展示 -->
-<section id="loop" class="sec">
+<!-- 00 概览 -->
+<section id="overview" class="sec">
   <div class="read">
-    <p class="text-[11px] tracking-[0.3em] text-accent num">效果</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">四层分区雾</h2>
+    <p class="text-[11px] tracking-[0.3em] text-accent num">00</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">四层怎么叠成一间有雾的房</h2>
     <div class="prose-c">
-      <p>雾按区域配置：解析层便宜，体积层只在该区域的 AABB 里步进，噪声层打破均匀空气。演示场景把这四层拆开单独开关，下面逐层看。</p>
+      <p>最终画面由四个 Pass 叠出来：解析雾、体积步进、深度感知模糊、合成。前三步决定雾在哪、有多浓，最后一步把它铺回全分辨率。</p>
+      <p>演示场景把四层做成独立开关。全部关掉，房间只剩窗光、火把和柱子的直接照明；逐层打开，远景、地雾、光柱、雾团依次出现。下面的 GIF 是同一机位、同一曝光，只在两帧之间切换图层。</p>
     </div>
-    <figure class="shot mt-8">
-      <img src="assets/fog/fog-loop.gif" alt="演示场景里绕房间的分区雾" width="640" height="360" loading="eager">
-      <figcaption>演示场景模式 6：四层全开，绕房间的循环，3.6 秒</figcaption>
+
+    <div class="pipe">
+      <p class="pipe-title">四层的执行顺序</p>
+      <div class="pipe-grid">
+        <div class="pipe-step">
+          <p class="pipe-num">01</p>
+          <p class="pipe-name">解析雾</p>
+          <p class="pipe-meta">全分辨率 · 闭式积分<br>远雾墙 + 贴地薄雾</p>
+        </div>
+        <div class="pipe-step">
+          <p class="pipe-num">02</p>
+          <p class="pipe-name">体积步进</p>
+          <p class="pipe-meta">1/3 分辨率 · 20 步<br>高度介质 + 3D 噪声</p>
+        </div>
+        <div class="pipe-step">
+          <p class="pipe-num">03</p>
+          <p class="pipe-name">深度感知模糊</p>
+          <p class="pipe-meta">1/3 分辨率 · 5×5<br>只在低分辨率上</p>
+        </div>
+        <div class="pipe-step">
+          <p class="pipe-num">04</p>
+          <p class="pipe-name">4 tap 合成</p>
+          <p class="pipe-meta">全分辨率 · 每像素<br>重建 T + L</p>
+        </div>
+      </div>
+      <p class="pipe-inputs">步进读取：深度 · 主光级联阴影 · 128³ 3D 噪声 · 最多 8 盏局部灯</p>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/fog/fog-before-after-01.gif" alt="同一机位下四层雾从全关到全开" width="640" height="360" loading="lazy">
+      <figcaption>四层全关 → 全开，同一机位硬切。3 秒关、3 秒开，没有做参数渐变。</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <img src="assets/fog/overview-wide-angle-02.jpg" alt="左角机位下四层全开的房间" width="1000" height="562" loading="lazy">
+      <figcaption>左角机位，四层全开。近处地面是贴地薄雾，中景的团块来自 3D 噪声，窗前的亮带由主光阴影切出。</figcaption>
     </figure>
   </div>
 </section>
@@ -162,31 +210,53 @@
 <section id="analytic" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">01</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">解析雾</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">远雾墙与贴地薄雾</h2>
     <div class="prose-c">
-      <p>远雾墙按距离做 smoothstep，再乘一个仰角衰减，开出远处的灰；贴地薄雾只积分层顶以下那段视线，层顶用 smoothstep 软化，并压到相机下方，低头走进雾层时不会把整屏空气一起加浓。两层都加太阳的 HG 相函数当作被照亮的雾色，但不采样阴影。</p>
+      <p>解析层不做步进。远雾墙按距离直接积出消光，贴地薄雾只计算视线在层顶以下的一段；两层都在全分辨率上跑。</p>
+      <p>远雾墙处理的是距离感：密度乘一个 6 到 30 米的平滑 ramp，再乘仰角衰减，越接近水平越浓。它按场景深度混合，不参与体积遮挡，也不需要。</p>
+      <p>贴地薄雾处理的是地面与空气的接触。层顶默认 0.7 米，并且始终压在相机下方 0.3 米，低头走进雾里不会整屏变白。表面再叠一层缓慢漂移的 2D 噪声，雾面不会像一块平板。</p>
     </div>
 
     <div class="code">
       <div class="code-head"><span>VDZoneFog.shader</span><span>远雾墙与贴地薄雾</span></div>
-<pre><span class="c">// 远雾墙：按距离起雾，仰角越大越薄</span>
+<pre><span class="c">// 远雾墙：距离 ramp × 仰角衰减</span>
+float farEnd = max(_VDZ_FarEnd, _VDZ_FarStart + 1.0);
 float farRamp = smoothstep(_VDZ_FarStart, farEnd, dist);
-float tau = _VDZ_FarDensity * dist * farRamp * saturate(1.0 - abs(rd.y) * 0.5) * w;
+float tau = _VDZ_FarDensity * dist * farRamp
+          * saturate(1.0 - abs(rd.y) * 0.5) * w;
 float fogAmount = 1.0 - exp(-max(tau, 0.0));
 
-<span class="c">// 贴地薄雾：只积分层顶以下，层顶按相机位置下压</span>
+<span class="c">// 贴地薄雾：只积分层顶以下的那段视线</span>
 float top = min(_VDZ_MistTopHeight, ro.y - _VDZ_MistEyeClear);
 float mistTau = _VDZ_MistDensity * profile * patch * len * w;
 float mistAmount = 1.0 - exp(-max(mistTau, 0.0));</pre>
     </div>
 
-    <figure class="shot mt-8">
-      <img src="assets/fog/analytic-only.jpg" alt="只开解析雾" width="1000" height="563" loading="lazy">
-      <figcaption>只开解析层：远雾墙和贴地薄雾，没有任何步进</figcaption>
+    <figure class="cmp">
+      <div class="cmp-labels"><span>薄雾关 · 同机位</span><span>薄雾开</span></div>
+      <div class="compare">
+        <img src="assets/fog/analytical-mist-off-02.jpg" alt="贴地薄雾关闭的房间" width="1000" height="562" loading="lazy">
+        <img class="top" src="assets/fog/analytical-mist-on-02.jpg" alt="贴地薄雾开启的房间" width="1000" height="562" loading="lazy">
+        <span class="line"></span>
+        <span class="grip">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="贴地薄雾关闭与开启对比">
+      </div>
+      <figcaption>只改贴地薄雾密度，0 → 0.10；解析远雾、体积层、噪声层保持不变。雾层的上边界停在层顶高度。</figcaption>
     </figure>
 
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/analytical-far-fog-diagnostic-01.jpg" alt="远雾墙密度放大十倍后的房间" width="1000" height="562" loading="lazy">
+        <figcaption>远雾墙密度 ×10 的诊断帧。默认 0.02 是按大地图调的，在这间 14 米房间里几乎测不到变化（0% 像素差超过 8/255）；放大后才看得清它的距离 ramp。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/analytical-coverage-debug-01.jpg" alt="解析雾覆盖率灰度图" width="1000" height="562" loading="lazy">
+        <figcaption>解析覆盖率：越白表示被解析雾覆盖得越多。地面斑块来自薄雾的噪声 patch，远处墙面的灰度来自远雾墙的距离 ramp。</figcaption>
+      </figure>
+    </div>
+
     <div class="prose-c">
-      <p>解析层负责层次和地雾，成本跟屏幕像素数走；它不参与遮挡，远处雾墙本来也不需要。</p>
+      <p>在这间房里，远雾墙更像一个按大地图调好的参数，贴地薄雾才是日常可感知的部分。两层分开算，是为了让远景和地面各自可调，而不是共用一套密度。</p>
     </div>
   </div>
 </section>
@@ -195,70 +265,161 @@ float mistAmount = 1.0 - exp(-max(mistTau, 0.0));</pre>
 <section id="volume" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">02</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">体积步进与光柱</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">AABB 内的 20 步与主光阴影</h2>
     <div class="prose-c">
-      <p>在软边 AABB 里沿视线走 20 步。每步算高度衰减，用 URP 主光级联阴影判断这一步有没有被挡住，再叠局部灯的距离和聚光衰减；前向累积散射和透射率。光柱的形状来自阴影，不是手摆的锥体。</p>
+      <p>解析雾没有遮挡关系。要让光柱被柱子和角色切开，只能在区域盒里沿视线步进，逐步查询主光阴影。</p>
+      <p>区域盒是一个 14 × 7.4 × 13.3 米的 AABB，软边 1.2 米。射线和盒子求交后只走交段，默认 20 步；起始相位按像素抖动，20 步不会出现明显条带。</p>
+      <p>高度介质的密度是高度指数衰减；噪声介质在同一段步进里再加一层密度。光照由三项相加：环境色、主光乘 HG 相函数、局部灯。主光可见度来自 URP 的级联阴影；采样点超出级联范围时按受光处理，避免越界读取。</p>
+      <p>光柱的边界由这张阴影图切出来。把阴影权重调到 0，介质会认为太阳照到每一个点，整间房直接过曝——阴影不是锦上添花，是这层能成立的前提。</p>
     </div>
 
     <div class="code">
       <div class="code-head"><span>VDZoneFog.shader</span><span>单步累积</span></div>
-<pre>float rho = (rhoVol + rhoBanks) * edge;
+<pre>float rhoSum = rhoVol + rhoBanks;
+float rho = rhoSum * edge;
+float ds = min(stepLen, max(0.0, sceneT - t));
+
 float sunVis = SunShadow(p);
 float shadow = lerp(1.0, sunVis, _VDZ_VolShadowStrength);
-float3 Li = (_VDZ_VolAmbient.rgb
-           + _VDZ_SunColor.rgb * (shadow * _VDZ_VolSunWeight * phase)
-           + local * _VDZ_VolLocalWeight) * _VDZ_VolColor.rgb * _VDZ_VolScatter;
+float3 local = LocalLightScatter(p);
+
+float3 inVol = (_VDZ_VolAmbient.rgb
+              + _VDZ_SunColor.rgb * (shadow * _VDZ_VolSunWeight * phase)
+              + local * _VDZ_VolLocalWeight)
+              * _VDZ_VolColor.rgb * _VDZ_VolScatter;
+<span class="c">// inBanks 同构，换用 Banks 自己的环境色、太阳权重与局部灯倍率</span>
+
+float3 inScatter = (inVol * rhoVol + inBanks * rhoBanks)
+                 / max(rhoSum, 1e-6);
 
 float stepT = exp(-rho * ds);
-accum += transmittance * Li * (1.0 - stepT);
+accum += transmittance * inScatter * (1.0 - stepT);
 transmittance *= stepT;</pre>
     </div>
 
-    <figure class="shot mt-8">
-      <img src="assets/fog/volume-only.jpg" alt="只开体积层" width="1000" height="563" loading="lazy">
-      <figcaption>只开体积层：窗光被柱子和角色切开，局部灯在雾里有光晕</figcaption>
+    <figure class="cmp">
+      <div class="cmp-labels"><span>体积层关 · 同机位</span><span>体积层开</span></div>
+      <div class="compare">
+        <img src="assets/fog/volumetric-shaft-off-02.jpg" alt="关闭体积介质后的窗边房间" width="1000" height="562" loading="lazy">
+        <img class="top" src="assets/fog/volumetric-shaft-on-02.jpg" alt="开启体积介质后的窗边房间" width="1000" height="562" loading="lazy">
+        <span class="line"></span>
+        <span class="grip">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="体积介质关闭与开启对比">
+      </div>
+      <figcaption>只切体积介质，与下面的视频同一取景方向；解析层保持开启，噪声层关闭。关掉后窗光只剩落在几何体上的直接光。</figcaption>
     </figure>
 
-    <figure class="shot mt-8">
-      <img src="assets/fog/debug-shadow.jpg" alt="太阳阴影缓冲" width="1000" height="563" loading="lazy">
-      <figcaption>太阳阴影缓冲：白是受光，黑是被挡；光柱的形状就是这张图</figcaption>
+    <figure class="shot">
+      <video autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             poster="assets/fog/overview-shaft-detail-03.jpg"
+             data-reduced-controls aria-label="窗光柱在房间里被柱子和角色切开">
+        <source src="assets/fog/volumetric-raymarching-02.mp4" type="video/mp4">
+      </video>
+      <figcaption>窗光柱。柱子和角色在每一步的阴影查询里切出光带；机位在 8 秒内缓慢向窗推进。</figcaption>
     </figure>
+
+    <figure class="shot">
+      <img src="assets/fog/debug-scene-view-fog-volume-01.jpg" alt="Scene View 中体积盒、灯范围和太阳方向" width="1600" height="889" loading="lazy">
+      <figcaption>Scene View：橙线是单区域 AABB，蓝圈是三盏点光的 range，箭头是太阳方向。画面里没有雾的几何体——雾是相机上的后处理。</figcaption>
+    </figure>
+
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/volumetric-sun-shadow-off-01.jpg" alt="关闭主光阴影后的过曝房间" width="1000" height="562" loading="lazy">
+        <figcaption>反证：把主光阴影权重调到 0，介质按处处受光积分，整间房过曝。这是同一套代码在正常机位下的真实输出。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/volumetric-debug-sun-shadow-buffer-01.jpg" alt="主光可见度黑白缓冲" width="1000" height="562" loading="lazy">
+        <figcaption>主光可见度：白是受光，黑是被挡。光柱就是这张图沿视线的积分。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="mt-9 text-[16px] font-medium text-white/[0.85]">局部灯</h3>
+    <div class="prose-c">
+      <p>三盏火把是点光，进入雾的散射亮度被单独压低，否则整间房会被洗成橙色。它们在雾里只贡献光晕，不投影；几何体上的直接照明不受影响。</p>
+    </div>
+
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/local-light-fog-off-01.jpg" alt="局部灯散射关闭的房间" width="1000" height="562" loading="lazy">
+        <figcaption>局部灯散射关：只改灯在雾里的散射权重，几何体上的直接光不变。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/local-light-fog-on-01.jpg" alt="局部灯散射开启的房间" width="1000" height="562" loading="lazy">
+        <figcaption>局部灯散射开：三盏火把在雾里出现橙色光晕，仍然不投影。</figcaption>
+      </figure>
+    </div>
 
     <div class="prose-c">
-      <p>阴影采样是成本大头，所以步数压在 20；局部灯只算距离和聚光锥，不投影，灯附近的雾晕是解析散射。</p>
+      <p>这套体积层的边界很清楚：主光有阴影，局部灯没有；步数固定，盒外不计算。它换来的是一间可以被遮挡关系读懂的房。</p>
     </div>
   </div>
 </section>
 
-<!-- 03 噪声雾团 -->
+<!-- 03 3D 噪声 -->
 <section id="banks" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">03</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">噪声雾团</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">世界坐标采样的雾团</h2>
     <div class="prose-c">
-      <p>同一轮步进里再算一层密度：3D 噪声按世界坐标采样，减稀疏度再压对比度，高度越高越淡。它和高度雾共用步进，但颜色单独混合，所以可以一层偏暖、一层偏冷。</p>
+      <p>高度雾在水平方向是均匀的，画面像一层平铺的纱。噪声层在同一段步进里再加一种密度，让空气成团。</p>
+      <p>密度 = 高度指数 × 3D 噪声。噪声按世界坐标采样，相机移动时团块有视差，不会像屏幕贴图一样跟着画面走。</p>
+      <p>纹理是 128³ 的 R8 体积，两级频率：基础频率决定团块大小，2.63 倍频率侵蚀边缘。采样前按高度做 xz 剪切，让纹理的平铺周期沿高度错开，而不是一层层对齐。</p>
+      <p>稀疏度先切掉低密度部分，对比度再压出硬边。它的颜色和散射强度独立于高度雾，所以可以一层偏冷、一层偏暖。</p>
     </div>
 
     <div class="code">
       <div class="code-head"><span>VDZoneFog.shader</span><span>噪声密度</span></div>
-<pre>float3 uvA = samplePos * _VDZ_BanksNoiseScale + flow;
+<pre>float3 flow = _Time.y * _VDZ_BanksSpeed
+            * float3(_VDZ_BanksNoiseDir.x, 0.0, _VDZ_BanksNoiseDir.y);
+
+float3 samplePos = p;
+samplePos.xz += (p.y - _VDZ_BanksHeightBase) * _VDZ_BanksNoiseY * float2(1.0, 0.6);
+
+float3 uvA = samplePos * _VDZ_BanksNoiseScale + flow;
 float nb = SAMPLE_TEXTURE3D_LOD(_VDZ_BanksNoise3D, sampler_LinearRepeat, uvA, 0).r;
+
+<span class="c">// 高频八度侵蚀边缘</span>
+float3 uvB = samplePos * (_VDZ_BanksNoiseScale * 2.63)
+           + float3(0.37, 0.11, 0.73) + flow * 0.55;
+float nB = SAMPLE_TEXTURE3D_LOD(_VDZ_BanksNoise3D, sampler_LinearRepeat, uvB, 0).r;
+nb -= (1.0 - nB) * _VDZ_BanksNoiseDetail;
+nb = saturate(nb);
 
 float sp = saturate(_VDZ_BanksSparsity);
 nb = saturate((nb - sp) / max(1.0 - sp, 1e-3));
 nb = pow(nb, max(_VDZ_BanksContrast, 1e-3));
 
-rhoBanks = _VDZ_BanksDensity * exp(-max(0.0, p.y - _VDZ_BanksHeightBase)
-                                 * _VDZ_BanksHeightFalloff) * nb;</pre>
+rhoBanks = _VDZ_BanksDensity
+         * exp(-max(0.0, p.y - _VDZ_BanksHeightBase) * _VDZ_BanksHeightFalloff)
+         * nb;</pre>
     </div>
 
-    <figure class="shot mt-8">
-      <img src="assets/fog/banks-only.jpg" alt="只开噪声雾团" width="1000" height="563" loading="lazy">
-      <figcaption>只开噪声层：空中的团块有视差，转相机能看出是体积</figcaption>
+    <figure class="cmp">
+      <div class="cmp-labels"><span>噪声层关</span><span>开</span></div>
+      <div class="compare">
+        <img src="assets/fog/noise-fog-off-01.jpg" alt="关闭 3D 噪声后的均匀雾" width="1000" height="562" loading="lazy">
+        <img class="top" src="assets/fog/noise-fog-on-01.jpg" alt="开启 3D 噪声后的雾团" width="1000" height="562" loading="lazy">
+        <span class="line"></span>
+        <span class="grip">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="3D 噪声层关闭与开启对比">
+      </div>
+      <figcaption>只切噪声层；解析层与高度介质不变。关掉后中景空气重新变成均匀的一片。</figcaption>
     </figure>
 
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/noise-fog-isolated-01.jpg" alt="只开启 3D 噪声层的雾团" width="1000" height="562" loading="lazy">
+        <figcaption>只开噪声层：解析雾和高度介质都关掉，画面里只剩很淡的一团团密度起伏。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/noise-fog-camera-move-01.gif" alt="相机横向移动时 3D 雾团的视差" width="480" height="270" loading="lazy">
+        <figcaption>相机沿房间横向移动 6.8 米。团块前后错位，这是 3D 采样与 2D 贴图的区别；GIF 7 秒，源自 8 秒 30 fps 素材。</figcaption>
+      </figure>
+    </div>
+
     <div class="prose-c">
-      <p>高层再采一次更高频的噪声侵蚀边缘，雾团不会保持方块状的纹理周期；密度为 0 就单独关掉这一层。</p>
+      <p>噪声层不改变光柱，只改变雾的形状。它让一间静止的房里出现可以读出的前后关系。</p>
     </div>
   </div>
 </section>
@@ -267,36 +428,120 @@ rhoBanks = _VDZ_BanksDensity * exp(-max(0.0, p.y - _VDZ_BanksHeightBase)
 <section id="upsample" class="sec border-t border-white/[0.05]">
   <div class="read">
     <p class="text-[11px] tracking-[0.3em] text-accent num">04</p>
-    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">低分辨率重建</h2>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">1/3 分辨率的散射缓冲</h2>
     <div class="prose-c">
-      <p>体积在 1/3 分辨率上算，缓冲里不存颜色，存每米散射 Λ 和每米消光 σ。重建时对当前像素做 4 个双线性取样，每个 tap 用当前像素自己的射线长度算透射率；深度差大的 tap 权重趋 0。</p>
+      <p>体积步进是整条管线的成本中心。把步进放到 1/3 分辨率，像素数降到 1/9；难的是怎么在最终画面上不露馅。</p>
+      <p>缓冲不存颜色，存每米散射 Λ（RGB）和每米消光 σ（A）。这两个量和分辨率无关，重建时用当前像素自己的射线长度还原 T 和 L，四个 tap 估计的是同一个物理量。</p>
+      <p>如果直接存低分辨率颜色再双线性放大，物体轮廓会把背景雾拖进来，出现光晕和方块。这里每个 tap 先比较深度，差得越远权重越低；低分辨率结果再做一次 5×5 的深度感知模糊。</p>
     </div>
 
     <div class="code">
-      <div class="code-head"><span>VDZoneFog.shader</span><span>按当前像素的射线长度重建</span></div>
+      <div class="code-head"><span>VDZoneFog.shader</span><span>按当前像素重建</span></div>
 <pre>float4 v = SAMPLE_TEXTURE2D(_VDZ_LowTex, sampler_LinearClamp, tapUV);
 float sigma = max(v.a, 0.0);
-
 float tau = min(sigma * marched, _VDZ_OpticalDepthMax);
 float T = exp(-tau);
 float3 L = max(v.rgb, 0.0) * (1.0 - T) / max(sigma, 1e-4);
 
-<span class="c">// 深度差大的 tap 权重趋 0，轮廓不会糊</span>
+float tapD = SurfaceDistance(tapUV);
 float depthW = exp2(-abs(sceneT - tapD) / tol);
-float wk = w[k] * lerp(1.0, depthW, _VDZ_DepthWeight);</pre>
+float wk = w[k] * lerp(1.0, depthW, _VDZ_DepthWeight);
+
+color = scene.rgb * (accT * inv) + accL * inv;</pre>
     </div>
 
-    <figure class="shot mt-8">
-      <img src="assets/fog/debug-L.jpg" alt="1/3 分辨率的散射缓冲" width="1000" height="563" loading="lazy">
-      <figcaption>散射缓冲：雾团和光柱都在 1/3 分辨率上，右边缘能看到按块存储的痕迹，最终画面再由它逐像素重建</figcaption>
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/reconstruction-debug-scatter-buffer-02.jpg" alt="1/3 分辨率的散射缓冲" width="1000" height="562" loading="lazy">
+        <figcaption>1/3 分辨率的散射缓冲。右侧窗边能看到按块存储的边界；最终画面由它逐像素重建。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/reconstruction-blur-off-02.jpg" alt="关闭低分辨率模糊后墙面出现的块状颗粒" width="1000" height="562" loading="lazy">
+        <figcaption>把低分辨率 5×5 模糊关掉，窗框边缘和墙面出现 1/3 texel 的块状颗粒。模糊只在低分辨率上做，成本很低。</figcaption>
+      </figure>
+    </div>
+
+    <figure class="cmp">
+      <div class="cmp-labels"><span>全分辨率步进</span><span>1/3 + 4 tap 重建</span></div>
+      <div class="compare">
+        <img src="assets/fog/reconstruction-downscale1-02.jpg" alt="全分辨率体积步进的画面" width="1000" height="562" loading="lazy">
+        <img class="top" src="assets/fog/reconstruction-downscale3-02.jpg" alt="1/3 分辨率重建后的画面" width="1000" height="562" loading="lazy">
+        <span class="line"></span>
+        <span class="grip">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="全分辨率步进与 1/3 重建对比">
+      </div>
+      <figcaption>同一机位、同一参数。肉眼看不出边界是设计目标：重建后的画面与全分辨率几乎一致。</figcaption>
     </figure>
 
     <div class="prose-c">
-      <p>缓冲存每米量，重建才和射线长度无关，4 个 tap 估计的是同一个物理量；存已完成颜色再混合，轮廓上会出现光晕和方块。</p>
+      <p>实测 1/3 配置的相机耗时约为全分辨率的四分之一，而不是像素数的九分之一；固定开销还在。具体数字在工程一节。</p>
     </div>
   </div>
 </section>
 
+<!-- 05 工程与性能 -->
+<section id="engineering" class="sec border-t border-white/[0.05]">
+  <div class="read">
+    <p class="text-[11px] tracking-[0.3em] text-accent num">05</p>
+    <h2 class="mt-3 text-2xl sm:text-[32px] font-medium leading-[1.45] tracking-[0.01em]">接入、开销与边界</h2>
+    <div class="prose-c">
+      <p>整套雾是一个 URP Renderer Feature，在透明物之前入队。四个 Pass 共用一份材质，参数全部走全局 uniform；材质面板故意留空，避免属性覆盖全局值。</p>
+      <p>Feature 只处理 Game 与 SceneView 相机，需要深度和中间纹理。解析 Pass 可以单独关；体积与合成固定执行，模糊可以按需关闭。低分辨率缓冲是 RGBA16F，默认取相机目标的 1/3。</p>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>VolumetricDemoFeature.cs</span><span>ZoneFogPass</span></div>
+<pre>lowDesc.width  = Mathf.Max(1, cameraData.cameraTargetDescriptor.width / div);   <span class="c">// div = 3</span>
+lowDesc.height = Mathf.Max(1, cameraData.cameraTargetDescriptor.height / div);
+lowDesc.format = GraphicsFormat.R16G16B16A16_SFloat;
+
+AddZoneEffectPass(renderGraph, scene, depth, lowRes, 1,
+    TextureHandle.nullHandle, lowW, lowH, "VDZ Raymarch");
+AddZoneEffectPass(renderGraph, lowRes, depth, lowBlur, 2,
+    TextureHandle.nullHandle, lowW, lowH, "VDZ Blur");
+AddZoneEffectPass(renderGraph, scene, depth, destination, 3,
+    lowFinal, lowW, lowH, "VDZ Composite");</pre>
+    </div>
+
+    <figure class="shot">
+      <img src="assets/fog/debug-editor-layout-04.jpg" alt="Unity 编辑器中同时显示 Scene、Hierarchy、Inspector 与 Game" width="1600" height="1000" loading="lazy">
+      <figcaption>编辑器里同时看 Scene、Hierarchy、Inspector 和 Game。控制器上能切四层，Scene View 里能看到 AABB 与灯范围。</figcaption>
+    </figure>
+
+    <div class="media-pair">
+      <figure class="shot">
+        <img src="assets/fog/debug-controller-ui-playmode-05.jpg" alt="Play 模式下的图层开关与缓冲查看按钮" width="1600" height="900" loading="lazy">
+        <figcaption>Play 模式的图层开关与缓冲按钮。左上角的 FPS 是编辑器播放值，不作为性能结论。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/fog/debug-scene-view-top-down-03.jpg" alt="俯视视角下的单区域 AABB 与三盏点光范围" width="1600" height="889" loading="lazy">
+        <figcaption>顶视：AABB 14 × 7.4 × 13.3 米，三盏点光的 range 都是 5.5 米。场景只有这一个区域盒。</figcaption>
+      </figure>
+    </div>
+
+    <p class="mt-8 text-[13px] text-white/75">相机单次渲染的中位耗时（1920×1080）</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>配置</th><th>p50</th></tr></thead>
+        <tbody>
+          <tr><td>关雾</td><td>1.53 ms</td></tr>
+          <tr><td>全分辨率，20 步</td><td>9.58 ms</td></tr>
+          <tr><td>1/2，20 步</td><td>3.63 ms</td></tr>
+          <tr><td>1/3，20 步</td><td>2.50 ms</td></tr>
+          <tr><td>1/4，20 步</td><td>2.19 ms</td></tr>
+          <tr><td>1/3，8 步</td><td>2.11 ms</td></tr>
+          <tr><td>1/3，32 步</td><td>2.79 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-[11px] leading-[1.8]" style="color:rgba(255,255,255,.42)">编辑器内、RTX 4060 Laptop、DX11。耗时是单次相机渲染，不含 Present、UI 与编辑器开销，不是打包帧率；只用来比较相对成本。每个配置运行 70 次（10 次预热），取中位数。</p>
+
+    <div class="prose-c">
+      <p>1/3 与全分辨率的差距主要来自步进像素数；8 步到 32 步只差 0.68 ms，说明在这个场景里，调整分辨率的杠杆比调整步数大。</p>
+      <p>边界也清楚：单区域、主光有阴影、局部灯无阴影、1/3 分辨率、固定 20 步。它适合室内和小范围室外；覆盖大地图需要多区域调度，这一页只做单区域。</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <div id="lightbox" aria-hidden="true" aria-label="查看大图">
@@ -313,7 +558,7 @@ float wk = w[k] * lerp(1.0, depthW, _VDZ_DepthWeight);</pre>
     </div>
     <div class="flex items-center gap-6">
       <a href="index.html#effects" class="hover:text-white/70 transition-colors">返回作品集</a>
-      <a href="index.html#contact" class="hover:text-white/70 transition-colors">联系</a>
+      <a href="mailto:1483873274@qq.com" class="hover:text-white/70 transition-colors">1483873274@qq.com</a>
     </div>
   </div>
 </footer>
@@ -403,7 +648,23 @@ float wk = w[k] * lerp(1.0, depthW, _VDZ_DepthWeight);</pre>
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', updateProgress);
-</script>
 
+  var heroVideo = document.getElementById('hero-video');
+  if (heroVideo && window.matchMedia &&
+      matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) {
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.autoplay = true;
+    var pp = heroVideo.play();
+    if (pp && pp.catch) pp.catch(function () {});
+  }
+
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[data-reduced-controls]').forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.controls = true;
+      v.pause();
+    });
+  }
+</script>
 </body>
 </html>
